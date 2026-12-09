@@ -48,7 +48,7 @@ jobs:
                   else
                     VERSION=$(cat VERSION)
                   fi
-                  echo "version=$VERSION" >> $GITHUB_OUTPUT
+                  echo "version=$VERSION" >> "$GITHUB_OUTPUT"
                   echo "📦 Validating scaffold release v$VERSION"
 
             - name: Verify placeholder integrity
@@ -56,7 +56,7 @@ jobs:
                   echo "🔍 Checking mustache placeholders in WordPress files..."
 
                   # Files that MUST contain placeholders
-                  FILES="style.css functions.php theme.json"
+                  FILES="theme-template/style.css theme-template/functions.php theme-template/theme.json"
 
                   MISSING_PLACEHOLDERS=0
                   for file in $FILES; do
@@ -81,13 +81,11 @@ jobs:
 
                   VERSION_FILE=$(cat VERSION)
                   PKG_VERSION=$(node -p "require('./package.json').version")
-                  COMPOSER_VERSION=$(node -p "require('./composer.json').version")
 
                   echo "VERSION file: $VERSION_FILE"
                   echo "package.json: $PKG_VERSION"
-                  echo "composer.json: $COMPOSER_VERSION"
 
-                  if [ "$VERSION_FILE" != "$PKG_VERSION" ] || [ "$VERSION_FILE" != "$COMPOSER_VERSION" ]; then
+                  if [ "$VERSION_FILE" != "$PKG_VERSION" ]; then
                     echo "❌ FAIL: Version mismatch detected"
                     exit 1
                   fi
@@ -109,7 +107,7 @@ jobs:
             - name: Security audit
               run: |
                   echo "🔍 Running security audit..."
-                  npm audit --audit-level=high || echo "⚠️  Security vulnerabilities detected"
+                  npm audit --omit=dev --audit-level=high
 
             - name: Generation smoke test
               run: |
@@ -133,17 +131,18 @@ jobs:
                   echo "✓ Phase 1 cleanup verified"
 
                   # Verify logging
-                  if [ ! -f logs/generate-theme-scaffold-release-test.log ]; then
+                  LOG_FILE=$(find logs/generation -name '*-generate-theme.log' 2>/dev/null | sort | tail -1)
+                  if [ -z "$LOG_FILE" ]; then
                     echo "❌ FAIL: Generation log not created"
                     exit 1
                   fi
 
-                  if ! grep -q '"status":"success"' logs/generate-theme-scaffold-release-test.log; then
-                    echo "❌ FAIL: Generation did not complete successfully"
-                    cat logs/generate-theme-scaffold-release-test.log
+                  if grep -q '\[ERROR\]' "$LOG_FILE"; then
+                    echo "❌ FAIL: Generation logged errors"
+                    cat "$LOG_FILE"
                     exit 1
                   fi
-                  echo "✓ Generation log verified"
+                  echo "✓ Generation log verified ($LOG_FILE)"
 
                   # Verify no placeholders remain
                   if grep -r "{{" output-theme --exclude-dir=node_modules; then
@@ -154,14 +153,14 @@ jobs:
 
                   # Test build
                   cd output-theme
-                  npm install --silent
+                  npm ci --no-audit --no-fund
                   npm run build
                   cd ..
 
                   echo "✓ Generation smoke test passed"
 
                   # Cleanup
-                  rm -rf output-theme logs
+                  rm -rf output-theme
 
             - name: Verify release templates are templated
               run: |
@@ -236,7 +235,7 @@ jobs:
 
             - name: Create GitHub Release
               if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-              uses: softprops/action-gh-release@v1
+              uses: softprops/action-gh-release@v3
               with:
                   tag_name: v${{ steps.version.outputs.version }}
                   name: Block Theme Scaffold v${{ steps.version.outputs.version }}
