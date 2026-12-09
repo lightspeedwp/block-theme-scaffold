@@ -36,12 +36,11 @@ comment:
 flags:
     javascript:
         paths:
-            - src/
+            - scripts/
         carryforward: true
     php:
         paths:
-            - '*.php'
-            - inc/
+            - theme-template/**/*.php
         carryforward: true
 
 ignore:

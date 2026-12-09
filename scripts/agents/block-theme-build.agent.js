@@ -7,31 +7,36 @@
  *
  * @module scripts/agents/block-theme-build.agent
  */
-// Usage: node scripts/agents/block-theme-build.agent.js
+// Usage: node scripts/agents/block-theme-build.agent.js [--validate]
+// --validate skips the install step, for CI where dependencies are installed
+// before the agent runs.
+//
+// The theme itself (in theme-template/) is built by its own toolchain; this
+// agent checks the scaffold's tooling at the repository root.
 
-const { execSync } = require('child_process');
+const { execSync } = require( 'child_process' );
 
-function run(cmd) {
-	console.log(`$ ${cmd}`);
-	execSync(cmd, { stdio: 'inherit' });
+function run( cmd ) {
+	console.log( `$ ${ cmd }` );
+	execSync( cmd, { stdio: 'inherit' } );
 }
 
 function main() {
-	console.log('Block theme build agent starting...');
+	const validateOnly = process.argv.includes( '--validate' );
+	console.log( 'Block theme build agent starting...' );
 
 	// 1. Install dependencies
-	run('npm ci');
+	if ( ! validateOnly ) {
+		run( 'npm ci' );
+	}
 
 	// 2. Lint
-	run('npm run lint');
+	run( 'npm run lint' );
 
-	// 3. Build
-	run('npm run build');
+	// 3. Test
+	run( 'npm test' );
 
-	// 4. Test
-	run('npm test');
-
-	// 5. Report success
+	// 4. Report success
 	console.log(
 		'Block theme build agent completed successfully. All steps completed successfully.'
 	);
@@ -42,6 +47,6 @@ module.exports = {
 	run,
 };
 
-if (require.main === module) {
+if ( require.main === module ) {
 	main();
 }

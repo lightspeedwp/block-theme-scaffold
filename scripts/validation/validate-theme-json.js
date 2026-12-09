@@ -1,15 +1,18 @@
 // Dry-run validation script for theme.json using the local schema
-// Usage: node scripts/validate-theme-json.js
+// Usage: node scripts/validation/validate-theme-json.js
 
 const fs = require( 'fs' );
 const path = require( 'path' );
-const Ajv = require( 'ajv/dist/2020' );
+const Ajv = require( 'ajv' );
 const addFormats = require( 'ajv-formats' );
 
-const themeJsonPath = path.resolve( __dirname, '../theme.json' );
+const themeJsonPath = path.resolve(
+	__dirname,
+	'../../theme-template/theme.json'
+);
 const schemaPath = path.resolve(
 	__dirname,
-	'../.github/schemas/theme.6.9.json'
+	'../../.github/schemas/theme.6.9.json'
 );
 
 function stripMustache( obj ) {
