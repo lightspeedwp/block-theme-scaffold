@@ -40,7 +40,7 @@ jobs:
 
       # The generator needs only these two packages from the root manifest.
       - name: Install the generator's dependencies
-        run: npm install --no-save --no-package-lock --no-audit --no-fund ajv@8.17.1 ajv-formats@3.0.1
+        run: npm install --no-save --no-package-lock --no-audit --no-fund ajv@8.20.0 ajv-formats@3.0.1
 
       - name: Generate the theme
         env:
