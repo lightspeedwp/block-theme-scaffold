@@ -1,0 +1,21 @@
+# Dependency updates for this repository.
+# The theme template's composer.json is a mustache template, so only the npm
+# manifests are tracked here; generated themes carry their own
+# theme-template/.github/dependabot.yml.
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      open-pull-requests-limit: 5
+    - package-ecosystem: npm
+      directory: /theme-template
+      schedule:
+          interval: weekly
+      open-pull-requests-limit: 5
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      open-pull-requests-limit: 5
