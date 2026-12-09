@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
  * lint-dry-run.js
- * Runs JS, CSS, and PHP lint checks in dry-run mode for pre-release validation.
+ * Runs the scaffold tooling's lint checks for pre-release validation.
+ *
+ * The generated theme's JS, CSS and PHP lint runs in theme-generation.yml,
+ * against a theme generated from theme-template/.
  */
 const { execSync } = require( 'child_process' );
 
@@ -16,5 +19,3 @@ function run( cmd, label ) {
 }
 
 run( 'npm run lint:js', 'JS lint' );
-run( 'npm run lint:css', 'CSS lint' );
-run( 'composer run lint', 'PHP lint' );
