@@ -5,7 +5,7 @@ const {
 	replaceMustacheVars,
 	DRY_RUN_VALUES,
 } = require( '../../dry-run/dry-run-config' );
-const glob = require( 'glob' );
+const { globSync } = require( 'glob' );
 
 // Use glob to find all files, including ignored ones, then filter for mustache variables
 function findMustacheFilesGlob( rootDir ) {
@@ -26,7 +26,7 @@ function findMustacheFilesGlob( rootDir ) {
 	];
 	let files = [];
 	patterns.forEach( ( pattern ) => {
-		const matched = glob.sync( pattern, {
+		const matched = globSync( pattern, {
 			cwd: baseDir,
 			absolute: true,
 			dot: true,

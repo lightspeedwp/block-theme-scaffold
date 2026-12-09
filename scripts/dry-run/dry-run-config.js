@@ -153,12 +153,12 @@ function replaceMustacheVarsInFile( filePath, values = DRY_RUN_VALUES ) {
 function getFilesWithMustacheVars(
 	pattern = '**/*.{js,jsx,php,json,scss,css,html}'
 ) {
-	const glob = require( 'glob' );
+	const { globSync } = require( 'glob' );
 	const fs = require( 'fs' );
 	const path = require( 'path' );
 
 	const baseDir = path.resolve( __dirname, '..', '..', 'theme-template' );
-	const matches = glob.sync( pattern, {
+	const matches = globSync( pattern, {
 		cwd: baseDir,
 		ignore: [ 'node_modules/**', 'vendor/**', 'build/**', '.git/**' ],
 		nodir: true,

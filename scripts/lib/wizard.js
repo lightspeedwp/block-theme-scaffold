@@ -18,12 +18,13 @@
 const fs = require( 'fs' );
 const path = require( 'path' );
 
-// Try to require inquirer if available
+// inquirer is ESM-only since v10; load it lazily from this CommonJS module.
 let inquirer = null;
-try {
-	inquirer = require( 'inquirer' );
-} catch {
-	// inquirer not installed
+async function loadInquirer() {
+	if ( ! inquirer ) {
+		inquirer = ( await import( 'inquirer' ) ).default;
+	}
+	return inquirer;
 }
 
 /**
@@ -49,7 +50,10 @@ const wizardInterfaces = {
 	 * @async
 	 */
 	cli: async ( questions, options = {} ) => {
-		if ( ! inquirer ) {
+		let prompt;
+		try {
+			prompt = ( await loadInquirer() ).prompt;
+		} catch {
 			throw new Error(
 				'inquirer is not installed. Run `npm install inquirer` to use CLI wizard.'
 			);
@@ -57,7 +61,7 @@ const wizardInterfaces = {
 		const { logger = console } = options;
 		logger.info( 'Starting CLI wizard...' );
 		// TODO: Implement advanced interactive prompts (conditional, validation, etc.)
-		return await inquirer.prompt( questions );
+		return await prompt( questions );
 	},
 
 	/**
