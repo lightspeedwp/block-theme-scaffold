@@ -27,12 +27,12 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   fetch-depth: 0
 
             - name: Setup Node.js
-              uses: actions/setup-node@v4
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                   node-version-file: .nvmrc
                   cache: 'npm'
@@ -235,7 +235,7 @@ jobs:
 
             - name: Create GitHub Release
               if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-              uses: softprops/action-gh-release@v3
+              uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
               with:
                   tag_name: v${{ steps.version.outputs.version }}
                   name: Block Theme Scaffold v${{ steps.version.outputs.version }}
