@@ -83,7 +83,7 @@
 	},
 	"devDependencies": {
 		"@wordpress/jest-preset-default": "^14.2.0",
-		"@wordpress/scripts": "^36.1.0",
+		"@wordpress/scripts": "^37.3.0",
 		"ajv": "8.20.0",
 		"ajv-formats": "3.0.1",
 		"fast-glob": "3.3.3",
