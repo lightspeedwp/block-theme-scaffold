@@ -181,7 +181,8 @@ const wizardInterfaces = {
 		let fetchFn = options.fetch;
 		if ( ! fetchFn ) {
 			try {
-				fetchFn = require( 'node-fetch' );
+				// node-fetch 3 is ESM-only, so load it dynamically from CJS.
+				fetchFn = ( await import( 'node-fetch' ) ).default;
 			} catch {
 				throw new Error(
 					'node-fetch is not installed. Run `npm install node-fetch` to use http wizard.'
