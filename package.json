@@ -84,7 +84,7 @@
 	"devDependencies": {
 		"@wordpress/jest-preset-default": "^14.2.0",
 		"@wordpress/scripts": "^36.1.0",
-		"ajv": "8.17.1",
+		"ajv": "8.20.0",
 		"ajv-formats": "3.0.1",
 		"fast-glob": "3.3.3",
 		"glob": "^10.5.0",
@@ -94,7 +94,7 @@
 		"jest": "^30.5.0",
 		"jest-environment-jsdom": "^30.5.2",
 		"js-yaml": "4.1.1",
-		"lint-staged": "^17.6.0",
+		"lint-staged": "^17.7.0",
 		"minimist": "^1.2.8",
 		"node-fetch": "^2.7.0"
 	},
