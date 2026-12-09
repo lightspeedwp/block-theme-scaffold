@@ -90,7 +90,7 @@
 		"glob": "^10.5.0",
 		"gray-matter": "4.0.3",
 		"husky": "^9.1.7",
-		"inquirer": "^6.5.2",
+		"inquirer": "^14.3.2",
 		"jest": "^30.5.0",
 		"jest-environment-jsdom": "^30.5.2",
 		"js-yaml": "4.1.1",
