@@ -73,6 +73,7 @@ playwright-report/
 
 # Performance monitoring
 lighthouse-reports/
+scripts/reports/
 webpack-stats.json
 stats.json
 bundle-report.html
