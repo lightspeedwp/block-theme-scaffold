@@ -6,8 +6,6 @@
  * imports it, so its types are declared once.
  */
 
-import engine from '../generate-theme.js';
-
 export type ThemeConfig = Record< string, unknown >;
 
 /** A diagnostic writer, or false for none. */
@@ -55,9 +53,25 @@ interface Engine {
 	loadSchema: () => ConfigSchema;
 }
 
-const typed = engine as Engine;
+let engine: Engine | null = null;
 
-export const generateTheme = typed.generateTheme;
-export const applyDefaults = typed.applyDefaults;
-export const validateConfig = typed.validateConfig;
-export const loadSchema = typed.loadSchema;
+function getEngine(): Engine {
+	if ( ! engine ) {
+		try {
+			engine = require( '../generate-theme.js' ) as Engine;
+		} catch ( error ) {
+			throw new Error(
+				`Failed to load theme generator: ${ ( error as Error ).message }`
+			);
+		}
+	}
+	return engine;
+}
+
+export const generateTheme = ( config: ThemeConfig, options?: GenerateOptions | boolean ) =>
+	getEngine().generateTheme( config, options );
+export const applyDefaults = ( config: ThemeConfig, now?: Date ) =>
+	getEngine().applyDefaults( config, now );
+export const validateConfig = ( config: Record< string, unknown > ) =>
+	getEngine().validateConfig( config );
+export const loadSchema = () => getEngine().loadSchema();

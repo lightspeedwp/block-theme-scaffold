@@ -46,6 +46,9 @@
 		"test:scripts": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run scripts/__tests__",
 		"test:scripts:watch": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest watch scripts/__tests__",
 		"test:scripts:coverage": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run scripts/__tests__ --coverage",
+		"test:mcp": "vitest run scripts/mcp/__tests__ --config scripts/mcp/vitest.config.mts",
+		"test:mcp:watch": "vitest watch scripts/mcp/__tests__ --config scripts/mcp/vitest.config.mts",
+		"test:mcp:coverage": "vitest run scripts/mcp/__tests__ --config scripts/mcp/vitest.config.mts --coverage",
 		"test:agents": "vitest run --include='scripts/agents/**/*.test.js'",
 		"validate:agents": "node scripts/validation/validate-agent-frontmatter.js",
 		"test:agents:watch": "vitest watch --include='scripts/agents/**/*.test.js'",
@@ -82,6 +85,7 @@
 		"test:agent-skills": "vitest run scripts/__tests__/sync-agent-skills.test.ts --coverage --coverage.include='scripts/sync-agent-skills.ts'"
 	},
 	"devDependencies": {
+		"@modelcontextprotocol/server": "2.6.0",
 		"@vitest/coverage-v8": "^5.0.5",
 		"@vitest/ui": "^5.0.5",
 		"@wordpress/scripts": "^37.3.0",
@@ -96,6 +100,7 @@
 		"minimist": "^1.2.8",
 		"node-fetch": "^3.3.2",
 		"vite": "^8.3.4",
-		"vitest": "^5.0.5"
+		"vitest": "^5.0.5",
+		"zod": "4.6.7"
 	}
 }
