@@ -12,10 +12,7 @@ import path from 'node:path';
 import { tmpdir } from 'node:os';
 
 import { CODES, GenerationError } from './errors.mts';
-import {
-	generateTheme,
-	type ThemeConfig,
-} from './generator.mts';
+import { generateTheme, type ThemeConfig } from './generator.mts';
 
 export type Action = 'create' | 'overwrite' | 'unchanged';
 
@@ -149,7 +146,9 @@ function walkFolder( folder: string ): string[] {
 		const entries = fs.readdirSync( current, { withFileTypes: true } );
 		for ( const entry of entries ) {
 			const fullPath = path.join( current, entry.name );
-			const relPath = relative ? path.join( relative, entry.name ) : entry.name;
+			const relPath = relative
+				? path.join( relative, entry.name )
+				: entry.name;
 
 			if ( entry.isDirectory() ) {
 				results.push( relPath );
@@ -228,12 +227,17 @@ function compareFiles(
  * @param preview Preview data.
  * @return Hash for approval binding.
  */
-function computeApprovalHash( preview: Omit< StoredPreview, 'approvalHash' | 'approvalTime' > ): string {
+function computeApprovalHash(
+	preview: Omit< StoredPreview, 'approvalHash' | 'approvalTime' >
+): string {
 	const data = {
 		previewId: preview.previewId,
 		config: preview.config,
 		destination: preview.destination,
-		files: preview.files.map( f => ( { path: f.path, action: f.action } ) ),
+		files: preview.files.map( ( f ) => ( {
+			path: f.path,
+			action: f.action,
+		} ) ),
 	};
 	return crypto
 		.createHash( 'sha256' )
@@ -244,7 +248,7 @@ function computeApprovalHash( preview: Omit< StoredPreview, 'approvalHash' | 'ap
 /**
  * Create a preview: stage files, compare, and store for approval.
  *
- * @param config Theme configuration.
+ * @param config      Theme configuration.
  * @param destination Destination folder (defaults to generated-themes/<slug> in scaffold).
  * @return Preview data with approval hash.
  */
@@ -253,7 +257,8 @@ export async function createPreview(
 	destination?: string
 ): Promise< Omit< StoredPreview, 'approvalTime' > > {
 	// Determine destination
-	const destPath = destination ||
+	const destPath =
+		destination ||
 		path.join(
 			process.cwd(),
 			'generated-themes',

@@ -85,7 +85,7 @@ The interactive agent is available with `npm run agent:generate`. See [docs/GENE
 
 ```bash
 npm run lint      # Lint the scripts
-npm test          # Run the tooling test suite (Jest)
+npm test          # Run the tooling test suite (Vitest)
 ```
 
 See [AGENTS.md](AGENTS.md) for the agent index and contribution rules, and [CHANGELOG.md](CHANGELOG.md) for release history.

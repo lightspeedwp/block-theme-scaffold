@@ -28,7 +28,7 @@ describe('buildFieldMapping', () => {
 	test('should build reverse variable-to-fields mapping', () => {
 		const mapping = buildFieldMapping();
 		expect(mapping.variableToFields).toHaveProperty('theme_slug');
-		expect(mapping.variableToFields['theme_slug']).toContain('slug');
+		expect(mapping.variableToFields.theme_slug).toContain('slug');
 	});
 
 	test('should include derived variables', () => {
@@ -129,7 +129,7 @@ describe('Schema to Variables Mapping Integration', () => {
 
 		// For each field → variables mapping, check that reverse mapping exists
 		for (const [field, variables] of Object.entries(mapping.fieldToVariables)) {
-			if (field === '_derived' || !Array.isArray(variables)) continue;
+			if (field === '_derived' || !Array.isArray(variables)) {continue;}
 
 			for (const variable of variables) {
 				const fields = mapping.variableToFields[variable] || [];

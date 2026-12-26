@@ -638,6 +638,7 @@ const unrenderedPaths = loadMustacheIgnore();
 
 /**
  * Check if a file path relative to template-template/ should skip mustache rendering
+ * @param relativePath
  */
 function isUnrenderedPath( relativePath ) {
 	return unrenderedPaths.some(

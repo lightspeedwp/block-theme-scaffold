@@ -233,7 +233,7 @@ describe('Schema to Variables Mapping', () => {
 			const { fieldToVariables, variableToFields } = mapping;
 
 			for (const [field, variables] of Object.entries(fieldToVariables)) {
-				if (field === '_derived' || !Array.isArray(variables)) continue;
+				if (field === '_derived' || !Array.isArray(variables)) {continue;}
 
 				for (const variable of variables) {
 					expect(variableToFields[variable]).toBeDefined();

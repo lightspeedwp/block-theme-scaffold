@@ -50,7 +50,9 @@ const DERIVED_FROM: Record< string, string > = {
  * @param config Configuration from the client.
  * @return Result.
  */
-export async function validateConfiguration( config: unknown ): Promise< ValidationResult > {
+export async function validateConfiguration(
+	config: unknown
+): Promise< ValidationResult > {
 	if ( ! config || typeof config !== 'object' || Array.isArray( config ) ) {
 		return {
 			valid: false,
@@ -151,7 +153,9 @@ export function diffValues(
  *
  * @return Description.
  */
-export async function describeConfiguration(): Promise< Record< string, unknown > > {
+export async function describeConfiguration(): Promise<
+	Record< string, unknown >
+> {
 	const schema = await loadSchema();
 	const required = new Set( schema.required || [] );
 	// Apply defaults to a minimal configuration to read the generator's own.

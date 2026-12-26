@@ -37,6 +37,7 @@ const THEME_SCAN_DIRS = [
 
 /**
  * Load and parse a JSON file, returning empty object on error.
+ * @param filePath
  */
 function loadJson(filePath) {
 	try {
@@ -58,6 +59,7 @@ function loadJson(filePath) {
  *   errors: string[],
  *   warnings: string[]
  * }
+ * @param registry
  */
 function validateRegistryStructure(registry) {
 	const errors = [];
@@ -121,6 +123,7 @@ function validateRegistryStructure(registry) {
  *   errors: string[],
  *   warnings: string[]
  * }
+ * @param registry
  */
 function validateRegistryAccuracy(registry) {
 	const errors = [];
@@ -167,6 +170,7 @@ function validateRegistryAccuracy(registry) {
  *   errors: string[],
  *   warnings: string[]
  * }
+ * @param registry
  */
 function validateSchemaMapping(registry) {
 	const errors = [];
@@ -202,6 +206,7 @@ function validateSchemaMapping(registry) {
 
 /**
  * Run all validations and return comprehensive report.
+ * @param ciMode
  */
 function runAllValidations(ciMode = false) {
 	const registry = loadJson(REGISTRY_PATH);
@@ -263,6 +268,8 @@ function runAllValidations(ciMode = false) {
 
 /**
  * Output report to console in human-readable format.
+ * @param report
+ * @param verbose
  */
 function outputReport(report, verbose = false) {
 	const status = report.status === 'PASSED' ? '✅' : '❌';

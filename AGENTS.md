@@ -81,6 +81,7 @@ When creating a pull request or issue, use the appropriate template from the org
 | Prompts | [.github/prompts/prompts.md](.github/prompts/prompts.md) |
 | Coding Standards | [.github/instructions/coding-standards.instructions.md](.github/instructions/coding-standards.instructions.md) |
 | Linting Standards | [.github/instructions/linting.instructions.md](.github/instructions/linting.instructions.md) |
+| Mustache Convention | [MUSTACHE_CONVENTION.md](./MUSTACHE_CONVENTION.md) |
 
 ---
 

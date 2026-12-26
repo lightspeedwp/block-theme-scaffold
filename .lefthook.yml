@@ -28,3 +28,8 @@ pre-commit:
       glob: 'scripts/**/*.js'
       run: npx lint-staged --config package.json
       stage_fixed: true
+
+    - name: validate-mustache-convention
+      glob: 'theme-template/**/*'
+      run: bash scripts/validate-mustache-convention.sh
+      fail: fast

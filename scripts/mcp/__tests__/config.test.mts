@@ -1,5 +1,9 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { validateConfiguration, diffValues, describeConfiguration } from '../config.mts';
+import {
+	validateConfiguration,
+	diffValues,
+	describeConfiguration,
+} from '../config.mts';
 
 describe( 'config', () => {
 	describe( 'validateConfiguration', () => {

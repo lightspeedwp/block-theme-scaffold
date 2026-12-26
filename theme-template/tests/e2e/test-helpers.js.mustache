@@ -1,0 +1,339 @@
+/**
+ * E2E Test Helpers for {{theme_name}}
+ *
+ * Reusable utility functions for end-to-end tests.
+ * These helpers simplify common test operations like navigation,
+ * element interaction, and assertions.
+ *
+ * Usage:
+ *   const { activateTheme, expectElementVisible } = require( './test-helpers' );
+ *   await activateTheme( page, requestUtils, '{{theme_slug}}' );
+ *   await expectElementVisible( page, 'header' );
+ */
+
+/**
+ * Activate the theme via WordPress REST API.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {Object} requestUtils - e2e-test-utils-playwright requestUtils
+ * @param {string} slug - Theme slug
+ */
+async function activateTheme( page, requestUtils, slug ) {
+	await requestUtils.activateTheme( slug );
+}
+
+/**
+ * Navigate to the home page.
+ *
+ * @param {Page} page - Playwright page object
+ * @returns {Promise<Response>} The page response
+ */
+async function goHome( page ) {
+	return page.goto( '/' );
+}
+
+/**
+ * Navigate to WordPress admin page.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} path - Admin path (e.g., 'post-new.php', 'edit.php?post_type=page')
+ * @returns {Promise<Response>} The page response
+ */
+async function goToAdmin( page, path = '' ) {
+	return page.goto( `/wp-admin/${ path }` );
+}
+
+/**
+ * Wait for and verify an element is visible.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} selector - CSS selector or Playwright locator string
+ * @param {Object} options - Wait options
+ * @returns {Promise<void>}
+ */
+async function expectElementVisible( page, selector, options = {} ) {
+	const element = page.locator( selector );
+	await element.waitFor( { state: 'visible', timeout: options.timeout || 5000 } );
+}
+
+/**
+ * Wait for and verify an element is NOT visible.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} selector - CSS selector or Playwright locator string
+ * @returns {Promise<void>}
+ */
+async function expectElementHidden( page, selector ) {
+	const element = page.locator( selector );
+	await element.waitFor( { state: 'hidden', timeout: 5000 } );
+}
+
+/**
+ * Click an element and wait for navigation.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} selector - CSS selector or Playwright locator string
+ * @param {Object} options - Click options
+ * @returns {Promise<void>}
+ */
+async function clickAndWaitForNavigation( page, selector, options = {} ) {
+	await Promise.all( [
+		page.waitForNavigation( { waitUntil: options.waitUntil || 'networkidle' } ),
+		page.locator( selector ).click(),
+	] );
+}
+
+/**
+ * Fill a form field and verify the value.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} selector - Input selector
+ * @param {string} value - Value to fill
+ * @returns {Promise<void>}
+ */
+async function fillField( page, selector, value ) {
+	const field = page.locator( selector );
+	await field.fill( value );
+	// Optional: verify the value was set
+	const currentValue = await field.inputValue();
+	if ( currentValue !== value ) {
+		throw new Error( `Field value mismatch: expected "${ value }", got "${ currentValue }"` );
+	}
+}
+
+/**
+ * Get all text content from elements matching a selector.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} selector - CSS selector
+ * @returns {Promise<string[]>} Array of text content
+ */
+async function getTextContents( page, selector ) {
+	const elements = page.locator( selector );
+	const count = await elements.count();
+	const contents = [];
+
+	for ( let i = 0; i < count; i++ ) {
+		const text = await elements.nth( i ).textContent();
+		if ( text ) {
+			contents.push( text.trim() );
+		}
+	}
+
+	return contents;
+}
+
+/**
+ * Verify page has no console errors.
+ *
+ * @param {Page} page - Playwright page object
+ * @returns {Promise<string[]>} Array of error messages (empty if no errors)
+ */
+async function checkForConsoleErrors( page ) {
+	const errors = [];
+
+	page.on( 'console', ( message ) => {
+		if ( message.type() === 'error' ) {
+			errors.push( message.text() );
+		}
+	} );
+
+	page.on( 'pageerror', ( error ) => {
+		errors.push( error.message );
+	} );
+
+	return errors;
+}
+
+/**
+ * Get all accessibility issues using axe-core.
+ *
+ * Usage:
+ *   const issues = await getAccessibilityIssues( page );
+ *   if ( issues.length > 0 ) {
+ *     console.log( 'Accessibility issues found:', issues );
+ *   }
+ *
+ * @param {Page} page - Playwright page object
+ * @param {Object} options - axe options
+ * @returns {Promise<Object[]>} Array of accessibility violations
+ */
+async function getAccessibilityIssues( page, options = {} ) {
+	const { injectAxe, getViolations } = require( 'axe-playwright' );
+
+	await injectAxe( page );
+
+	const violations = await getViolations( page, null, {
+		detailedReport: true,
+		...options,
+	} );
+
+	return violations;
+}
+
+/**
+ * Take a screenshot for visual comparison.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} filename - Output filename (without extension)
+ * @param {string} dir - Output directory
+ * @returns {Promise<string>} Path to saved screenshot
+ */
+async function takeScreenshot( page, filename, dir = './tests/e2e/screenshots' ) {
+	// Create directory if it doesn't exist
+	const path = require( 'path' );
+	const fs = require( 'fs' );
+
+	if ( ! fs.existsSync( dir ) ) {
+		fs.mkdirSync( dir, { recursive: true } );
+	}
+
+	const filepath = path.join( dir, `${ filename }.png` );
+	await page.screenshot( { path: filepath } );
+
+	return filepath;
+}
+
+/**
+ * Wait for a specific text to appear on the page.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} text - Text to wait for
+ * @param {Object} options - Wait options
+ * @returns {Promise<void>}
+ */
+async function waitForText( page, text, options = {} ) {
+	await page.locator( `text=${ text }` ).waitFor( {
+		state: 'visible',
+		timeout: options.timeout || 5000,
+	} );
+}
+
+/**
+ * Verify text content exists on the page.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} text - Text to find
+ * @returns {Promise<boolean>} True if text is found
+ */
+async function hasText( page, text ) {
+	try {
+		await page.locator( `text=${ text }` ).waitFor( { state: 'visible', timeout: 1000 } );
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+/**
+ * Get the page URL.
+ *
+ * @param {Page} page - Playwright page object
+ * @returns {string} Current page URL
+ */
+function getPageUrl( page ) {
+	return page.url();
+}
+
+/**
+ * Reload the page.
+ *
+ * @param {Page} page - Playwright page object
+ * @returns {Promise<Response>} The page response
+ */
+async function reloadPage( page ) {
+	return page.reload();
+}
+
+/**
+ * Get the page title.
+ *
+ * @param {Page} page - Playwright page object
+ * @returns {Promise<string>} Page title
+ */
+async function getPageTitle( page ) {
+	return page.title();
+}
+
+/**
+ * Scroll to an element.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} selector - CSS selector
+ * @returns {Promise<void>}
+ */
+async function scrollToElement( page, selector ) {
+	await page.locator( selector ).scrollIntoViewIfNeeded();
+}
+
+/**
+ * Hover over an element to trigger hover states.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} selector - CSS selector
+ * @returns {Promise<void>}
+ */
+async function hoverElement( page, selector ) {
+	await page.locator( selector ).hover();
+}
+
+/**
+ * Get an element's computed style property.
+ *
+ * @param {Page} page - Playwright page object
+ * @param {string} selector - CSS selector
+ * @param {string} property - CSS property name
+ * @returns {Promise<string>} Computed value
+ */
+async function getComputedStyle( page, selector, property ) {
+	return page.locator( selector ).evaluate( ( el, prop ) => {
+		return window.getComputedStyle( el ).getPropertyValue( prop );
+	}, property );
+}
+
+/**
+ * Wait for a condition to be true.
+ *
+ * Usage:
+ *   await waitFor( () => page.locator('.loaded').isVisible(), 5000 );
+ *
+ * @param {Function} condition - Function that returns a boolean
+ * @param {number} timeout - Maximum wait time in milliseconds
+ * @returns {Promise<void>}
+ */
+async function waitFor( condition, timeout = 5000 ) {
+	const startTime = Date.now();
+
+	while ( Date.now() - startTime < timeout ) {
+		if ( await condition() ) {
+			return;
+		}
+
+		await new Promise( ( resolve ) => setTimeout( resolve, 100 ) );
+	}
+
+	throw new Error( `Condition not met within ${ timeout }ms` );
+}
+
+module.exports = {
+	activateTheme,
+	goHome,
+	goToAdmin,
+	expectElementVisible,
+	expectElementHidden,
+	clickAndWaitForNavigation,
+	fillField,
+	getTextContents,
+	checkForConsoleErrors,
+	getAccessibilityIssues,
+	takeScreenshot,
+	waitForText,
+	hasText,
+	getPageUrl,
+	reloadPage,
+	getPageTitle,
+	scrollToElement,
+	hoverElement,
+	getComputedStyle,
+	waitFor,
+};

@@ -91,7 +91,7 @@ function loadIgnorePatterns(rootDir) {
 /**
  * Check if a path should be ignored based on patterns (simple and glob-style).
  *
- * @param {string} filePath - Path to check
+ * @param {string}   filePath - Path to check
  * @param {string[]} patterns - Ignore patterns
  * @return {boolean} True if path should be ignored
  */
@@ -115,7 +115,7 @@ function shouldIgnorePath(filePath, patterns) {
 
 		// Glob patterns with *
 		if (normalizedPattern.includes('*')) {
-			let regexPattern = normalizedPattern
+			const regexPattern = normalizedPattern
 				.replace(/[.+?^${}()|[\]\\]/g, '\\$&')
 				.replace(/\*\*/g, '__DOUBLESTAR__')
 				.replace(/\*/g, '[^/]*')
@@ -141,8 +141,8 @@ function shouldIgnorePath(filePath, patterns) {
  * Recursively scan a directory for files matching SCAN_EXTENSIONS,
  * skipping EXCLUDE_DIRS and patterns from .mustacheignore.
  *
- * @param {string} dir - Directory to scan
- * @param {string} basePath - Relative path prefix
+ * @param {string}   dir            - Directory to scan
+ * @param {string}   basePath       - Relative path prefix
  * @param {string[]} ignorePatterns - Patterns to ignore
  * @return {Array<{ fullPath: string, path: string, lines: string[] }>}
  */
@@ -235,8 +235,8 @@ function countOccurrences(content, varName) {
  * Infer type/format for a mustache variable based on name, usage, and file context.
  *
  * @param {string} varName - Variable name
- * @param {Array} usage - Usage context (line info)
- * @param {Array} files - Files where variable appears
+ * @param {Array}  usage   - Usage context (line info)
+ * @param {Array}  files   - Files where variable appears
  * @return {Object} { type: 'string'|'number'|'boolean'|'array'|'object', format?: string }
  */
 function inferVariableType(varName, usage, files) {
@@ -412,9 +412,9 @@ function categorizeVariable(varName) {
  * Returns both detailed variable metadata and a summary for reporting.
  * Detects variables in files but missing from registry, and vice versa.
  *
- * @param {Object} options - Configuration
- * @param {string[]} options.directories - Directories to scan (relative to rootDir)
- * @param {string} options.rootDir - Root directory for scanning
+ * @param {Object}   options                - Configuration
+ * @param {string[]} options.directories    - Directories to scan (relative to rootDir)
+ * @param {string}   options.rootDir        - Root directory for scanning
  * @param {string[]} options.ignorePatterns - Additional patterns to ignore
  * @return {Object} { results: {...}, sortedVariables: [...] }
  */
@@ -530,7 +530,7 @@ function buildRegistry(options = {}) {
 		const meta = variables[varName];
 		const { type, format } = inferVariableType(varName, meta.usage || [], meta.files || []);
 		meta.type = type;
-		if (format) meta.format = format;
+		if (format) {meta.format = format;}
 	}
 
 	summary.uniqueVariables = Object.keys(variables).length;

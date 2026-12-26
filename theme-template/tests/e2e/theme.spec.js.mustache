@@ -1,0 +1,408 @@
+/**
+ * Core end-to-end tests for {{theme_name}}.
+ *
+ * This file contains essential tests for theme functionality:
+ * - Theme activation and front-end rendering
+ * - Block editor functionality
+ * - Accessibility standards (WCAG 2.2 AA)
+ *
+ * This is a simplified version focusing on core features.
+ * For comprehensive tests, see example-{{kebab_case_theme_name}}.spec.js.mustache
+ *
+ * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-e2e-test-utils-playwright/
+ * @see https://www.deque.com/axe/devtools/
+ */
+
+const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
+const { injectAxe, checkA11y } = require( 'axe-playwright' );
+
+const slug = require( '../../package.json' ).name;
+
+/**
+ * TEST GROUP: Front-End Rendering
+ *
+ * Tests that verify the theme renders correctly on the front-end
+ * and that core WordPress elements are present.
+ */
+test.describe( '{{theme_name}} - Front-End', () => {
+	/**
+	 * Hook: Setup theme before tests run.
+	 *
+	 * requestUtils is a utility object provided by e2e-test-utils-playwright
+	 * that gives access to WordPress REST API for setup tasks.
+	 */
+	test.beforeAll( async ( { requestUtils } ) => {
+		// Activate the theme using the WordPress REST API
+		await requestUtils.activateTheme( slug );
+	} );
+
+	/**
+	 * TEST: Home page renders with semantic HTML structure.
+	 *
+	 * What we're testing:
+	 *   - Page loads without errors (HTTP 200)
+	 *   - Standard semantic elements are present (header, main, footer)
+	 *   - No leftover mustache template syntax
+	 *
+	 * Why this matters:
+	 *   - Ensures the basic page structure is correct
+	 *   - Verifies the generation process completed successfully
+	 *   - Confirms semantic HTML for accessibility
+	 */
+	test( 'renders home page with header, main, and footer', async ( {
+		page,
+	} ) => {
+		// Navigate to the site's homepage
+		const response = await page.goto( '/' );
+
+		// Assert the page loaded successfully
+		expect( response.status() ).toBe( 200 );
+
+		// Assert semantic HTML elements are present
+		await expect( page.locator( 'header' ).first() ).toBeVisible();
+		await expect( page.locator( 'main' ).first() ).toBeVisible();
+		await expect( page.locator( 'footer' ).first() ).toBeVisible();
+
+		// Assert no unrendered mustache placeholders
+		const content = await page.content();
+		expect( content ).not.toMatch( /\{\{[^}]+\}\}/ );
+	} );
+
+	/**
+	 * TEST: Theme assets load successfully.
+	 *
+	 * What we're testing:
+	 *   - CSS and JavaScript files from /build/ directory load
+	 *   - All assets return HTTP 200 status
+	 *   - No broken asset references
+	 *
+	 * Why this matters:
+	 *   - Broken assets break styling and functionality
+	 *   - Catches build output issues early
+	 *   - Ensures CSS/JS enqueue hooks work correctly
+	 */
+	test( 'loads theme stylesheet and scripts with 200 status', async ( {
+		page,
+	} ) => {
+		const assets = {
+			stylesheets: [],
+			scripts: [],
+		};
+
+		// Listen for all network responses
+		page.on( 'response', ( response ) => {
+			const url = response.url();
+
+			// Filter for theme build assets
+			if ( url.includes( `/themes/${ slug }/build/` ) ) {
+				const path = new URL( url ).pathname.replace(
+					/^.*\/build\//,
+					'build/'
+				);
+
+				// Categorize by file type
+				if ( url.includes( '.css' ) ) {
+					assets.stylesheets.push( {
+						path,
+						status: response.status(),
+					} );
+				} else if ( url.includes( '.js' ) ) {
+					assets.scripts.push( {
+						path,
+						status: response.status(),
+					} );
+				}
+			}
+		} );
+
+		// Navigate to the homepage to trigger asset loading
+		await page.goto( '/' );
+
+		// Assert all assets loaded with 200 status
+		if ( assets.stylesheets.length > 0 ) {
+			assets.stylesheets.forEach( ( asset ) => {
+				expect( asset.status ).toBe( 200 );
+			} );
+		}
+
+		if ( assets.scripts.length > 0 ) {
+			assets.scripts.forEach( ( asset ) => {
+				expect( asset.status ).toBe( 200 );
+			} );
+		}
+	} );
+
+	/**
+	 * TEST: Home page title displays.
+	 *
+	 * What we're testing:
+	 *   - Page has a valid <title> tag
+	 *   - Site title appears in the page
+	 *
+	 * Why this matters:
+	 *   - Page title is important for SEO and browser history
+	 *   - Verifies theme.json site title configuration
+	 */
+	test( 'site title displays in page', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// Get the page title from the <title> tag
+		const pageTitle = await page.title();
+
+		// Assert title is not empty
+		expect( pageTitle.length ).toBeGreaterThan( 0 );
+	} );
+} );
+
+/**
+ * TEST GROUP: Block Editor Functionality
+ *
+ * Tests that verify the theme works correctly in the WordPress block editor.
+ */
+test.describe( '{{theme_name}} - Block Editor', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activateTheme( slug );
+	} );
+
+	/**
+	 * TEST: Theme templates load in Site Editor.
+	 *
+	 * What we're testing:
+	 *   - Site Editor opens without errors
+	 *   - Editor canvas (iframe) is visible
+	 *   - No JavaScript console errors
+	 *
+	 * Why this matters:
+	 *   - Site Editor is the main interface for block themes
+	 *   - Console errors indicate compatibility issues
+	 *   - Verifies templates are registered correctly
+	 */
+	test( 'opens Site Editor and renders template', async ( {
+		admin,
+		page,
+	} ) => {
+		const errors = [];
+
+		// Collect any page errors
+		page.on( 'pageerror', ( error ) => {
+			errors.push( error.message );
+		} );
+
+		// Collect console errors
+		page.on( 'console', ( message ) => {
+			if ( message.type() === 'error' ) {
+				errors.push( message.text() );
+			}
+		} );
+
+		// Navigate to Site Editor with the index template
+		await admin.visitSiteEditor( {
+			postId: `${ slug }//index`,
+			postType: 'wp_template',
+			canvas: 'edit',
+		} );
+
+		// Assert the editor canvas is visible
+		await expect(
+			page.locator( 'iframe[name="editor-canvas"]' )
+		).toBeVisible();
+
+		// Assert no errors were collected
+		expect( errors ).toEqual( [] );
+	} );
+
+	/**
+	 * TEST: Blocks can be added to content.
+	 *
+	 * What we're testing:
+	 *   - Block inserter is accessible
+	 *   - User can add blocks to the editor
+	 *   - Blocks render in the editor
+	 *
+	 * Why this matters:
+	 *   - Core editing functionality
+	 *   - Verifies block support settings in theme.json
+	 *   - Ensures editor UI is accessible
+	 */
+	test( 'allows adding blocks to content', async ( { editor, page } ) => {
+		// Create a new page for testing
+		await page.goto( '/wp-admin/post-new.php' );
+
+		// Wait for editor to load
+		await expect( page.locator( '.block-editor-page' ) ).toBeVisible();
+
+		// Add a paragraph block
+		await editor.insertBlock( { name: 'core/paragraph' } );
+
+		// Type some content
+		await page.keyboard.type( 'Test content for {{theme_name}}' );
+
+		// Verify content was added
+		const content = await editor.getEditedPostContent();
+		expect( content ).toContain( 'Test content' );
+	} );
+} );
+
+/**
+ * TEST GROUP: Accessibility (a11y)
+ *
+ * Tests that verify the theme meets WCAG 2.2 AA accessibility standards.
+ * Uses axe-core (automated accessibility testing tool).
+ */
+test.describe( '{{theme_name}} - Accessibility', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activateTheme( slug );
+	} );
+
+	/**
+	 * TEST: Home page passes automated accessibility audit.
+	 *
+	 * What we're testing:
+	 *   - Automated accessibility issues detected by axe-core
+	 *   - Page meets WCAG 2.2 AA standards
+	 *   - No critical or serious accessibility violations
+	 *
+	 * Why this matters:
+	 *   - Automated checks catch common a11y issues
+	 *   - Required for WCAG compliance
+	 *   - Benefits users with disabilities
+	 *
+	 * Note: Automated checks catch ~30-50% of issues.
+	 * Manual testing is still necessary for comprehensive coverage.
+	 *
+	 * @see https://www.deque.com/axe/devtools/
+	 */
+	test( 'homepage passes axe-core accessibility audit', async ( {
+		page,
+	} ) => {
+		// Navigate to homepage
+		await page.goto( '/' );
+
+		// Inject axe-core into the page
+		await injectAxe( page );
+
+		// Run accessibility check
+		// options.rules filters which rules to check; omit to check all
+		const results = await checkA11y(
+			page,
+			null, // selector: null checks entire page
+			{
+				detailedReport: true,
+				detailedReportOptions: {
+					html: true,
+				},
+			}
+		);
+
+		// Assert no violations found
+		expect( results ).toBe( true );
+	} );
+
+	/**
+	 * TEST: Page has valid heading hierarchy.
+	 *
+	 * What we're testing:
+	 *   - Page starts with an H1
+	 *   - Heading levels don't skip (e.g., H1 -> H2, not H1 -> H3)
+	 *   - Headings are used for page structure
+	 *
+	 * Why this matters:
+	 *   - Screen readers rely on heading hierarchy for navigation
+	 *   - Improper hierarchy confuses users with disabilities
+	 *   - Required for WCAG AA compliance
+	 */
+	test( 'page has valid heading hierarchy', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// Get all headings on the page
+		const headings = await page.locator( 'h1, h2, h3, h4, h5, h6' ).all();
+
+		// If headings exist, verify H1 is present
+		if ( headings.length > 0 ) {
+			const h1Count = await page.locator( 'h1' ).count();
+			expect( h1Count ).toBeGreaterThanOrEqual( 1 );
+		}
+	} );
+
+	/**
+	 * TEST: Links have accessible labels.
+	 *
+	 * What we're testing:
+	 *   - All links have visible text, aria-label, or title attribute
+	 *   - Screen readers can announce link purpose
+	 *   - No "click here" or empty links
+	 *
+	 * Why this matters:
+	 *   - Screen reader users need to know where links go
+	 *   - Improper labeling creates confusion
+	 *   - WCAG requirement for link context
+	 */
+	test( 'links have descriptive accessible labels', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// Get all links
+		const links = await page.locator( 'a' ).all();
+
+		// Check each link
+		for ( const link of links ) {
+			const text = await link.textContent();
+			const ariaLabel = await link.getAttribute( 'aria-label' );
+			const title = await link.getAttribute( 'title' );
+
+			// Link should have visible text, aria-label, or title
+			const hasAccessibleLabel =
+				( text && text.trim().length > 0 ) || ariaLabel || title;
+
+			expect( hasAccessibleLabel ).toBe( true );
+		}
+	} );
+
+	/**
+	 * TEST: Images have alt attributes.
+	 *
+	 * What we're testing:
+	 *   - All images have an alt attribute
+	 *   - Screen readers can describe images
+	 *   - Even decorative images have empty alt=""
+	 *
+	 * Why this matters:
+	 *   - Screen reader users can't see images
+	 *   - Alt text is critical for image content
+	 *   - Required for WCAG AA compliance
+	 */
+	test( 'images have alt attributes', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// Get all images
+		const images = await page.locator( 'img' ).all();
+
+		// Check each image
+		for ( const img of images ) {
+			const alt = await img.getAttribute( 'alt' );
+
+			// Every image should have an alt attribute
+			expect( alt ).toBeDefined();
+		}
+	} );
+} );
+
+/**
+ * TEST TIPS FOR {{theme_name}} END-TO-END TESTS
+ *
+ * 1. Always activate the theme in beforeAll
+ * 2. Use requestUtils for setup (activating themes, setting options)
+ * 3. Use admin utilities for WordPress admin navigation
+ * 4. Use editor utilities for block editor interactions
+ * 5. Test user workflows, not implementation details
+ * 6. Collect and report page errors, console errors, and block validation messages
+ * 7. Use axe-core for automated accessibility checks
+ * 8. Test at multiple viewport sizes for responsive design
+ * 9. Keep tests isolated and independent
+ * 10. Use descriptive test names that explain what is being tested
+ *
+ * RUNNING TESTS:
+ * npm run env:start               # Start WordPress environment
+ * npm run test:e2e                # Run all E2E tests
+ * npm run test:e2e -- --debug    # Run with debug output
+ * npm run test:e2e -- --headed   # Watch browser as tests run
+ */

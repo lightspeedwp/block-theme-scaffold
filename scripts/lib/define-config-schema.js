@@ -3,7 +3,7 @@ const path = require( 'path' );
 const { URL } = require( 'url' );
 
 let _cachedJsonSchema = null;
-let _cachedMergedSchema = null;
+const _cachedMergedSchema = null;
 
 function loadBaseSchema() {
 	const basePath = path.resolve(
@@ -193,7 +193,7 @@ const CONFIG_SCHEMA_FALLBACK = {
 	},
 };
 
-let CONFIG_SCHEMA = (() => {
+const CONFIG_SCHEMA = (() => {
 	const jsonSchema = loadCanonicalJsonSchema();
 	return jsonSchema ? buildConfigSchema( jsonSchema ) : CONFIG_SCHEMA_FALLBACK;
 })();

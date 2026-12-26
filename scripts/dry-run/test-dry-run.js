@@ -8,11 +8,11 @@
  *
  * Temporary replacement of mustache variables with test values for running tests.
  * This creates a temporary copy of test files with placeholders replaced,
- * runs Jest/PHPUnit, then cleans up.
+ * runs Vitest/PHPUnit, then cleans up.
  *
  * All operations are logged to logs/test/YYYY-MM-DD-test-dry-run.log
  *
- * Usage: node scripts/test-dry-run.js [jest|phpunit|all]
+ * Usage: node scripts/test-dry-run.js [vitest|phpunit|all]
  */
 
 const fs = require( 'fs' );
@@ -174,7 +174,7 @@ function main() {
 	logger.info( 'Starting test dry-run...' );
 
 	const args = process.argv.slice( 2 );
-	const testType = args[ 0 ] || 'jest';
+	const testType = args[ 0 ] || 'vitest';
 
 	try {
 		// Clean up any existing temp directory
@@ -190,7 +190,7 @@ function main() {
 			'package.json',
 			'composer.json',
 			'composer.lock',
-			'jest.config.js',
+			'vitest.config.mjs',
 			'style.css',
 			'theme.json',
 			'src',
@@ -225,12 +225,12 @@ function main() {
 		// Run tests based on type
 		let success = true;
 
-		if ( testType === 'jest' || testType === 'all' ) {
-			logger.info( 'JavaScript tests started (Jest)' );
-			const jestConfigPath = path.join( tempDir, 'jest.config.js' );
-			const jestCommand = `npx jest scripts/dry-run/__tests__ --config "${ jestConfigPath }" --testPathIgnorePatterns="^$"`;
+		if ( testType === 'vitest' || testType === 'all' ) {
+			logger.info( 'JavaScript tests started (Vitest)' );
+			const vitestConfigPath = path.join( tempDir, 'vitest.config.mjs' );
+			const vitestCommand = `npx vitest run --config "${ vitestConfigPath }"`;
 			try {
-				execSync( jestCommand, {
+				execSync( vitestCommand, {
 					cwd: tempDir,
 					stdio: 'inherit',
 				} );

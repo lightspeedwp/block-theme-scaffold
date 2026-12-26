@@ -145,7 +145,9 @@ describe( 'MCP Server', () => {
 				throw new GenerationError( CODES.UNSAFE_DESTINATION, 'Unsafe' );
 			} );
 
-			expect( result.content[ 0 ].text ).toContain( CODES.UNSAFE_DESTINATION );
+			expect( result.content[ 0 ].text ).toContain(
+				CODES.UNSAFE_DESTINATION
+			);
 		} );
 
 		it( 'should return error message', async () => {
@@ -194,7 +196,10 @@ describe( 'MCP Server', () => {
 
 		it( 'should handle PREVIEW_NOT_FOUND error', async () => {
 			const result = await run( () => {
-				throw new GenerationError( CODES.PREVIEW_NOT_FOUND, 'No preview' );
+				throw new GenerationError(
+					CODES.PREVIEW_NOT_FOUND,
+					'No preview'
+				);
 			} );
 
 			expect( result.isError ).toBe( true );
@@ -202,7 +207,10 @@ describe( 'MCP Server', () => {
 
 		it( 'should handle APPROVAL_MISMATCH error', async () => {
 			const result = await run( () => {
-				throw new GenerationError( CODES.APPROVAL_MISMATCH, 'Hash mismatch' );
+				throw new GenerationError(
+					CODES.APPROVAL_MISMATCH,
+					'Hash mismatch'
+				);
 			} );
 
 			expect( result.isError ).toBe( true );
@@ -218,7 +226,10 @@ describe( 'MCP Server', () => {
 
 		it( 'should handle PARTIAL_WRITE error', async () => {
 			const result = await run( () => {
-				throw new GenerationError( CODES.PARTIAL_WRITE, 'Write failed' );
+				throw new GenerationError(
+					CODES.PARTIAL_WRITE,
+					'Write failed'
+				);
 			} );
 
 			expect( result.isError ).toBe( true );

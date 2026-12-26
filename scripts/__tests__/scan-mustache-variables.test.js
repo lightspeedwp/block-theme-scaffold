@@ -68,7 +68,7 @@ describe('Mustache Variable Scanner', () => {
 			rootDir: testDir,
 		});
 
-		const myVar = results.variables['my_var'];
+		const myVar = results.variables.my_var;
 		expect(myVar).toBeDefined();
 		expect(myVar.usage).toContainEqual(
 			expect.objectContaining({ line: 2 })

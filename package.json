@@ -38,7 +38,7 @@
 		"test:e2e:debug": "playwright test --debug",
 		"test:e2e:report": "playwright show-report",
 		"lint:dry-run": "node scripts/lint-dry-run.js",
-		"test:dry-run": "node scripts/test-dry-run.js jest",
+		"test:dry-run": "node scripts/test-dry-run.js vitest",
 		"test:dry-run:all": "node scripts/test-dry-run.js all",
 		"dry-run:all": "npm run lint:dry-run && npm run test:dry-run:all",
 		"dry-run:release": "node scripts/dry-run/release-dry-run.js release validate",

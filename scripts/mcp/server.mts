@@ -43,7 +43,9 @@ function ok( value: unknown ): ToolResult {
  * @param body Tool body (can be async).
  * @return MCP tool result.
  */
-export async function run( body: () => unknown | Promise< unknown > ): Promise< ToolResult > {
+export async function run(
+	body: () => unknown | Promise< unknown >
+): Promise< ToolResult > {
 	try {
 		return ok( await Promise.resolve( body() ) );
 	} catch ( error ) {
@@ -133,9 +135,7 @@ export function createServer(): McpServer {
 			},
 		},
 		async ( { config, destination } ) =>
-			run( () =>
-				createPreview( config, destination )
-			)
+			run( () => createPreview( config, destination ) )
 	);
 
 	server.registerTool(

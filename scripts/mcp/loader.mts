@@ -12,7 +12,12 @@ import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { execSync } from 'node:child_process';
 
-import type { ConfigSchema, SchemaError, ThemeConfig, GenerateOptions } from './generator.mts';
+import type {
+	ConfigSchema,
+	SchemaError,
+	ThemeConfig,
+	GenerateOptions,
+} from './generator.mts';
 
 const __dirname = path.dirname( fileURLToPath( import.meta.url ) );
 
@@ -57,20 +62,22 @@ export async function loadSchema(): Promise< ConfigSchema > {
 		const themeSchema = JSON.parse( themeSchemaText );
 
 		// Merge schemas: base properties + theme properties
-		const mergedRequired = new Set< string >(
-			baseSchema.required || []
-		);
+		const mergedRequired = new Set< string >( baseSchema.required || [] );
 
 		// Add theme required fields
 		if ( themeSchema.required ) {
-			themeSchema.required.forEach( ( f: string ) => mergedRequired.add( f ) );
+			themeSchema.required.forEach( ( f: string ) =>
+				mergedRequired.add( f )
+			);
 		}
 
 		// Add required from allOf items
 		if ( Array.isArray( themeSchema.allOf ) ) {
 			for ( const item of themeSchema.allOf ) {
 				if ( Array.isArray( item.required ) ) {
-					item.required.forEach( ( f: string ) => mergedRequired.add( f ) );
+					item.required.forEach( ( f: string ) =>
+						mergedRequired.add( f )
+					);
 				}
 			}
 		}
@@ -122,18 +129,21 @@ export async function applyDefaults(
 	const result = { ...config };
 
 	for ( const [ field, definition ] of Object.entries( schema.properties ) ) {
-		if ( result[ field ] === undefined && definition.default !== undefined ) {
+		if (
+			result[ field ] === undefined &&
+			definition.default !== undefined
+		) {
 			result[ field ] = definition.default;
 		}
 	}
 
 	// Apply derived values
-	if ( result.theme_slug && !result.theme_repo_url ) {
-		const author = result.author as string || 'lightspeedwp';
+	if ( result.theme_slug && ! result.theme_repo_url ) {
+		const author = ( result.author as string ) || 'lightspeedwp';
 		result.theme_repo_url = `https://github.com/${ author }/${ result.theme_slug }`;
 	}
 
-	if ( !result.license_uri ) {
+	if ( ! result.license_uri ) {
 		result.license_uri = 'https://www.gnu.org/licenses/gpl-3.0.html';
 	}
 
@@ -146,7 +156,9 @@ export async function applyDefaults(
  * @param config Configuration to validate.
  * @return Validation result with errors if invalid.
  */
-export async function validateConfig( config: Record< string, unknown > ): Promise< {
+export async function validateConfig(
+	config: Record< string, unknown >
+): Promise< {
 	valid: boolean;
 	errors: SchemaError[] | null;
 } > {
@@ -162,7 +174,7 @@ export async function validateConfig( config: Record< string, unknown > ): Promi
 	const validate = ajv.compile( jsonSchema );
 	const valid = validate( config ) as boolean;
 
-	if ( !valid ) {
+	if ( ! valid ) {
 		const errors = ( validate.errors || [] ).map( ( err ) => ( {
 			instancePath: err.instancePath || '',
 			message: err.message || 'invalid',
@@ -176,7 +188,7 @@ export async function validateConfig( config: Record< string, unknown > ): Promi
 /**
  * Generate a theme using the generate-theme.js CLI.
  *
- * @param config Configuration for the theme.
+ * @param config  Configuration for the theme.
  * @param options Generation options.
  * @return Path to the generated theme.
  */
@@ -184,12 +196,15 @@ export async function generateTheme(
 	config: ThemeConfig,
 	options?: GenerateOptions | boolean
 ): Promise< string > {
-	const opts = typeof options === 'boolean' ? { inPlace: options } : options || {};
-	const outputDir = opts.outputDir || path.join(
-		process.cwd(),
-		'generated-themes',
-		String( config.theme_slug )
-	);
+	const opts =
+		typeof options === 'boolean' ? { inPlace: options } : options || {};
+	const outputDir =
+		opts.outputDir ||
+		path.join(
+			process.cwd(),
+			'generated-themes',
+			String( config.theme_slug )
+		);
 
 	try {
 		// Build command to spawn generate-theme.js
