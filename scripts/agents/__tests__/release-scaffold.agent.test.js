@@ -5,7 +5,7 @@ const { questions } = require( '../release-scaffold.agent' );
 const { wizardInterfaces } = require( '../../lib/wizard' );
 
 test( 'release-scaffold agent runs with mock wizard', async () => {
-	const mockLogger = { info: jest.fn(), error: jest.fn(), warn: jest.fn() };
+	const mockLogger = { info: vi.fn(), error: vi.fn(), warn: vi.fn() };
 	const config = await wizardInterfaces.mock( questions, {
 		logger: mockLogger,
 	} );
@@ -21,3 +21,5 @@ test( 'release-scaffold agent runs with mock wizard', async () => {
 	);
 	expect( config.runPlaceholderCheck ).toBe( true );
 } );
+import { vi } from 'vitest';
+

@@ -11,12 +11,14 @@
  *  - Test schema validation (when implemented)
  */
 
+import { vi } from 'vitest';
+
 const { runWizard, wizardInterfaces } = require( '../wizard' );
 const fs = require( 'fs' );
 const path = require( 'path' );
 
 // Mock logger
-const logger = { info: jest.fn(), error: jest.fn() };
+const logger = { info: vi.fn(), error: vi.fn() };
 
 describe( 'wizardInterfaces', () => {
 	it( 'mock returns default/mock values', async () => {
@@ -75,7 +77,7 @@ describe( 'wizardInterfaces', () => {
 	} );
 
 	it( 'http fetches JSON configuration', async () => {
-		const fetch = jest.fn( async () => ( {
+		const fetch = vi.fn( async () => ( {
 			ok: true,
 			headers: { get: () => 'application/json' },
 			json: async () => ( { foo: 'bar' } ),
@@ -93,7 +95,7 @@ describe( 'wizardInterfaces', () => {
 	} );
 
 	it( 'http throws when the request fails', async () => {
-		const fetch = jest.fn( async () => ( {
+		const fetch = vi.fn( async () => ( {
 			ok: false,
 			status: 500,
 			statusText: 'Server Error',

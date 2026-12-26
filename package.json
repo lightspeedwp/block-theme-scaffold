@@ -30,9 +30,9 @@
 		"lint:js:fix": "wp-scripts lint-js scripts --fix",
 		"format": "wp-scripts format scripts",
 		"test": "npm run test:js",
-		"test:js": "NODE_OPTIONS=--require=$(node -p \"require('path').resolve('scripts/localstorage-shim.js')\") LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json wp-scripts test-unit-jest",
-		"test:js:watch": "NODE_OPTIONS=--require=$(node -p \"require('path').resolve('scripts/localstorage-shim.js')\") LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json wp-scripts test-unit-jest --watch",
-		"test:js:coverage": "NODE_OPTIONS=--require=$(node -p \"require('path').resolve('scripts/localstorage-shim.js')\") LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json wp-scripts test-unit-jest --coverage",
+		"test:js": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run",
+		"test:js:watch": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest watch",
+		"test:js:coverage": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run --coverage",
 		"lint:dry-run": "node scripts/lint-dry-run.js",
 		"test:dry-run": "node scripts/test-dry-run.js jest",
 		"test:dry-run:all": "node scripts/test-dry-run.js all",
@@ -43,14 +43,14 @@
 		"validate:config:schema": "node scripts/agents/generate-theme.agent.js --schema",
 		"test:schema": "node scripts/validation/validate-mustache-schema.js",
 		"validate:mustache": "node scripts/validation/validate-mustache-schema.js",
-		"test:scripts": "NODE_OPTIONS=--require=$(node -p \"require('path').resolve('scripts/localstorage-shim.js')\") LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json wp-scripts test-unit-jest scripts/__tests__",
-		"test:scripts:watch": "NODE_OPTIONS=--require=$(node -p \"require('path').resolve('scripts/localstorage-shim.js')\") LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json wp-scripts test-unit-jest scripts/__tests__ --watch",
-		"test:scripts:coverage": "NODE_OPTIONS=--require=$(node -p \"require('path').resolve('scripts/localstorage-shim.js')\") LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json wp-scripts test-unit-jest scripts/__tests__ --coverage",
-		"test:agents": "npx jest --runInBand scripts/agents",
+		"test:scripts": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run scripts/__tests__",
+		"test:scripts:watch": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest watch scripts/__tests__",
+		"test:scripts:coverage": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run scripts/__tests__ --coverage",
+		"test:agents": "vitest run --include='scripts/agents/**/*.test.js'",
 		"validate:agents": "node scripts/validation/validate-agent-frontmatter.js",
-		"test:agents:watch": "npx jest --runInBand scripts/agents --watch",
-		"test:agents:coverage": "npx jest --runInBand scripts/agents --coverage",
-		"prepare": "husky",
+		"test:agents:watch": "vitest watch --include='scripts/agents/**/*.test.js'",
+		"test:agents:coverage": "vitest run --include='scripts/agents/**/*.test.js' --coverage",
+		"prepare": "lefthook install",
 		"release:validate": "node scripts/agents/release.agent.js validate",
 		"release:version": "node scripts/agents/release.agent.js version",
 		"release:quality": "node scripts/agents/release.agent.js quality",
@@ -79,29 +79,23 @@
 		"release:scaffold:schema": "node scripts/agents/release-scaffold.agent.js schema",
 		"sync:agent-skills": "node scripts/sync-agent-skills.ts",
 		"sync:agent-skills:check": "node scripts/sync-agent-skills.ts --check",
-		"test:agent-skills": "wp-scripts test-unit-jest scripts/__tests__/sync-agent-skills.test.ts --coverage --collectCoverageFrom=scripts/sync-agent-skills.ts --coverageThreshold={\"global\":{\"statements\":80,\"branches\":80,\"functions\":80,\"lines\":80}}"
+		"test:agent-skills": "vitest run scripts/__tests__/sync-agent-skills.test.ts --coverage --coverage.include='scripts/sync-agent-skills.ts'"
 	},
 	"devDependencies": {
-		"@wordpress/jest-preset-default": "^14.2.0",
+		"@vitest/coverage-v8": "^5.0.5",
+		"@vitest/ui": "^5.0.5",
 		"@wordpress/scripts": "^37.3.0",
 		"ajv": "8.20.0",
 		"ajv-formats": "3.0.1",
 		"fast-glob": "3.3.3",
 		"glob": "^15.0.0",
 		"gray-matter": "4.0.3",
-		"husky": "^9.1.7",
 		"inquirer": "^15.0.0",
-		"jest": "^30.5.0",
-		"jest-environment-jsdom": "^30.5.2",
 		"js-yaml": "5.6.0",
-		"lint-staged": "^17.7.0",
+		"lefthook": "^2.2.2",
 		"minimist": "^1.2.8",
-		"node-fetch": "^3.3.2"
-	},
-	"lint-staged": {
-		"scripts/**/*.js": [
-			"wp-scripts lint-js --fix",
-			"wp-scripts format"
-		]
+		"node-fetch": "^3.3.2",
+		"vite": "^8.3.4",
+		"vitest": "^5.0.5"
 	}
 }

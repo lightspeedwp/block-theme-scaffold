@@ -1,0 +1,23 @@
+# Git hooks for the block theme scaffold tooling (scripts/).
+# Installed by `npm install` (the prepare script).
+# Theme files live in theme-template/ and contain {{placeholders}}, so they
+# are checked in a generated theme (.github/workflows/theme-generation.yml),
+# not here. Skip with `git commit --no-verify`.
+
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: lint
+      glob: 'scripts/**/*.js'
+      run: npm run lint --silent
+
+    - name: format
+      glob: 'scripts/**/*.js'
+      run: npx lint-staged --config package.json
+      stage_fixed: true
+
+    - name: test
+      glob: 'scripts/**/*.js'
+      run: npm run test:scripts --silent -- --bail --findRelatedTests --passWithNoTests {staged_files}
