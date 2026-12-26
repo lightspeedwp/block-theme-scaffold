@@ -1,0 +1,21 @@
+<?php
+/**
+ * PHPStan bootstrap: constants the theme defines at runtime.
+ *
+ * PHPStan runs static analysis without loading WordPress or the theme at runtime,
+ * so this file defines constants that the theme code may reference but which
+ * PHPStan would otherwise report as undefined.
+ *
+ * @package {{theme_namespace}}
+ */
+
+// Theme identification and paths.
+define( '{{upper.theme_slug}}_VERSION', '1.0.0' );
+define( '{{upper.theme_slug}}_DIR', __DIR__ . '/../../' );
+define( '{{upper.theme_slug}}_URL', 'https://example.test/wp-content/themes/{{theme_slug}}/' );
+
+// Textdomain for translations.
+define( '{{textdomain}}', '{{theme_slug}}' );
+
+// Block namespace and prefix (if used in custom blocks).
+define( '{{upper.theme_slug}}_BLOCK_NAMESPACE', '{{theme_slug_normalized}}' );

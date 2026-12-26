@@ -45,6 +45,10 @@ The `.mustacheignore` file (at `theme-template/.mustacheignore`) lists paths tha
 
 Format: one path per line, relative to `theme-template/`. Lines starting with `#` are comments. The generator will copy files in these paths unchanged, preserving their original syntax.
 
+### Template naming convention
+
+For complete details on mustache template file naming, see [MUSTACHE_CONVENTION.md](./MUSTACHE_CONVENTION.md). All template files must use the `.mustache` extension to signal to build tools and developers which files need template variable substitution.
+
 ## Generating a theme
 
 ```bash

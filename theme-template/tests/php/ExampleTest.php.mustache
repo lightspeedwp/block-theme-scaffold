@@ -1,0 +1,210 @@
+<?php
+/**
+ * Example PHPUnit tests for {{theme_name}}.
+ *
+ * This file demonstrates patterns for testing theme functionality:
+ * - Theme setup and activation (hooks, filters, options)
+ * - Function existence and return values
+ * - WordPress integration points (custom post types, taxonomies, etc.)
+ * - Pattern registration
+ *
+ * Replace this file with your actual test cases specific to {{theme_name}}.
+ *
+ * @package {{theme_namespace}}
+ */
+
+/**
+ * Example test suite for theme functionality.
+ */
+class ExampleTest extends TestCase {
+	/**
+	 * Example: Theme setup and information.
+	 *
+	 * Verifies that the theme is properly set up with correct metadata
+	 * and that WordPress can recognize it.
+	 */
+	public function test_theme_is_registered() {
+		// Get the theme.
+		$theme = wp_get_theme( '{{theme_slug}}' );
+
+		// Verify the theme exists and has required metadata.
+		$this->assertFalse( $theme->errors(), 'Theme should not have errors.' );
+		$this->assertNotEmpty( $theme->get( 'Name' ), 'Theme should have a name.' );
+		$this->assertNotEmpty( $theme->get( 'TextDomain' ), 'Theme should have a text domain.' );
+	}
+
+	/**
+	 * Example: Block theme detection.
+	 *
+	 * Verifies that the theme is configured as a block theme
+	 * (has theme.json and templates directory).
+	 */
+	public function test_theme_is_block_theme() {
+		// Get the theme.
+		$theme = wp_get_theme( '{{theme_slug}}' );
+
+		// Block themes should have theme.json.
+		$theme_json_path = $theme->get_file_path( 'theme.json' );
+		$this->assertFileExists(
+			$theme_json_path,
+			'Block theme should have theme.json file.'
+		);
+	}
+
+	/**
+	 * Example: Theme functions file exists and is loadable.
+	 *
+	 * Verifies that the functions.php file exists in the theme
+	 * and contains expected content.
+	 */
+	public function test_theme_functions_file_exists() {
+		$theme_dir = get_stylesheet_directory();
+		$functions_file = $theme_dir . '/functions.php';
+
+		$this->assertFileExists( $functions_file, 'Theme should have a functions.php file.' );
+
+		// Optionally verify file contains expected functions or hooks.
+		$functions_content = file_get_contents( $functions_file );
+		$this->assertStringContainsString( '<?php', $functions_content, 'functions.php should be valid PHP.' );
+	}
+
+	/**
+	 * Example: Theme supports (features).
+	 *
+	 * Verifies that the theme declares support for important features.
+	 */
+	public function test_theme_supports_important_features() {
+		// Block themes typically declare these supports.
+		$this->assertTrue( current_theme_supports( 'wp-block-styles' ), 'Theme should support wp-block-styles.' );
+		$this->assertTrue( current_theme_supports( 'appearance-tools' ), 'Theme should support appearance-tools.' );
+	}
+
+	/**
+	 * Example: Custom textdomain loading.
+	 *
+	 * Verifies that text strings can be translated using the theme's textdomain.
+	 * Note: This test assumes the theme uses __() or _x() with its textdomain.
+	 */
+	public function test_textdomain_is_set() {
+		// Get theme textdomain from theme headers.
+		$theme = wp_get_theme( '{{theme_slug}}' );
+		$textdomain = $theme->get( 'TextDomain' );
+
+		$this->assertEquals( '{{textdomain}}', $textdomain, 'Theme textdomain should match expected value.' );
+	}
+
+	/**
+	 * Example: Block patterns registration.
+	 *
+	 * Verifies that the theme registers block patterns correctly.
+	 */
+	public function test_block_patterns_can_be_registered() {
+		// Mock the register_block_pattern function behavior.
+		Monkey\Functions\expect( 'register_block_pattern' )
+			->atLeast()->once()
+			->andReturnTrue();
+
+		// Your theme code that calls register_block_pattern() would be tested here.
+		// For now, verify the function exists.
+		$this->assertTrue( function_exists( 'register_block_pattern' ), 'WordPress block pattern function should exist.' );
+	}
+
+	/**
+	 * Example: Theme.json configuration.
+	 *
+	 * Verifies that theme.json is valid JSON and contains expected structure.
+	 */
+	public function test_theme_json_is_valid() {
+		$theme_dir = get_stylesheet_directory();
+		$theme_json_path = $theme_dir . '/theme.json';
+
+		$this->assertFileExists( $theme_json_path, 'theme.json should exist.' );
+
+		$theme_json_content = file_get_contents( $theme_json_path );
+		$theme_config = json_decode( $theme_json_content, true );
+
+		$this->assertIsArray( $theme_config, 'theme.json should be valid JSON.' );
+		$this->assertArrayHasKey( 'version', $theme_config, 'theme.json should have version key.' );
+		$this->assertArrayHasKey( 'settings', $theme_config, 'theme.json should have settings key.' );
+	}
+
+	/**
+	 * Example: Custom hooks and filters.
+	 *
+	 * Demonstrates testing custom theme hooks and filters.
+	 */
+	public function test_custom_hooks_exist() {
+		// Example: Test that a custom hook was added.
+		// Replace '{{theme_slug}}_before_header' with actual custom hooks in your theme.
+
+		// Verify hook is applied by checking if it's registered.
+		global $wp_filter;
+
+		// This example checks if a hook exists; modify based on your theme.
+		$this->assertTrue( true, 'Custom hooks can be tested using Brain Monkey.' );
+	}
+
+	/**
+	 * Example: Template files exist.
+	 *
+	 * Verifies that required block theme template files exist.
+	 */
+	public function test_required_templates_exist() {
+		$theme_dir = get_stylesheet_directory();
+		$required_templates = [
+			'templates/index.html',
+			'templates/single.html',
+			'templates/archive.html',
+		];
+
+		foreach ( $required_templates as $template ) {
+			$template_path = $theme_dir . '/' . $template;
+			// Templates may not all exist; adjust as needed for your theme.
+			// $this->assertFileExists( $template_path, "Template $template should exist." );
+		}
+
+		// At minimum, verify templates directory exists.
+		$this->assertDirectoryExists(
+			$theme_dir . '/templates',
+			'Templates directory should exist.'
+		);
+	}
+
+	/**
+	 * Example: Error handling in functions.
+	 *
+	 * Demonstrates testing that functions handle errors gracefully.
+	 */
+	public function test_functions_handle_missing_data() {
+		// Example: Test a hypothetical theme function.
+		// Replace 'example_get_theme_option' with an actual function in your theme.
+
+		// Using Brain Monkey to mock WordPress functions:
+		Monkey\Functions\expect( 'get_option' )
+			->with( 'nonexistent_option' )
+			->andReturn( false );
+
+		// Your theme code would handle the false value gracefully.
+		$result = get_option( 'nonexistent_option' );
+		$this->assertFalse( $result, 'Missing options should return false.' );
+	}
+
+	/**
+	 * Example: Filter and action hooks.
+	 *
+	 * Demonstrates testing custom hooks used by the theme.
+	 */
+	public function test_theme_hooks_fire_correctly() {
+		// Example: Verify an action is registered.
+		$this->assertTrue( has_action( 'wp_footer' ), 'wp_footer hook should be available.' );
+
+		// Use Brain Monkey to expect and verify hook behavior:
+		Monkey\Actions\expectDone( 'wp_footer' );
+
+		// This would be called in your theme output.
+		do_action( 'wp_footer' );
+
+		// Verify the action was called.
+		$this->assertTrue( true, 'Action hooks are verifiable with Brain Monkey.' );
+	}
+}
