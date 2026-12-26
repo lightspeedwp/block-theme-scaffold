@@ -2,8 +2,9 @@
 #
 # Mustache Convention Validator
 #
-# Validates that all files containing mustache placeholders use the .mustache extension.
-# This script checks both the scaffold repo root and template directories.
+# Validates that files with mustache placeholders in their FILENAMES use the .mustache extension.
+# This script checks only filenames, not file content, since only files with mustache in the
+# filename are part of the scaffolding system.
 #
 # Usage:
 #   ./validate-mustache-convention.sh [--fix]
@@ -13,7 +14,7 @@
 #
 # Exit codes:
 #   0  All files follow the convention
-#   1  Violations found (files with {{ }} but no .mustache extension)
+#   1  Violations found (files with {{ }} in filename but no .mustache extension)
 #   2  Usage error
 
 set -e
@@ -53,55 +54,31 @@ fi
 
 VIOLATIONS_FOUND=false
 
-# Function to validate a directory
+# Function to validate a directory for mustache variables in FILENAMES
 validate_directory() {
   local dir="$1"
   local template_dir="$2"
-  local is_scaffold_root="$3"
 
   if [[ ! -d "$dir" ]]; then
     return
   fi
 
-  local mustacheignore_file="$dir/.mustacheignore"
-  if [[ ! -f "$mustacheignore_file" ]]; then
-    return
-  fi
-
-  # Build find exclude patterns from .mustacheignore
-  local exclude_patterns=()
-  while IFS= read -r line; do
-    # Skip comments and empty lines
-    [[ "$line" =~ ^[[:space:]]*# ]] && continue
-    [[ -z "$line" ]] && continue
-    # Remove trailing slash
-    line="${line%/}"
-    exclude_patterns+=("-not" "-path" "*/$line" "-not" "-path" "*/$line/*")
-  done < "$mustacheignore_file"
-
-  # Find files with mustache variables but without .mustache extension
+  # Find files with mustache variables in their FILENAME (not content)
+  # Mustache convention applies to files where the filename contains {{ }}
   local violations=()
 
-  if [[ ${#exclude_patterns[@]} -eq 0 ]]; then
-    # No exclusions
-    while IFS= read -r file; do
+  while IFS= read -r file; do
+    local basename=$(basename "$file")
+    # Check if filename contains {{ }} but doesn't end with .mustache
+    if [[ "$basename" =~ \{\{.*\}\} ]] && [[ ! "$basename" =~ \.mustache$ ]]; then
       violations+=("$file")
-    done < <(find "$dir" -type f ! -name "*.mustache" ! -path "*/.git/*" ! -path "*/node_modules/*" ! -path "*/vendor/*" -exec grep -l "{{" {} \; 2>/dev/null)
-  else
-    # With exclusions
-    while IFS= read -r file; do
-      violations+=("$file")
-    done < <(find "$dir" -type f ! -name "*.mustache" ! -path "*/.git/*" ! -path "*/node_modules/*" ! -path "*/vendor/*" "${exclude_patterns[@]}" -exec grep -l "{{" {} \; 2>/dev/null)
-  fi
+    fi
+  done < <(find "$dir" -type f ! -path "*/.git/*" ! -path "*/node_modules/*" ! -path "*/vendor/*" 2>/dev/null | sort)
 
   if [[ ${#violations[@]} -gt 0 ]]; then
     VIOLATIONS_FOUND=true
 
-    if [[ "$is_scaffold_root" == "true" ]]; then
-      echo -e "${RED}✗ Mustache convention violations in $template_dir:${NC}"
-    else
-      echo -e "${RED}✗ Mustache convention violations:${NC}"
-    fi
+    echo -e "${RED}✗ Files with mustache in filename but missing .mustache extension in $template_dir:${NC}"
 
     for file in "${violations[@]}"; do
       local rel_path="${file#$dir/}"

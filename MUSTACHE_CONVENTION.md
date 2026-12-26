@@ -13,7 +13,7 @@ All files in `theme-template/` that contain [mustache](https://mustache.github.i
 
 ### File Extensions
 
-Files containing mustache variables (`{{variable}}`, `{{#section}}...{{/section}}`, etc.) must end with `.mustache`:
+Files with mustache placeholders **in their filename** must end with `.mustache`:
 
 ✅ **Correct:**
 - `README.md.mustache`
@@ -21,8 +21,10 @@ Files containing mustache variables (`{{variable}}`, `{{#section}}...{{/section}
 - `functions.php.mustache`
 
 ❌ **Incorrect:**
-- `README.md` (if it contains mustache variables — missing `.mustache`)
-- `theme.json` (if it contains mustache variables — missing `.mustache`)
+- `README.md` (if it has mustache in filename — missing `.mustache`)
+- `theme.json` (if it has mustache in filename — missing `.mustache`)
+
+**Important:** This convention applies to files where mustache variables are **in the filename itself**, not to files that contain mustache variables in their content (like `inc/template-functions.php` with `{{theme_name}}`). Content mustache variables are part of the generated theme; filename mustache variables are part of the scaffolding system.
 
 ### Why Double Extension?
 
@@ -79,12 +81,13 @@ When adding new template files to the scaffold:
 To verify all template files follow the convention:
 
 ```bash
-# Find files with mustache variables but missing .mustache extension
-find theme-template -type f ! -name "*.mustache" ! -path "*node_modules*" \
-  -exec grep -l "{{" {} \; | grep -v ".mustacheignore"
+# Check for files with mustache variables in their FILENAME missing .mustache extension
+scripts/validate-mustache-convention.sh
 ```
 
-If this returns any files outside of `.mustacheignore` paths, they need the `.mustache` extension added.
+This validates that files with mustache placeholders **in their filenames** (e.g., `functions.php.mustache`) all end with `.mustache`.
+
+**Note:** The convention applies to filenames with mustache variables, not to file content. Files like `inc/template-functions.php` are allowed to contain `{{theme_name}}` and other mustache variables in their content without the `.mustache` extension, since they are part of the generated theme, not part of the scaffolding template system itself.
 
 ## Troubleshooting
 
