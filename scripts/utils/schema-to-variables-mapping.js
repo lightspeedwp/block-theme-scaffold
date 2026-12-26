@@ -195,7 +195,6 @@ const FIELD_TO_VARIABLES = {
 		updated_date: 'computed from generation timestamp',
 		last_updated: 'computed from generation timestamp',
 		domain: 'computed from site URL',
-		kebab_case_theme_name: 'computed from theme name (kebab-case)',
 		theme_name_xml: 'computed from theme name (XML-safe)',
 		monospace_font_family: 'computed from design system if provided',
 		monospace_font_name: 'computed from design system if provided',
@@ -236,7 +235,6 @@ const FIELD_TO_VARIABLES = {
 
 		// Context-specific variables
 		capabilities: 'generated from capabilities/permissions context',
-		team: 'generated from team/org context',
 		prefix: 'generated from slug or organization context',
 		custom_dev_url: 'computed from development environment context',
 		runtime_or_host: 'computed from runtime environment',
@@ -270,6 +268,8 @@ const FIELD_TO_VARIABLES = {
 		old_name: 'test example variable',
 		new_name: 'test example variable',
 		new_variable: 'test example variable',
+		slug: 'direct slug reference (see theme_slug)',
+		name: 'direct name reference (see theme_name)',
 		author_name: 'test example variable (should use author instead)',
 		author_email: 'test example variable (should use contact email from config)',
 		is_featured: 'test example for conditional logic',
