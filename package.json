@@ -33,6 +33,10 @@
 		"test:js": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run",
 		"test:js:watch": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest watch",
 		"test:js:coverage": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run --coverage",
+		"test:e2e": "playwright test",
+		"test:e2e:watch": "playwright test --watch",
+		"test:e2e:debug": "playwright test --debug",
+		"test:e2e:report": "playwright show-report",
 		"lint:dry-run": "node scripts/lint-dry-run.js",
 		"test:dry-run": "node scripts/test-dry-run.js jest",
 		"test:dry-run:all": "node scripts/test-dry-run.js all",
@@ -91,6 +95,7 @@
 	},
 	"devDependencies": {
 		"@modelcontextprotocol/server": "2.6.0",
+		"@playwright/test": "^1.64.1",
 		"@vitest/coverage-v8": "^5.0.5",
 		"@vitest/ui": "^5.0.5",
 		"@wordpress/scripts": "^37.3.0",

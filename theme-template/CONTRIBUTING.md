@@ -1,144 +1,243 @@
 ---
-title: Contributing Guidelines
-description: Guidelines for contributing to the project
-category: Project
-type: Guide
-audience: Developers
-date: 2025-12-01
+title: Contributing to {{theme_name}}
+description: Guidelines for contributing to this WordPress block theme
+version: 1.0
 ---
 
-Thank you for your interest in contributing to {{theme_name}}! We welcome contributions from everyone.
+# Contributing to {{theme_name}}
+
+Thank you for your interest in contributing to {{theme_name}}! This is a WordPress block theme generated from [lightspeedwp/block-theme-scaffold](https://github.com/lightspeedwp/block-theme-scaffold).
 
 ## Code of Conduct
 
-This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
+This project adheres to the [LightSpeed Code of Conduct](https://github.com/lightspeedwp/.github/blob/develop/CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 
-## How to Contribute
+---
 
-### Reporting Bugs
+## 🚀 Quick Start
 
-Before creating bug reports, please check the [existing issues]({{theme_repo_url}}/issues) to see if the problem has already been reported. If you're unable to find an open issue addressing the problem, [open a new one]({{theme_repo_url}}/issues/new).
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd <repository-name>
+   ```
 
-When creating a bug report, please include:
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-- A clear and descriptive title
-- Steps to reproduce the issue
-- Expected behavior
-- Actual behavior
-- Screenshots (if applicable)
-- WordPress version
-- Theme version
-- Browser and version
-- Any relevant error messages
+3. **Read the guides:**
+   - [DEVELOPMENT.md](./DEVELOPMENT.md) — Setup and workflow
+   - [AGENTS.md](./AGENTS.md) — Agent instructions and standards
+   - [guidelines/](./guidelines/) — Accessibility, CSS architecture, testing
 
-### Suggesting Enhancements
+4. **Create a branch:**
+   ```bash
+   git checkout -b feat/my-feature
+   ```
 
-Enhancement suggestions are welcome! Please [open an issue]({{theme_repo_url}}/issues/new) with:
+5. **Make changes, test, and submit a PR**
 
-- A clear and descriptive title
-- Detailed description of the enhancement
-- Use cases for the enhancement
-- Any relevant examples or mockups
+---
 
-### Pull Requests
+## Getting Started
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Add or update tests as needed
-5. Update documentation if necessary
-6. Ensure all tests pass (`npm test`)
-7. Ensure code follows project standards (`npm run lint`)
-8. Commit your changes (`git commit -m 'Add amazing feature'`)
-9. Push to the branch (`git push origin feature/amazing-feature`)
-10. Open a Pull Request
+### 1. Start with an Issue
 
-#### Pull Request Guidelines
+- Use the [issue templates](https://github.com/lightspeedwp/.github/issues/new/choose) from the LightSpeed organisation
+- Provide clear details: reproduction steps, expected behavior, actual behavior
+- Reference relevant standards and documentation
 
-- Keep pull requests focused on a single feature or bug fix
-- Include a clear description of what the PR does
-- Reference any related issues
-- Update the changelog for user-facing changes
-- Ensure all checks pass
-- Request review from maintainers
+### 2. Development Setup
 
-## Development Setup
+**Prerequisites:**
+- Node.js 20+
+- npm 10+
 
-See [DEVELOPMENT.md](docs/DEVELOPMENT.md) for detailed setup instructions.
-
-### Quick Start
-
+**Installation:**
 ```bash
-git clone {{theme_repo_url}}
-cd {{theme_slug}}
+git clone <repository-url>
+cd <repository-name>
 npm install
-composer install
-npm run start
+npm start  # Watch mode for development
 ```
 
-## Coding Standards
+**Verify setup:**
+```bash
+npm run lint
+npm test
+```
 
-- **PHP**: Follow WordPress coding standards
-- **JavaScript**: Use WordPress JavaScript standards
-- **CSS**: Follow WordPress CSS standards
-- **Commits**: Use conventional commit format
+### 3. Branching Strategy
 
-### Running Tests
+**Format:** `{type}/{scope}-{title}`
+
+**Examples:**
+- `feat/dark-mode-support`
+- `fix/theme-json-validation`
+- `docs/setup-instructions`
+
+**Allowed types:** `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `perf`
+
+**Rules:**
+- Always branch from `develop` or `main`
+- Use lowercase kebab-case
+- Never commit directly to `main`, `develop`, or `release/*` branches
+
+### 4. Coding Standards
+
+- **PHP:** [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/)
+- **JavaScript:** [Gutenberg Coding Guidelines](https://developer.wordpress.org/block-editor/contributors/code/coding-guidelines/)
+- **CSS:** [BEM](https://bem.info/) methodology (`.block__element--modifier`)
+- **Block Development:** Prefer `theme.json` and block components over custom CSS
+- **Accessibility:** WCAG 2.2 AA compliance
+- **Translation:** Use `{{text_domain}}` text domain for all user-facing strings
+
+---
+
+## Before You Contribute
+
+1. **Read the agent instructions:**
+   See [AGENTS.md](./AGENTS.md) and [.claude/README.md](./.claude/README.md) for coding standards and agent rules that all contributions must follow.
+
+2. **Follow the branching strategy** (see above)
+
+3. **Add changelog entries:**
+   - Every code change needs a `CHANGELOG.md` entry in [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) format
+   - Add entries under `## [Unreleased]`
+   - Format: Added, Changed, Deprecated, Removed, Fixed, Security
+
+   **Example:**
+   ```markdown
+   ## [Unreleased]
+
+   ### Added
+   - New dark mode style variation
+
+   ### Fixed
+   - Theme JSON validation for custom gradients
+   ```
+
+---
+
+## Testing Your Changes
+
+Before submitting a pull request:
 
 ```bash
-# JavaScript, PHP and end-to-end, as CI runs them
-npm run test:unit && composer run test && npm run test:e2e
-
-# JavaScript only
-npm run test:unit
-
-# PHP only
-composer run test
-
-# End-to-end tests
-npm run test:e2e
-
-# Linting
-npm run lint
+npm run lint       # Lint JavaScript, CSS, and configuration files
+npm run build      # Build the theme
+npm test           # Run all tests (Jest, Playwright, PHP)
 ```
 
-## Theme Structure
+**Run specific tests:**
+```bash
+npm run test:unit        # Unit tests only
+npm run test:e2e         # End-to-end tests only
+composer run test        # PHPUnit tests
+```
+
+**Coverage requirements:**
+- Maintain existing test coverage levels
+- Add tests for new features
+- Document any untested changes
+
+---
+
+## Pull Requests
+
+### Before Opening a PR
+
+✅ Run all linters and tests  
+✅ Add or update changelog entries  
+✅ Document any breaking changes  
+✅ Ensure branch name follows convention  
+✅ Link related issues  
+
+### PR Template
+
+This repository uses **LightSpeed organisation PR templates:**
+- [PR Templates](https://github.com/lightspeedwp/.github/tree/develop/.github/PULL_REQUEST_TEMPLATE)
+- Do not add local templates; use the org templates
+
+### Submitting a PR
+
+1. Push your branch to GitHub
+2. Open a pull request against `develop` or the working branch
+3. Use the appropriate PR template from lightspeedwp/.github
+4. Link any related issues using `Closes #123` or `Relates to #456`
+5. Provide testing instructions for reviewers
+6. Ensure all CI checks pass
+7. Request review from maintainers
+
+### PR Guidelines
+
+- Keep PRs focused on a single feature or bug fix
+- Include all relevant test updates
+- Update documentation if behavior changed
+- Provide before/after examples if visual
+- For template changes, show generated output
+
+---
+
+## Repository Structure
 
 ```
 {{theme_slug}}/
-├── .github/            # GitHub workflows and templates
-├── assets/             # Static assets
-├── inc/                # PHP includes
-├── parts/              # Template parts
-├── patterns/           # Block patterns
-├── src/                # Source files
-├── styles/             # Style variations
-├── templates/          # Block templates
-├── tests/              # Test files
-└── public/             # Built assets
+├── functions.php          # Theme bootstrap
+├── theme.json             # Theme settings and styles
+├── style.css              # Stylesheet header
+├── inc/                   # PHP includes
+├── parts/                 # Template parts
+├── patterns/              # Block patterns
+├── templates/             # Block templates
+├── styles/                # Style variations
+├── src/                   # Source files (JS, CSS)
+├── tests/                 # Test files
+├── guidelines/            # Coding and contribution guidelines
+├── docs/                  # Documentation
+├── .github/               # GitHub workflows and templates
+├── DEVELOPMENT.md         # Development setup guide
+├── AGENTS.md              # Agent instructions
+├── CONTRIBUTING.md        # This file
+└── CHANGELOG.md           # Version history
 ```
 
-## Documentation
+---
 
-- All public functions should be documented
-- Update README.md for significant changes
-- Keep changelog updated
-- Document any breaking changes
+## Standards and Guidelines
 
-## Security
+**Key Resources:**
+- **Block Theme Development:** See [AGENTS.md](./AGENTS.md) — prefer `theme.json` and block components
+- **WordPress Skills:** See `.claude/skills/` for WordPress-specific agent skills and documentation
+- **Guidelines:** See `guidelines/` for accessibility, CSS, testing, and more
+- **LightSpeed Standards:** See [organisation repository](https://github.com/lightspeedwp/.github/tree/develop/instructions)
 
-If you discover a security vulnerability, please send an email to {{security_email}} instead of using the issue tracker.
+**When to Update Documentation:**
+- Any user-facing change should update relevant docs
+- Breaking changes must be documented
+- New features should include examples
 
-## License
+---
 
-By contributing to {{theme_name}}, you agree that your contributions will be licensed under the {{license}} license.
+## Questions or Issues?
 
-## Recognition
+- **GitHub Issues:** Use the [issue templates](https://github.com/lightspeedwp/.github/issues/new/choose) from lightspeedwp/.github
+- **Documentation:** See `guidelines/`, `docs/`, and [DEVELOPMENT.md](./DEVELOPMENT.md)
+- **Agent instructions:** See [AGENTS.md](./AGENTS.md) and [.claude/README.md](./.claude/README.md)
+- **LightSpeed Org:** See [lightspeedwp/.github](https://github.com/lightspeedwp/.github)
 
-Contributors will be recognized in the project's contributors list and changelog.
+---
 
-## Questions?
+## See Also
 
-Feel free to [open an issue]({{theme_repo_url}}/issues/new) or contact the maintainers if you have any questions about contributing.
+- [DEVELOPMENT.md](./DEVELOPMENT.md) — Local development setup
+- [AGENTS.md](./AGENTS.md) — Agent instructions and coding rules
+- [.claude/README.md](./.claude/README.md) — Claude Code configuration
+- [LightSpeed Contributing Guide](https://github.com/lightspeedwp/.github/blob/develop/CONTRIBUTING.md) — Organisation guidelines
+- [Block Theme Scaffold](https://github.com/lightspeedwp/block-theme-scaffold) — Generator and tooling
 
-Thank you for contributing to {{theme_name}}! 🎉
+---
+
+**Thank you for contributing to {{theme_name}}! 🎉**

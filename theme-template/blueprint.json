@@ -1,0 +1,29 @@
+{
+	"title": "{{theme_name}}",
+	"description": "{{description}}",
+	"landingPage": "/",
+	"plugins": [
+		"secure-custom-fields"
+	],
+	"theme": "{{theme_slug}}",
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginSlug": "secure-custom-fields",
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "activateTheme",
+			"themeSlug": "{{theme_slug}}"
+		},
+		{
+			"step": "runWpCli",
+			"command": "rewrite flush --hard"
+		},
+		{
+			"step": "login"
+		}
+	]
+}

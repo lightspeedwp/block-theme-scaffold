@@ -1,132 +1,183 @@
----
-title: {{theme_name}} Development
-description: Setup and contribution guide for {{theme_name}} block theme development
-type: Guide
-last_updated: 2026-12-26
----
+# Development Guide for {{theme_name}}
 
-# {{theme_name}} Development
-
-Quick start guide for {{theme_name}} block theme development. See [docs/](docs/) for comprehensive guides.
+This guide covers local development setup and workflows for {{theme_name}}.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 26.13.0 or later (see `.nvmrc`)
-- [npm](https://www.npmjs.com/) 10 or later
-- [Composer](https://getcomposer.org/) (for PHP dependencies)
+- **Node.js:** 24.x or later
+- **npm:** 10.x or later
+- **Git:** For version control
 
-## Installation & Setup
+## Local Setup
 
-1. **Install dependencies:**
+### 1. Clone and Install
 
+```bash
+git clone <repository-url>
+cd <repository-name>
+npm install
+```
+
+### 2. Create a Local Claude Settings Override
+
+```bash
+cp .claude/settings.local.json.example .claude/settings.local.json
+```
+
+Edit `.claude/settings.local.json` to customize Claude Code settings for your machine.
+
+## Common Tasks
+
+### Linting and Formatting
+
+```bash
+# Lint JavaScript, CSS, and configuration files
+npm run lint
+
+# Format code with Prettier
+npm run format
+```
+
+### Testing
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm test -- --watch
+```
+
+### Building
+
+```bash
+# Watch mode (development)
+npm run start
+
+# Build once (production)
+npm run build
+```
+
+## Workflow
+
+### Creating a Feature
+
+1. **Create a branch:**
    ```bash
-   npm install && composer install
+   git checkout develop
+   git pull
+   git checkout -b feat/my-feature
    ```
 
-   > **Note on scripts:** npm 11+ only runs install scripts with `allowScripts` approval. This theme's dependencies use prebuilt binaries, so no approval needed.
+2. **Make changes** to theme files, patterns, or styles
 
-2. **Start the WordPress environment:**
-
+3. **Validate your code:**
    ```bash
-   npm run env:start
-   # Visit: http://localhost:8888
+   npm run lint
+   npm test
    ```
 
-3. **Start development mode:**
-
-   ```bash
-   npm run start
+4. **Add a changelog entry:**
+   Edit `CHANGELOG.md` under `## [Unreleased]`:
+   ```markdown
+   ### Added
+   - Description of the new feature
    ```
 
-## Development Scripts
+5. **Commit and push:**
+   ```bash
+   git add .
+   git commit -m "feat: description of change"
+   git push origin feat/my-feature
+   ```
 
-**Build:**
+6. **Open a pull request:**
+   - Base branch: `develop`
+   - Use the PR template from [lightspeedwp/.github](https://github.com/lightspeedwp/.github/tree/develop/.github/PULL_REQUEST_TEMPLATE)
 
-- `npm run start` - Watch mode with hot reload
-- `npm run build` - Production build
+### Fixing a Bug
 
-**Quality:**
+Same as features, but use `fix/` prefix:
 
-- `npm run lint` - Run all linters (JavaScript, CSS, JSON, Markdown, PHP)
-- `npm run format` - Format code with Prettier
-- `npm run test` - Run all tests
-
-**Testing:**
-
-- `npm run test:unit` - Vitest unit tests (JavaScript)
-- `npm run test:e2e` - Playwright end-to-end tests (requires `npm run env:start`)
-- `composer run test` - PHPUnit tests (PHP)
-
-**Environment:**
-
-- `npm run env:start` - Start local WordPress with wp-env
-- `npm run env:stop` - Stop the local environment
-- `npm run env:destroy` - Clean up the environment completely
+```bash
+git checkout -b fix/bug-description
+```
 
 ## Project Structure
 
 | Path | Purpose |
 | --- | --- |
-| `src/` | Build source (blocks, scripts, styles) |
-| `inc/` | PHP code (functions, helpers) |
-| `patterns/` | Block patterns for the theme |
-| `templates/` | Block templates |
-| `parts/` | Template parts |
-| `theme.json` | Theme settings and styles |
-| `tests/` | All tests (unit, e2e) |
-| `phpunit/` | PHP unit tests and PHPStan bootstrap |
-| `docs/` | Theme documentation |
+| `theme.json` | Block theme configuration, settings, styles |
+| `templates/` | Theme templates |
+| `parts/` | Template parts (header, footer, etc.) |
+| `patterns/` | Reusable block patterns |
+| `src/` | JavaScript/TypeScript source files |
+| `styles/` | CSS/SCSS global styles |
+| `inc/` | PHP custom functionality (optional) |
+| `languages/` | Translation files |
+| `guidelines/` | Coding, testing, and accessibility guidelines |
+| `.claude/` | Claude Code configuration |
+| `.github/` | GitHub workflows and configuration |
 
-**Generated files** (do not edit):
+## Block Theme Development
 
-- `build/` - Built theme output
-- `vendor/` - Composer dependencies
-- `node_modules/` - npm dependencies
+This theme uses WordPress block theme conventions:
 
-## Git Hooks
+- **theme.json** — Global settings and styles (preferred over custom CSS)
+- **Templates** — Full-page and singular post/page templates
+- **Template Parts** — Reusable page sections (header, footer, sidebar, etc.)
+- **Patterns** — Starter layouts and block patterns
+- **Block components** — Use `@wordpress/components` for custom blocks
 
-`npm install` sets up a pre-commit hook with [Lefthook](https://lefthook.dev/). The hook checks:
+## Styling
 
-1. Branch naming: `{type}/{scope}-{title}` (e.g., `feat/hero-block`)
-2. Code changes include `CHANGELOG.md` entries under `[Unreleased]`
-3. Build still works when `src/` changes
-4. Staged files pass linters and schema validation
+Prefer `theme.json` for all styling:
 
-Skip a check with `LEFTHOOK_EXCLUDE=build git commit`, or all with `--no-verify`.
+- **Global colors** — Define in `theme.json` settings
+- **Typography** — Set up in `theme.json` settings
+- **Spacing** — Use `theme.json` for padding/margins
+- **Custom CSS** — Only when absolutely necessary; keep it minimal
 
-## Internationalization
-
-Use the text domain `{{text_domain}}` for all user-facing strings:
-
-**JavaScript:**
-
-```javascript
-__( 'Text', '{{text_domain}}' )
-_x( 'Text with context', 'context', '{{text_domain}}' )
-```
-
-**PHP:**
-
-```php
-__( 'Text', '{{text_domain}}' )
-_x( 'Text with context', 'context', '{{text_domain}}' )
-```
-
-## Coding Standards
-
-- **CSS:** [BEM](https://bem.info/) naming (`block__element--modifier`)
-- **JavaScript:** [Gutenberg Coding Guidelines](https://developer.wordpress.org/block-editor/contributors/code/coding-guidelines/)
-- **PHP:** [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/)
-- **Accessibility:** WCAG 2.2 AA
-
-Run `npm run lint` to check standards automatically.
+For custom CSS, use BEM naming in `styles/` files. See `guidelines/css-architecture.md`.
 
 ## Documentation
 
-- **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- **Build Process:** [docs/BUILD_PROCESS.md](docs/BUILD_PROCESS.md)
-- **Testing:** [docs/TESTING.md](docs/TESTING.md)
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Contribution guidelines
+- [AGENTS.md](./AGENTS.md) — Agent instructions and coding rules
+- [.claude/README.md](./.claude/README.md) — Claude Code setup
+- `guidelines/` — Accessibility, CSS, testing, and prompt guidelines
+- `docs/` — Detailed guides (if present)
 
----
+## CI/CD
 
-**{{theme_name}}** v{{version}} | [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)
+GitHub Actions workflows run automatically on pull requests:
+
+- **Linting:** JavaScript, CSS, Markdown, theme.json validation
+- **Tests:** Verify theme builds and validates correctly
+
+All checks must pass before merging to `develop`.
+
+## Troubleshooting
+
+### Linting fails
+
+Run the formatter:
+```bash
+npm run format
+npm run lint:fix
+```
+
+### Tests fail
+
+Check test output for details. Common issues:
+
+- **Node.js version:** Ensure Node 24+ is installed
+- **Dependencies:** Run `npm install`
+- **theme.json:** Ensure it's valid JSON (check syntax)
+
+## Getting Help
+
+- **Issues:** Use templates from [lightspeedwp/.github](https://github.com/lightspeedwp/.github/tree/develop/.github/ISSUE_TEMPLATE)
+- **Documentation:** See `guidelines/` and `docs/`
+- **Agent instructions:** See [AGENTS.md](./AGENTS.md) and [.claude/README.md](./.claude/README.md)
+- **WordPress Docs:** [developer.wordpress.org](https://developer.wordpress.org/block-editor/)

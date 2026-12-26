@@ -1,34 +1,23 @@
----
-title: Workflows Directory
-description: CI/CD workflow automation and configuration
-category: Project
-type: Index
-audience: Developers
-date: 2025-12-01
----
+# GitHub Workflows
 
-# GitHub Actions Workflows
-
-This directory contains GitHub Actions workflow definitions for the scaffold
-repository. Generated themes carry their own workflows from
-[`theme-template/.github/workflows/`](../../theme-template/.github/workflows/).
+This folder contains GitHub Actions workflows for the block-theme-scaffold.
 
 ## Workflows
 
-| Workflow | Description |
-|----------|-------------|
-| **block-theme-build-and-e2e.yml** | Runs the scaffold tooling's lint and unit tests on push/PR |
-| **code-quality.yml** | JS test coverage (Codecov) and ESLint reports on push/PR |
-| **theme-generation.yml** | Generates themes from fixture configs and runs the generated theme's lint, tests, build, PHP checks and E2E |
-| **theme-json-validate.yml** | Validates `theme-template/theme.json` against the local schema |
-| **release-scaffold.yml** | Validates a scaffold release on `v*.*.*` tags |
+- **build-and-test.yml** — Linting, testing, and build verification
+- **release.yml** — Automated release workflow (optional)
 
-## Configuration
+## Pull Request Templates
 
-Required repository secrets:
+This repository inherits **pull request and issue templates from the LightSpeed organisation:**
 
-- `CODECOV_TOKEN` - Codecov upload token (optional; the upload does not fail the build)
+- **PR Templates:** https://github.com/lightspeedwp/.github/tree/develop/.github/PULL_REQUEST_TEMPLATE
+- **Issue Templates:** https://github.com/lightspeedwp/.github/tree/develop/.github/ISSUE_TEMPLATE
 
-## Usage
+Do not add duplicate templates to this repository. All projects in the organisation use the shared templates from `lightspeedwp/.github`.
 
-GitHub Actions automatically executes these workflows based on configured triggers. Check individual workflow files for specific configuration details.
+## CI/CD Status
+
+All workflows must pass before merging pull requests to `develop`.
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for contribution guidelines.

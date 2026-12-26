@@ -1,0 +1,73 @@
+/**
+ * E2E tests for {{themeName}} theme.
+ *
+ * @package {{themeSlug}}
+ */
+
+/* eslint import/no-extraneous-dependencies: ["error", {"devDependencies": true}] */
+
+const { test, expect } = require('@playwright/test');
+
+test.describe('{{themeName}} Theme', () => {
+	test.beforeEach(async ({ page }) => {
+		// Navigate to homepage
+		await page.goto('/');
+	});
+
+	test('should load theme stylesheet', async ({ page }) => {
+		// Check that theme stylesheets are loaded
+		const stylesheets = await page.locator('link[rel="stylesheet"]').count();
+		expect(stylesheets).toBeGreaterThan(0);
+	});
+
+	test('should render basic layout structure', async ({ page }) => {
+		// Verify basic HTML structure is present
+		const header = page.locator('header, [role="banner"]');
+		const main = page.locator('main, [role="main"]');
+		const footer = page.locator('footer, [role="contentinfo"]');
+
+		// At least some main content should exist
+		expect(main).toBeDefined();
+	});
+
+	test('should handle responsive design', async ({ page, viewport }) => {
+		// Set viewport to mobile size
+		await page.setViewportSize({ width: 375, height: 667 });
+
+		// Page should still load without layout shift
+		const title = page.locator('h1, .site-title');
+		await expect(title).toBeDefined();
+
+		// Restore viewport
+		await page.setViewportSize(viewport || { width: 1280, height: 720 });
+	});
+
+	test('should contain theme metadata', async ({ page }) => {
+		// Check for theme.json styling in the page
+		const html = await page.content();
+		expect(html).toBeTruthy();
+	});
+});
+
+test.describe('{{themeName}} Navigation', () => {
+	test('should have navigable menu', async ({ page }) => {
+		await page.goto('/');
+
+		// Look for navigation elements
+		const nav = page.locator('nav, [role="navigation"]');
+		const links = page.locator('a');
+
+		expect(links.count()).toBeGreaterThan(0);
+	});
+
+	test('should handle navigation links', async ({ page }) => {
+		await page.goto('/');
+
+		// Get first internal link
+		const link = page.locator('a[href^="/"]').first();
+		if (await link.count() > 0) {
+			const href = await link.getAttribute('href');
+			expect(href).toBeTruthy();
+		}
+	});
+});

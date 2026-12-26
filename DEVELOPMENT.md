@@ -1,100 +1,154 @@
----
-title: Block Theme Scaffold Development
-description: Setup and contribution guide for the block theme generator scaffold
-type: Guide
-last_updated: 2026-12-26
----
+# Development Guide
 
-# Block Theme Scaffold Development
-
-This is a **generator scaffold**, not a WordPress repository. It provides tooling to create block theme templates.
+This guide covers local development setup and workflows for the block-theme-scaffold.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 26.13.0 or later (see `.nvmrc`)
-- [npm](https://www.npmjs.com/) 10 or later
+- **Node.js:** 24.x or later
+- **npm:** 10.x or later
+- **Git:** For version control
 
-## Installation & Setup
+## Local Setup
 
-1. **Install dependencies:**
+### 1. Clone and Install
 
+```bash
+git clone https://github.com/lightspeedwp/block-theme-scaffold.git
+cd block-theme-scaffold
+npm install
+```
+
+### 2. Create a Local Claude Settings Override
+
+```bash
+cp .claude/settings.local.json.example .claude/settings.local.json
+```
+
+Edit `.claude/settings.local.json` to customize Claude Code settings for your machine.
+
+## Common Tasks
+
+### Generate a Theme
+
+To create a new theme from the scaffold:
+
+```bash
+npm run generate:theme -- --config my-theme-config.json
+```
+
+Or interactively:
+
+```bash
+npm run generate:theme
+```
+
+See `theme-template/` for the template structure.
+
+### Linting and Testing
+
+```bash
+# Lint JavaScript, CSS, and configuration files
+npm run lint
+
+# Format code with Prettier
+npm run format
+
+# Run all tests
+npm test
+```
+
+## Workflow
+
+### Creating a Feature
+
+1. **Create a branch:**
    ```bash
-   npm install
+   git checkout develop
+   git pull
+   git checkout -b feat/my-feature
    ```
 
-   > **Note on scripts:** npm 11+ only runs install scripts with `allowScripts` approval. This scaffold's dependencies use prebuilt binaries, so no approval needed.
+2. **Make changes** to `theme-template/` or scaffold tooling
 
-2. **Verify the setup:**
-
+3. **Validate your code:**
    ```bash
    npm run lint
-   npm run test:agent-skills
+   npm test
    ```
 
-## Development Scripts
+4. **Add a changelog entry:**
+   Edit `CHANGELOG.md` under `## [Unreleased]`:
+   ```markdown
+   ### Added
+   - Description of the new feature
+   ```
 
-**Agent Tooling** (TypeScript scripts in `scripts/`):
+5. **Commit and push:**
+   ```bash
+   git add .
+   git commit -m "feat: description of change"
+   git push origin feat/my-feature
+   ```
 
-- `npm run sync:agent-skills` - Sync WordPress agent skills from the vendored source
-- `npm run test:agent-skills` - Run Jest tests for agent tooling (80% coverage enforced)
+6. **Open a pull request:**
+   - Base branch: `develop`
+   - Use the PR template from [lightspeedwp/.github](https://github.com/lightspeedwp/.github/tree/develop/.github/PULL_REQUEST_TEMPLATE)
 
-**Theme Template** (the actual generated theme template in `theme-template/`):
+### Fixing a Bug
 
-- See `theme-template/DEVELOPMENT.md` for theme template development
+Same as features, but use `fix/` prefix:
 
-**Validation:**
-
-- `npm run lint` - Lint all source files and configuration
-- `npm run format:check` - Check code formatting
+```bash
+git checkout -b fix/bug-description
+```
 
 ## Project Structure
 
 | Path | Purpose |
 | --- | --- |
-| `theme-template/` | The source for generated block themes (see `theme-template/DEVELOPMENT.md`) |
-| `scripts/` | TypeScript tooling (agent skills sync, generators, etc.) |
-| `.agents/skills/` | Symlinks to shared agent skills from `.agents/` |
-| `.github/agents/` | Scaffolds's own agents and workflows |
-| `docs/` | Scaffold documentation |
-
-## Git Hooks
-
-`npm install` sets up a pre-commit hook with [Lefthook](https://lefthook.dev/). The hook:
-
-1. Checks branch naming: `{type}/{scope}-{title}` (e.g., `feat/sync-skills`)
-2. Requires `CHANGELOG.md` entries for code changes
-3. Runs linters on staged files
-4. Validates agent tooling tests
-
-Skip a check with `LEFTHOOK_EXCLUDE=check1,check2 git commit`, or all with `--no-verify`.
-
-## Testing Agent Skills
-
-The agent tooling is tested with Jest. Before submitting changes:
-
-```bash
-npm run test:agent-skills
-```
-
-Coverage is enforced at 80%. Check coverage with:
-
-```bash
-npm run test:agent-skills -- --coverage
-```
-
-## Generating a Theme from This Scaffold
-
-The `theme-template/` folder is the source for generated themes. To create a new theme:
-
-1. See `theme-template/DEVELOPMENT.md` for the template's own development guide
-2. Use your generation tooling to copy `theme-template/` and substitute mustache variables
+| `theme-template/` | Template for generated themes |
+| `scripts/` | Node.js generator tooling |
+| `docs/` | Documentation |
+| `.claude/` | Claude Code configuration |
+| `.github/` | GitHub workflows and configuration |
+| `tests/` | Tests for the scaffold itself |
 
 ## Documentation
 
-- **Theme Template:** [theme-template/DEVELOPMENT.md](theme-template/DEVELOPMENT.md)
-- **Agent Skills:** `.agents/skills/VENDORED.md` (what's included and from where)
-- **Coding Standards:** `.github/instructions/coding-standards.instructions.md`
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Contribution guidelines
+- [AGENTS.md](./AGENTS.md) — Agent rules and coding standards
+- [.claude/README.md](./.claude/README.md) — Claude Code setup
+- [docs/](./docs/) — Detailed guides and architecture
 
----
+## CI/CD
 
-**Block Theme Scaffold** | [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)
+GitHub Actions workflows run automatically on pull requests:
+
+- **Linting:** JavaScript, CSS, Markdown
+- **Tests:** Verify theme generation works
+- **Build:** Verify built assets are correct
+
+All checks must pass before merging to `develop`.
+
+## Troubleshooting
+
+### Linting fails
+
+Run the formatter:
+```bash
+npm run format
+npm run lint:fix
+```
+
+### Tests fail
+
+Check test output for details. Common issues:
+
+- **Node.js version:** Ensure Node 24+ is installed
+- **Dependencies:** Run `npm install`
+
+## Getting Help
+
+- **Issues:** Use templates from [lightspeedwp/.github](https://github.com/lightspeedwp/.github/tree/develop/.github/ISSUE_TEMPLATE)
+- **Documentation:** See [docs/](./docs/)
+- **Agent instructions:** See [AGENTS.md](./AGENTS.md) and [.claude/README.md](./.claude/README.md)
