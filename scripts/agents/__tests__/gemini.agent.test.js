@@ -1,6 +1,6 @@
 /**
  * Tests for Gemini Agent
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 
 const {

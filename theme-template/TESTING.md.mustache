@@ -1,0 +1,218 @@
+# Testing {{theme_name}}
+
+Comprehensive testing setup for the {{theme_name}} block theme.
+
+## Unit Tests (Vitest)
+
+Unit tests verify individual functions, utilities, and components in isolation.
+
+### Configuration
+
+- **Framework**: [Vitest](https://vitest.dev/)
+- **Environment**: jsdom (DOM simulation)
+- **Coverage Provider**: v8
+- **Test Directory**: `tests/js/**/*.test.js`
+- **Config File**: `vitest.config.mjs`
+
+### Recommended npm Packages
+
+```json
+{
+  "devDependencies": {
+    "vitest": "^5.0.5",
+    "@vitest/ui": "^5.0.5",
+    "@vitest/coverage-v8": "^5.0.5",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.1.4",
+    "jsdom": "^23.0.0"
+  }
+}
+```
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| **vitest** | ^5.0.5 | Main testing framework |
+| **@vitest/ui** | ^5.0.5 | Interactive test UI dashboard |
+| **@vitest/coverage-v8** | ^5.0.5 | Code coverage reporting with v8 engine |
+| **@testing-library/dom** | ^10.4.0 | DOM testing utilities (queries, events, waiters) |
+| **@testing-library/jest-dom** | ^6.1.4 | Additional DOM matchers (toBeInTheDocument, etc.) |
+| **jsdom** | ^23.0.0 | DOM implementation for Node.js |
+
+### Quick Commands
+
+```bash
+# Run tests once
+npm run test:js
+
+# Watch mode (re-run on file changes)
+npm run test:js:watch
+
+# Generate coverage report
+npm run test:js:coverage
+
+# Interactive UI
+vitest --ui
+```
+
+### Writing Tests
+
+Example test structure:
+
+```javascript
+import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
+
+describe( 'My Function', () => {
+  beforeEach( () => {
+    // Setup before each test
+  } );
+
+  afterEach( () => {
+    // Cleanup after each test
+  } );
+
+  it( 'should do something', () => {
+    // Arrange: Set up test data
+    const input = 'test';
+
+    // Act: Call the function
+    const result = myFunction( input );
+
+    // Assert: Check the result
+    expect( result ).toBe( 'expected output' );
+  } );
+} );
+```
+
+### Coverage Requirements
+
+- **Branches**: ≥70%
+- **Statements**: ≥80%
+- **Functions**: ≥80%
+- **Lines**: ≥80%
+
+Coverage threshold enforcement prevents regressions in test quality.
+
+## End-to-End Tests (Playwright)
+
+E2E tests verify the entire theme in a real WordPress environment.
+
+### Configuration
+
+- **Framework**: [Playwright](https://playwright.dev/)
+- **WordPress Utils**: [@wordpress/e2e-test-utils-playwright](https://github.com/WordPress/gutenberg)
+- **Environment**: wp-env (local WordPress)
+- **Test Directory**: `tests/e2e/**/*.spec.js`
+- **Config File**: `playwright.config.js`
+
+### Recommended npm Packages
+
+```json
+{
+  "devDependencies": {
+    "@playwright/test": "^1.64.0",
+    "@wordpress/e2e-test-utils-playwright": "^3.0.0",
+    "@wordpress/env": "^11.17.0",
+    "axe-core": "^4.14.0"
+  }
+}
+```
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| **@playwright/test** | ^1.64.0 | Playwright testing framework |
+| **@wordpress/e2e-test-utils-playwright** | ^3.0.0 | WordPress-specific test utilities (admin, editor, etc.) |
+| **@wordpress/env** | ^11.17.0 | Local WordPress development environment |
+| **axe-core** | ^4.14.0 | Accessibility testing rules |
+
+### Quick Commands
+
+```bash
+# Start local WordPress environment
+npm run env:start
+
+# Run E2E tests
+npm run test:e2e
+
+# Run accessibility tests
+npm run test:e2e:a11y
+
+# Stop the environment
+npm run env:stop
+```
+
+### Writing E2E Tests
+
+Example E2E test:
+
+```javascript
+const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
+
+test.describe( 'Theme', () => {
+  test.beforeEach( async ( { admin } ) => {
+    await admin.createNewPost();
+  } );
+
+  test( 'should load the editor', async ( { page } ) => {
+    // WordPress context (admin, editor, page) available
+    const title = await page.locator( '.editor-document-title__input' );
+    expect( title ).toBeTruthy();
+  } );
+} );
+```
+
+## Recommended Testing Workflow
+
+1. **Unit Tests First** - Test individual functions/components
+2. **Component Integration** - Test components working together
+3. **E2E Tests** - Test full user flows in WordPress
+4. **Accessibility** - Run axe-core accessibility checks
+5. **Coverage Report** - Verify coverage meets thresholds
+
+## Continuous Integration
+
+GitHub Actions workflow runs:
+
+```bash
+npm run lint    # Lint code
+npm run test:js  # Unit tests with coverage
+npm run test:e2e # E2E tests against wp-env
+```
+
+## Debugging Tests
+
+### Vitest Debugging
+
+```bash
+# Debug in Inspector (Node.js)
+node --inspect-brk ./node_modules/vitest/vitest.mjs run
+
+# Or use VS Code debugger with launch config
+# .vscode/launch.json
+{
+  "type": "node",
+  "request": "launch",
+  "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+  "runtimeArgs": ["run"],
+  "console": "integratedTerminal"
+}
+```
+
+### Playwright Debugging
+
+```bash
+# Debug with Playwright Inspector
+PWDEBUG=1 npm run test:e2e
+
+# Generate trace (recorded in test-results/)
+# See trace in Playwright Trace Viewer:
+npx playwright show-trace test-results/trace.zip
+```
+
+## Resources
+
+- [Vitest Documentation](https://vitest.dev/)
+- [Playwright Documentation](https://playwright.dev/)
+- [WordPress E2E Utils](https://github.com/WordPress/gutenberg/tree/trunk/packages/e2e-test-utils-playwright)
+- [Testing Library Documentation](https://testing-library.com/)
+- [Block Editor Testing Guide](https://developer.wordpress.org/block-editor/)
+- [Accessibility Testing with axe-core](https://www.deque.com/axe/core-documentation/)

@@ -1,6 +1,6 @@
 /**
  * Tests for Reporting Agent
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 
 const { ReportGenerator, AgentReportGenerator } = require('../reporting.agent');

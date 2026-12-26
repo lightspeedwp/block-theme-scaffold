@@ -1,6 +1,6 @@
 /**
  * Tests for Release Agent
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 
 describe('Release Agent', () => {

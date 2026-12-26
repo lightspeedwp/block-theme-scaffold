@@ -1,7 +1,7 @@
 /**
  * Tests for Block Theme Generate Theme Agent
  *
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 
 const {
