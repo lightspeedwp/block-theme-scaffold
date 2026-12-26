@@ -1,9 +1,9 @@
 {
   "summary": {
-    "totalFiles": 681,
-    "filesWithVariables": 222,
-    "uniqueVariables": 171,
-    "totalOccurrences": 2126
+    "totalFiles": 577,
+    "filesWithVariables": 250,
+    "uniqueVariables": 195,
+    "totalOccurrences": 2280
   },
   "variables": {
     "accent_color": {
@@ -22,11 +22,11 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 888
+          "line": 910
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 953
+          "line": 975
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -265,10 +265,11 @@
         "CHANGELOG.md",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
+        "theme-template/TESTING.md",
         "theme-template/functions.php",
         "theme-template/tests/php/ThemeSetupTest.php"
       ],
-      "count": 7,
+      "count": 9,
       "usage": [
         {
           "file": "CHANGELOG.md",
@@ -276,11 +277,15 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 944
+          "line": 966
         },
         {
           "file": "scripts/utils/placeholders.js",
           "line": 104
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 257
         },
         {
           "file": "theme-template/functions.php",
@@ -289,6 +294,10 @@
         {
           "file": "theme-template/tests/php/ThemeSetupTest.php",
           "line": 108
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 257
         },
         {
           "file": "theme-template/functions.php",
@@ -312,6 +321,9 @@
         ".github/projects/plans/2025-12-12-generator-logging-schema-cleanup-design.md",
         ".github/prompts/generate-theme.prompt.md",
         ".github/schemas/examples/theme-config.example.json",
+        "MUSTACHE_CONVENTION.md",
+        "docs/MUSTACHE_VARIABLES.md",
+        "docs/UNRENDERED-PATHS.md",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
         "theme-template/README.md",
@@ -319,7 +331,7 @@
         "theme-template/package.json",
         "theme-template/style.css"
       ],
-      "count": 54,
+      "count": 61,
       "usage": [
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -386,32 +398,48 @@
           "line": 44
         },
         {
-          "file": "scripts/generate-theme.js",
-          "line": 463
+          "file": "MUSTACHE_CONVENTION.md",
+          "line": 46
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 7
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 107
+        },
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 214
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 489
+          "line": 485
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 497
+          "line": 511
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 528
+          "line": 519
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 739
+          "line": 550
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 833
+          "line": 761
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 1011
+          "line": 855
+        },
+        {
+          "file": "scripts/generate-theme.js",
+          "line": 1033
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -536,6 +564,71 @@
         {
           "file": ".github/schemas/examples/theme-config.example.json",
           "line": 44
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 7
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 107
+        },
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 214
+        }
+      ],
+      "type": "string"
+    },
+    "author_email": {
+      "name": "author_email",
+      "category": "author_contact",
+      "files": [
+        "docs/IMPLEMENTATION-GUIDE.md",
+        "docs/QUICK-START.md",
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 6,
+      "usage": [
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 284
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 97
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 83
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 116
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 284
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 97
+        }
+      ],
+      "type": "string",
+      "format": "email"
+    },
+    "author_name": {
+      "name": "author_name",
+      "category": "author_contact",
+      "files": [
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 1,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 37
         }
       ],
       "type": "string"
@@ -580,15 +673,15 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 498
+          "line": 520
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 532
+          "line": 554
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 834
+          "line": 856
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -662,7 +755,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 988
+          "line": 1010
         },
         {
           "file": "theme-template/README.txt",
@@ -711,7 +804,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 884
+          "line": 906
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -753,6 +846,33 @@
       "type": "string",
       "format": "color"
     },
+    "block_name": {
+      "name": "block_name",
+      "category": "other",
+      "files": [
+        "docs/UNRENDERED-PATHS.md"
+      ],
+      "count": 4,
+      "usage": [
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 101
+        },
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 120
+        },
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 101
+        },
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 120
+        }
+      ],
+      "type": "string"
+    },
     "body_font_family": {
       "name": "body_font_family",
       "category": "design_typography",
@@ -770,7 +890,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 898
+          "line": 920
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -809,7 +929,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 901
+          "line": 923
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -855,7 +975,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 911
+          "line": 933
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -1091,7 +1211,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 995
+          "line": 1017
         },
         {
           "file": "theme-template/SUPPORT.md",
@@ -1121,7 +1241,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 926
+          "line": 948
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -1155,7 +1275,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 915
+          "line": 937
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -1187,7 +1307,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 1005
+          "line": 1027
         },
         {
           "file": "theme-template/styles/blocks/button/primary.json",
@@ -1211,7 +1331,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 1006
+          "line": 1028
         },
         {
           "file": "theme-template/styles/blocks/button/rounded.json",
@@ -1271,15 +1391,15 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 874
+          "line": 896
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 973
+          "line": 995
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 974
+          "line": 996
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -1287,11 +1407,11 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 85
+          "line": 87
         },
         {
           "file": "theme-template/package.json",
-          "line": 85
+          "line": 87
         }
       ],
       "type": "string",
@@ -1445,7 +1565,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 878
+          "line": 900
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -1466,7 +1586,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 1009
+          "line": 1031
         },
         {
           "file": "theme-template/styles/sections/content-section.json",
@@ -1522,10 +1642,11 @@
         "CHANGELOG.md",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
+        "theme-template/TESTING.md",
         "theme-template/functions.php",
         "theme-template/tests/php/ThemeSetupTest.php"
       ],
-      "count": 8,
+      "count": 10,
       "usage": [
         {
           "file": "CHANGELOG.md",
@@ -1537,11 +1658,15 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 923
+          "line": 945
         },
         {
           "file": "scripts/utils/placeholders.js",
           "line": 84
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 255
         },
         {
           "file": "theme-template/functions.php",
@@ -1550,6 +1675,10 @@
         {
           "file": "theme-template/tests/php/ThemeSetupTest.php",
           "line": 33
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 255
         },
         {
           "file": "theme-template/functions.php",
@@ -1588,7 +1717,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 919
+          "line": 941
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -1613,6 +1742,29 @@
       ],
       "type": "string"
     },
+    "counter": {
+      "name": "counter",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 3,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 159
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 160
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 161
+        }
+      ],
+      "type": "string"
+    },
     "created_date": {
       "name": "created_date",
       "category": "other",
@@ -1624,15 +1776,15 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 992
+          "line": 1014
         },
         {
           "file": "theme-template/package.json",
-          "line": 88
+          "line": 90
         },
         {
           "file": "theme-template/package.json",
-          "line": 88
+          "line": 90
         }
       ],
       "type": "string"
@@ -1866,7 +2018,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 1001
+          "line": 1023
         },
         {
           "file": "theme-template/SUPPORT.md",
@@ -1891,7 +2043,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 1004
+          "line": 1026
         },
         {
           "file": "theme-template/styles/dark.json",
@@ -1945,7 +2097,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 991
+          "line": 1013
         },
         {
           "file": "theme-template/README.txt",
@@ -1997,11 +2149,12 @@
         "scripts/utils/placeholders.js",
         "theme-template/README.md",
         "theme-template/README.txt",
+        "theme-template/blueprint.json",
         "theme-template/composer.json",
         "theme-template/package.json",
         "theme-template/style.css"
       ],
-      "count": 29,
+      "count": 31,
       "usage": [
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -2033,11 +2186,11 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 536
+          "line": 558
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 828
+          "line": 850
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2054,6 +2207,10 @@
         {
           "file": "theme-template/README.txt",
           "line": 12
+        },
+        {
+          "file": "theme-template/blueprint.json",
+          "line": 3
         },
         {
           "file": "theme-template/composer.json",
@@ -2078,6 +2235,10 @@
         {
           "file": "theme-template/README.txt",
           "line": 12
+        },
+        {
+          "file": "theme-template/blueprint.json",
+          "line": 3
         },
         {
           "file": "theme-template/composer.json",
@@ -2134,7 +2295,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 997
+          "line": 1019
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2163,7 +2324,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 1002
+          "line": 1024
         },
         {
           "file": "theme-template/SUPPORT.md",
@@ -2196,19 +2357,19 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 873
+          "line": 895
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 971
+          "line": 993
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 972
+          "line": 994
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 1003
+          "line": 1025
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2240,7 +2401,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 83
+          "line": 85
         },
         {
           "file": "theme-template/README.txt",
@@ -2268,7 +2429,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 83
+          "line": 85
         },
         {
           "file": ".github/instructions/generate-theme.instructions.md",
@@ -2303,18 +2464,23 @@
       "files": [
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
+        "theme-template/TESTING.md",
         "theme-template/functions.php",
         "theme-template/tests/php/ThemeSetupTest.php"
       ],
-      "count": 8,
+      "count": 10,
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 931
+          "line": 953
         },
         {
           "file": "scripts/utils/placeholders.js",
           "line": 102
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 256
         },
         {
           "file": "theme-template/functions.php",
@@ -2327,6 +2493,10 @@
         {
           "file": "theme-template/tests/php/ThemeSetupTest.php",
           "line": 115
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 256
         },
         {
           "file": "theme-template/functions.php",
@@ -2349,26 +2519,23 @@
       "files": [
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
+        "theme-template/TESTING.md",
         "theme-template/functions.php",
         "theme-template/tests/php/ThemeSetupTest.php"
       ],
-      "count": 6,
+      "count": 8,
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 928
+          "line": 950
         },
         {
           "file": "scripts/utils/placeholders.js",
           "line": 103
         },
         {
-          "file": "theme-template/functions.php",
-          "line": 163
-        },
-        {
-          "file": "theme-template/tests/php/ThemeSetupTest.php",
-          "line": 117
+          "file": "theme-template/TESTING.md",
+          "line": 258
         },
         {
           "file": "theme-template/functions.php",
@@ -2377,6 +2544,37 @@
         {
           "file": "theme-template/tests/php/ThemeSetupTest.php",
           "line": 117
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 258
+        },
+        {
+          "file": "theme-template/functions.php",
+          "line": 163
+        },
+        {
+          "file": "theme-template/tests/php/ThemeSetupTest.php",
+          "line": 117
+        }
+      ],
+      "type": "string"
+    },
+    "feature_name": {
+      "name": "feature_name",
+      "category": "other",
+      "files": [
+        "docs/UNRENDERED-PATHS.md"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 213
+        },
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 213
         }
       ],
       "type": "string"
@@ -2393,7 +2591,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 936
+          "line": 958
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2427,7 +2625,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 934
+          "line": 956
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2527,6 +2725,21 @@
       ],
       "type": "string"
     },
+    "found_in_php": {
+      "name": "found_in_php",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 1,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 230
+        }
+      ],
+      "type": "string"
+    },
     "gallery_image_height": {
       "name": "gallery_image_height",
       "category": "images",
@@ -2544,7 +2757,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 940
+          "line": 962
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2577,7 +2790,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 938
+          "line": 960
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2590,6 +2803,25 @@
         {
           "file": "theme-template/functions.php",
           "line": 140
+        }
+      ],
+      "type": "string"
+    },
+    "github.ref": {
+      "name": "github.ref",
+      "category": "other",
+      "files": [
+        "docs/UNRENDERED-PATHS.md"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 92
+        },
+        {
+          "file": "docs/UNRENDERED-PATHS.md",
+          "line": 92
         }
       ],
       "type": "string"
@@ -2652,7 +2884,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 892
+          "line": 914
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2694,7 +2926,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 895
+          "line": 917
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2732,7 +2964,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 909
+          "line": 931
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2810,7 +3042,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 913
+          "line": 935
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -2882,7 +3114,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 1007
+          "line": 1029
         },
         {
           "file": "theme-template/styles/blocks/heading/serif.json",
@@ -2906,7 +3138,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 1008
+          "line": 1030
         },
         {
           "file": "theme-template/styles/sections/hero-section.json",
@@ -2947,6 +3179,39 @@
       ],
       "type": "string"
     },
+    "is_featured": {
+      "name": "is_featured",
+      "category": "other",
+      "files": [
+        "docs/IMPLEMENTATION-GUIDE.md",
+        "docs/QUICK-START.md",
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 5,
+      "usage": [
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 284
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 100
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 86
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 284
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 100
+        }
+      ],
+      "type": "boolean"
+    },
     "iso_date": {
       "name": "iso_date",
       "category": "other",
@@ -2977,6 +3242,21 @@
       ],
       "type": "string"
     },
+    "item_ids": {
+      "name": "item_ids",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 1,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 87
+        }
+      ],
+      "type": "array"
+    },
     "js_namespace": {
       "name": "js_namespace",
       "category": "other",
@@ -2988,6 +3268,49 @@
         {
           "file": "scripts/utils/placeholders.js",
           "line": 108
+        }
+      ],
+      "type": "string"
+    },
+    "kebab_case_theme_name": {
+      "name": "kebab_case_theme_name",
+      "category": "other",
+      "files": [
+        "theme-template/tests/README.md"
+      ],
+      "count": 8,
+      "usage": [
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 10
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 15
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 39
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 68
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 10
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 15
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 39
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 68
         }
       ],
       "type": "string"
@@ -3020,14 +3343,12 @@
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
         "theme-template/.npmpackagejsonlintrc.json",
-        "theme-template/CONTRIBUTING.md",
-        "theme-template/DEVELOPMENT.md",
         "theme-template/README.md",
         "theme-template/README.txt",
         "theme-template/package.json",
         "theme-template/style.css"
       ],
-      "count": 32,
+      "count": 28,
       "usage": [
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -3043,15 +3364,15 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 464
+          "line": 486
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 556
+          "line": 578
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 854
+          "line": 876
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -3060,14 +3381,6 @@
         {
           "file": "theme-template/.npmpackagejsonlintrc.json",
           "line": 4
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 134
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 108
         },
         {
           "file": "theme-template/README.md",
@@ -3104,14 +3417,6 @@
         {
           "file": "theme-template/.npmpackagejsonlintrc.json",
           "line": 4
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 134
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 108
         },
         {
           "file": "theme-template/README.md",
@@ -3168,12 +3473,11 @@
         ".github/agents/generate-theme.agent.md",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
-        "theme-template/DEVELOPMENT.md",
         "theme-template/README.md",
         "theme-template/README.txt",
         "theme-template/style.css"
       ],
-      "count": 15,
+      "count": 13,
       "usage": [
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -3185,19 +3489,15 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 560
+          "line": 582
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 857
+          "line": 879
         },
         {
           "file": "scripts/utils/placeholders.js",
           "line": 35
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 108
         },
         {
           "file": "theme-template/README.md",
@@ -3210,10 +3510,6 @@
         {
           "file": "theme-template/style.css",
           "line": 13
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 108
         },
         {
           "file": "theme-template/README.md",
@@ -3276,7 +3572,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 943
+          "line": 965
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -3319,7 +3615,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 942
+          "line": 964
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -3380,11 +3676,11 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 552
+          "line": 574
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 849
+          "line": 871
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -3474,11 +3770,11 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 544
+          "line": 566
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 839
+          "line": 861
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -3544,7 +3840,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 903
+          "line": 925
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -3573,7 +3869,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 906
+          "line": 928
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -3804,6 +4100,94 @@
       ],
       "type": "string"
     },
+    "my_new_var": {
+      "name": "my_new_var",
+      "category": "other",
+      "files": [
+        "docs/IMPLEMENTATION-GUIDE.md",
+        "docs/QUICK-START.md"
+      ],
+      "count": 10,
+      "usage": [
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 125
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 132
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 194
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 90
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 105
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 125
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 132
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 194
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 90
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 105
+        }
+      ],
+      "type": "string"
+    },
+    "my_new_variable": {
+      "name": "my_new_variable",
+      "category": "other",
+      "files": [
+        "docs/MUSTACHE-SCANNING-SYSTEM.md",
+        "docs/QUICK-START.md"
+      ],
+      "count": 6,
+      "usage": [
+        {
+          "file": "docs/MUSTACHE-SCANNING-SYSTEM.md",
+          "line": 291
+        },
+        {
+          "file": "docs/MUSTACHE-SCANNING-SYSTEM.md",
+          "line": 314
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 18
+        },
+        {
+          "file": "docs/MUSTACHE-SCANNING-SYSTEM.md",
+          "line": 291
+        },
+        {
+          "file": "docs/MUSTACHE-SCANNING-SYSTEM.md",
+          "line": 314
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 18
+        }
+      ],
+      "type": "string"
+    },
     "my_value": {
       "name": "my_value",
       "category": "other",
@@ -3823,17 +4207,53 @@
       ],
       "type": "string"
     },
+    "my_var": {
+      "name": "my_var",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 3,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 58
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 60
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 247
+        }
+      ],
+      "type": "string"
+    },
     "my_variable": {
       "name": "my_variable",
       "category": "other",
       "files": [
-        "docs/MUSTACHE-VARIABLES.md"
+        "docs/MUSTACHE-VARIABLES.md",
+        "scripts/__tests__/scan-mustache-variables.test.js"
       ],
-      "count": 2,
+      "count": 5,
       "usage": [
         {
           "file": "docs/MUSTACHE-VARIABLES.md",
           "line": 275
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 138
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 139
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 140
         },
         {
           "file": "docs/MUSTACHE-VARIABLES.md",
@@ -3846,9 +4266,11 @@
       "name": "name",
       "category": "other",
       "files": [
-        ".github/agents/generate-theme.agent.md"
+        ".github/agents/generate-theme.agent.md",
+        ".specify/memory/constitution.md",
+        "theme-template/.specify/memory/constitution.md"
       ],
-      "count": 4,
+      "count": 7,
       "usage": [
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -3857,6 +4279,18 @@
         {
           "file": ".github/agents/generate-theme.agent.md",
           "line": 135
+        },
+        {
+          "file": ".specify/memory/constitution.md",
+          "line": 78
+        },
+        {
+          "file": "theme-template/.specify/memory/constitution.md",
+          "line": 78
+        },
+        {
+          "file": "theme-template/.specify/memory/constitution.md",
+          "line": 78
         },
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -3876,10 +4310,14 @@
         ".github/agents/generate-theme.agent.md",
         ".github/instructions/generate-theme.instructions.md",
         ".github/instructions/i18n.instructions.md",
+        ".specify/memory/constitution.md",
+        "docs/IMPLEMENTATION-GUIDE.md",
         "scripts/utils/placeholders.js",
-        "scripts/utils/scan-core.js"
+        "scripts/utils/scan-core.js",
+        "theme-template/.specify/memory/constitution.md",
+        "theme-template/TESTING.md"
       ],
-      "count": 10,
+      "count": 17,
       "usage": [
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -3898,12 +4336,36 @@
           "line": 415
         },
         {
+          "file": ".specify/memory/constitution.md",
+          "line": 78
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 272
+        },
+        {
           "file": "scripts/utils/placeholders.js",
           "line": 53
         },
         {
           "file": "scripts/utils/scan-core.js",
           "line": 29
+        },
+        {
+          "file": "theme-template/.specify/memory/constitution.md",
+          "line": 78
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 237
+        },
+        {
+          "file": "theme-template/.specify/memory/constitution.md",
+          "line": 78
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 237
         },
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -3920,6 +4382,10 @@
         {
           "file": ".github/instructions/i18n.instructions.md",
           "line": 415
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 272
         }
       ],
       "type": "string",
@@ -4121,11 +4587,11 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 890
+          "line": 912
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 951
+          "line": 973
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -4142,6 +4608,182 @@
       ],
       "type": "string",
       "format": "color"
+    },
+    "new": {
+      "name": "new",
+      "category": "other",
+      "files": [
+        "docs/IMPLEMENTATION-GUIDE.md"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 195
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 195
+        }
+      ],
+      "type": "string"
+    },
+    "new_name": {
+      "name": "new_name",
+      "category": "other",
+      "files": [
+        "docs/QUICK-START.md"
+      ],
+      "count": 4,
+      "usage": [
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 112
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 121
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 112
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 121
+        }
+      ],
+      "type": "string"
+    },
+    "new_var": {
+      "name": "new_var",
+      "category": "other",
+      "files": [
+        "docs/IMPLEMENTATION-GUIDE.md"
+      ],
+      "count": 4,
+      "usage": [
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 138
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 145
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 138
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 145
+        }
+      ],
+      "type": "string"
+    },
+    "new_variable": {
+      "name": "new_variable",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 1,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 282
+        }
+      ],
+      "type": "string"
+    },
+    "not_found_in_xyz": {
+      "name": "not_found_in_xyz",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 1,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 234
+        }
+      ],
+      "type": "string"
+    },
+    "old": {
+      "name": "old",
+      "category": "other",
+      "files": [
+        "docs/IMPLEMENTATION-GUIDE.md"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 195
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 195
+        }
+      ],
+      "type": "string"
+    },
+    "old_name": {
+      "name": "old_name",
+      "category": "other",
+      "files": [
+        "docs/QUICK-START.md"
+      ],
+      "count": 4,
+      "usage": [
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 112
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 121
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 112
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 121
+        }
+      ],
+      "type": "string"
+    },
+    "old_var": {
+      "name": "old_var",
+      "category": "other",
+      "files": [
+        "docs/IMPLEMENTATION-GUIDE.md"
+      ],
+      "count": 4,
+      "usage": [
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 138
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 145
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 138
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 145
+        }
+      ],
+      "type": "string"
     },
     "owner": {
       "name": "owner",
@@ -4166,13 +4808,13 @@
       "name": "placeholder",
       "category": "other",
       "files": [
-        ".github/workflows/theme-generation.yml",
+        "docs/UNRENDERED-PATHS.md",
         "scripts/__tests__/generate-theme.placeholders.test.js"
       ],
       "count": 3,
       "usage": [
         {
-          "file": ".github/workflows/theme-generation.yml",
+          "file": "docs/UNRENDERED-PATHS.md",
           "line": 5
         },
         {
@@ -4180,7 +4822,7 @@
           "line": 2
         },
         {
-          "file": ".github/workflows/theme-generation.yml",
+          "file": "docs/UNRENDERED-PATHS.md",
           "line": 5
         }
       ],
@@ -4267,7 +4909,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 999
+          "line": 1021
         },
         {
           "file": "theme-template/SUPPORT.md",
@@ -4469,11 +5111,15 @@
         ".github/custom-instructions.md",
         ".github/instructions/generate-theme.instructions.md",
         ".github/prompts/generate-theme.prompt.md",
+        "docs/IMPLEMENTATION-GUIDE.md",
+        "docs/MUSTACHE_VARIABLES.md",
+        "docs/QUICK-START.md",
+        "scripts/__tests__/scan-mustache-variables.test.js",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
         "theme-template/README.md"
       ],
-      "count": 16,
+      "count": 24,
       "usage": [
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -4496,12 +5142,32 @@
           "line": 34
         },
         {
-          "file": "scripts/generate-theme.js",
-          "line": 880
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 284
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 108
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 98
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 84
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 118
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 950
+          "line": 902
+        },
+        {
+          "file": "scripts/generate-theme.js",
+          "line": 972
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -4538,6 +5204,18 @@
         {
           "file": ".github/prompts/generate-theme.prompt.md",
           "line": 34
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 284
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 108
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 98
         }
       ],
       "type": "string",
@@ -4639,11 +5317,11 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 882
+          "line": 904
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 952
+          "line": 974
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -4688,11 +5366,10 @@
         ".github/instructions/generate-theme.instructions.md",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
-        "theme-template/CONTRIBUTING.md",
         "theme-template/SECURITY.md",
         "theme-template/SUPPORT.md"
       ],
-      "count": 12,
+      "count": 10,
       "usage": [
         {
           "file": ".github/instructions/generate-theme.instructions.md",
@@ -4700,15 +5377,11 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 875
+          "line": 897
         },
         {
           "file": "scripts/utils/placeholders.js",
           "line": 42
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 130
         },
         {
           "file": "theme-template/SECURITY.md",
@@ -4721,10 +5394,6 @@
         {
           "file": "theme-template/SUPPORT.md",
           "line": 158
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 130
         },
         {
           "file": "theme-template/SECURITY.md",
@@ -4765,6 +5434,21 @@
       ],
       "type": "string"
     },
+    "should_not_find_this": {
+      "name": "should_not_find_this",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-mustache-variables.test.js"
+      ],
+      "count": 1,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 215
+        }
+      ],
+      "type": "string"
+    },
     "site_title_font_weight": {
       "name": "site_title_font_weight",
       "category": "design_typography",
@@ -4782,7 +5466,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 917
+          "line": 939
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -4830,7 +5514,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 929
+          "line": 951
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -4845,12 +5529,15 @@
       "files": [
         ".github/agents/generate-theme.agent.md",
         ".github/agents/template.agent.md",
+        ".github/instructions/cli-and-environments.instructions.md",
         ".github/projects/plans/2025-12-12-generator-logging-schema-cleanup-design.md",
         ".github/projects/plans/2025-12-15-implementation-plan.md",
         ".github/projects/plans/2025-12-17-docker-implementation-plan.md",
-        "scripts/dry-run/dry-run-config.js"
+        ".specify/memory/constitution.md",
+        "scripts/dry-run/dry-run-config.js",
+        "theme-template/.specify/memory/constitution.md"
       ],
-      "count": 49,
+      "count": 54,
       "usage": [
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -4879,6 +5566,10 @@
         {
           "file": ".github/agents/template.agent.md",
           "line": 120
+        },
+        {
+          "file": ".github/instructions/cli-and-environments.instructions.md",
+          "line": 70
         },
         {
           "file": ".github/projects/plans/2025-12-12-generator-logging-schema-cleanup-design.md",
@@ -4949,8 +5640,20 @@
           "line": 39
         },
         {
+          "file": ".specify/memory/constitution.md",
+          "line": 78
+        },
+        {
           "file": "scripts/dry-run/dry-run-config.js",
           "line": 116
+        },
+        {
+          "file": "theme-template/.specify/memory/constitution.md",
+          "line": 78
+        },
+        {
+          "file": "theme-template/.specify/memory/constitution.md",
+          "line": 78
         },
         {
           "file": ".github/agents/generate-theme.agent.md",
@@ -4979,6 +5682,10 @@
         {
           "file": ".github/agents/template.agent.md",
           "line": 120
+        },
+        {
+          "file": ".github/instructions/cli-and-environments.instructions.md",
+          "line": 70
         },
         {
           "file": ".github/projects/plans/2025-12-12-generator-logging-schema-cleanup-design.md",
@@ -5087,7 +5794,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 993
+          "line": 1015
         },
         {
           "file": "theme-template/SUPPORT.md",
@@ -5126,20 +5833,25 @@
       "category": "urls",
       "files": [
         ".github/instructions/generate-theme.instructions.md",
+        "scripts/__tests__/scan-mustache-variables.test.js",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
         "theme-template/README.txt",
         "theme-template/package.json"
       ],
-      "count": 8,
+      "count": 9,
       "usage": [
         {
           "file": ".github/instructions/generate-theme.instructions.md",
           "line": 314
         },
         {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 38
+        },
+        {
           "file": "scripts/generate-theme.js",
-          "line": 870
+          "line": 892
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -5151,7 +5863,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 84
+          "line": 86
         },
         {
           "file": "theme-template/README.txt",
@@ -5159,7 +5871,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 84
+          "line": 86
         },
         {
           "file": ".github/instructions/generate-theme.instructions.md",
@@ -5188,6 +5900,25 @@
       ],
       "type": "string"
     },
+    "tag_ids": {
+      "name": "tag_ids",
+      "category": "other",
+      "files": [
+        "docs/QUICK-START.md"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 101
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 101
+        }
+      ],
+      "type": "array"
+    },
     "tags": {
       "name": "tags",
       "category": "theme_metadata",
@@ -5214,7 +5945,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 985
+          "line": 1007
         },
         {
           "file": "theme-template/README.txt",
@@ -5369,11 +6100,11 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 548
+          "line": 570
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 844
+          "line": 866
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -5451,7 +6182,7 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 886
+          "line": 908
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -5493,6 +6224,25 @@
       "type": "string",
       "format": "color"
     },
+    "text_domain": {
+      "name": "text_domain",
+      "category": "content_strings",
+      "files": [
+        "theme-template/CONTRIBUTING.md"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "theme-template/CONTRIBUTING.md",
+          "line": 95
+        },
+        {
+          "file": "theme-template/CONTRIBUTING.md",
+          "line": 95
+        }
+      ],
+      "type": "string"
+    },
     "textdomain": {
       "name": "textdomain",
       "category": "content_strings",
@@ -5529,6 +6279,7 @@
         ".github/agents/release-scaffold.agent.md",
         ".github/agents/release.agent.md",
         ".github/custom-instructions.md",
+        ".github/instructions/cli-and-environments.instructions.md",
         ".github/instructions/generate-theme.instructions.md",
         ".github/instructions/i18n.instructions.md",
         ".github/instructions/phpunit-tests.instructions.md",
@@ -5536,12 +6287,14 @@
         ".github/prompts/generate-theme.prompt.md",
         ".github/prompts/pre-release-validation.prompt.md",
         ".github/prompts/release.prompt.md",
-        ".github/workflows/release-scaffold.yml",
         "CHANGELOG.md",
+        "MUSTACHE_CONVENTION.md",
         "README.md",
         "docs/GENERATE_THEME.md",
+        "docs/MUSTACHE_VARIABLES.md",
         "docs/RELEASE_PROCESS.md",
         "docs/RELEASE_PROCESS_SCAFFOLD.md",
+        "scripts/__tests__/scan-mustache-variables.test.js",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
         "theme-template/.claude/README.md",
@@ -5553,7 +6306,12 @@
         "theme-template/README.txt",
         "theme-template/SECURITY.md",
         "theme-template/SUPPORT.md",
+        "theme-template/TESTING.md",
+        "theme-template/blueprint.json",
         "theme-template/functions.php",
+        "theme-template/guidelines/README.md",
+        "theme-template/guidelines/css-architecture.md",
+        "theme-template/guidelines/testing-strategy.md",
         "theme-template/inc/block-styles.php",
         "theme-template/inc/block-stylesheets.php",
         "theme-template/inc/template-functions.php",
@@ -5575,13 +6333,15 @@
         "theme-template/patterns/single-post-content.php",
         "theme-template/patterns/team.php",
         "theme-template/patterns/testimonials.php",
+        "theme-template/playwright.config.js",
         "theme-template/src/js/editor.js",
         "theme-template/src/js/theme.js",
         "theme-template/style.css",
+        "theme-template/tests/README.md",
         "theme-template/tests/js/editor.test.js",
         "theme-template/webpack.config.js"
       ],
-      "count": 230,
+      "count": 258,
       "usage": [
         {
           "file": ".github/README.md",
@@ -5652,6 +6412,10 @@
           "line": 229
         },
         {
+          "file": ".github/instructions/cli-and-environments.instructions.md",
+          "line": 165
+        },
+        {
           "file": ".github/instructions/generate-theme.instructions.md",
           "line": 32
         },
@@ -5752,16 +6516,12 @@
           "line": 68
         },
         {
-          "file": ".github/workflows/release-scaffold.yml",
-          "line": 178
-        },
-        {
-          "file": ".github/workflows/release-scaffold.yml",
-          "line": 179
-        },
-        {
           "file": "CHANGELOG.md",
           "line": 184
+        },
+        {
+          "file": "MUSTACHE_CONVENTION.md",
+          "line": 46
         },
         {
           "file": "README.md",
@@ -5770,6 +6530,10 @@
         {
           "file": "docs/GENERATE_THEME.md",
           "line": 109
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 7
         },
         {
           "file": "docs/RELEASE_PROCESS.md",
@@ -5792,24 +6556,28 @@
           "line": 146
         },
         {
-          "file": "scripts/generate-theme.js",
-          "line": 494
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 36
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 520
+          "line": 516
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 739
+          "line": 542
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 824
+          "line": 761
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 965
+          "line": 846
+        },
+        {
+          "file": "scripts/generate-theme.js",
+          "line": 987
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -5841,23 +6609,27 @@
         },
         {
           "file": "theme-template/CONTRIBUTING.md",
-          "line": 10
+          "line": 2
         },
         {
           "file": "theme-template/CONTRIBUTING.md",
-          "line": 134
+          "line": 7
         },
         {
           "file": "theme-template/CONTRIBUTING.md",
-          "line": 144
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
           "line": 9
         },
         {
+          "file": "theme-template/CONTRIBUTING.md",
+          "line": 243
+        },
+        {
           "file": "theme-template/DEVELOPMENT.md",
-          "line": 108
+          "line": 1
+        },
+        {
+          "file": "theme-template/DEVELOPMENT.md",
+          "line": 3
         },
         {
           "file": "theme-template/README.md",
@@ -5924,7 +6696,43 @@
           "line": 177
         },
         {
+          "file": "theme-template/TESTING.md",
+          "line": 1
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 3
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 250
+        },
+        {
+          "file": "theme-template/blueprint.json",
+          "line": 2
+        },
+        {
           "file": "theme-template/functions.php",
+          "line": 3
+        },
+        {
+          "file": "theme-template/guidelines/README.md",
+          "line": 1
+        },
+        {
+          "file": "theme-template/guidelines/README.md",
+          "line": 3
+        },
+        {
+          "file": "theme-template/guidelines/README.md",
+          "line": 24
+        },
+        {
+          "file": "theme-template/guidelines/css-architecture.md",
+          "line": 1
+        },
+        {
+          "file": "theme-template/guidelines/testing-strategy.md",
           "line": 3
         },
         {
@@ -5953,7 +6761,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 80
+          "line": 82
         },
         {
           "file": "theme-template/patterns/404-content.php",
@@ -6028,6 +6836,10 @@
           "line": 11
         },
         {
+          "file": "theme-template/playwright.config.js",
+          "line": 2
+        },
+        {
           "file": "theme-template/src/js/editor.js",
           "line": 2
         },
@@ -6050,6 +6862,14 @@
         {
           "file": "theme-template/style.css",
           "line": 18
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 1
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 3
         },
         {
           "file": "theme-template/tests/js/editor.test.js",
@@ -6085,23 +6905,27 @@
         },
         {
           "file": "theme-template/CONTRIBUTING.md",
-          "line": 10
+          "line": 2
         },
         {
           "file": "theme-template/CONTRIBUTING.md",
-          "line": 134
+          "line": 7
         },
         {
           "file": "theme-template/CONTRIBUTING.md",
-          "line": 144
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
           "line": 9
         },
         {
+          "file": "theme-template/CONTRIBUTING.md",
+          "line": 243
+        },
+        {
           "file": "theme-template/DEVELOPMENT.md",
-          "line": 108
+          "line": 1
+        },
+        {
+          "file": "theme-template/DEVELOPMENT.md",
+          "line": 3
         },
         {
           "file": "theme-template/README.md",
@@ -6168,7 +6992,43 @@
           "line": 177
         },
         {
+          "file": "theme-template/TESTING.md",
+          "line": 1
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 3
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 250
+        },
+        {
+          "file": "theme-template/blueprint.json",
+          "line": 2
+        },
+        {
           "file": "theme-template/functions.php",
+          "line": 3
+        },
+        {
+          "file": "theme-template/guidelines/README.md",
+          "line": 1
+        },
+        {
+          "file": "theme-template/guidelines/README.md",
+          "line": 3
+        },
+        {
+          "file": "theme-template/guidelines/README.md",
+          "line": 24
+        },
+        {
+          "file": "theme-template/guidelines/css-architecture.md",
+          "line": 1
+        },
+        {
+          "file": "theme-template/guidelines/testing-strategy.md",
           "line": 3
         },
         {
@@ -6197,7 +7057,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 80
+          "line": 82
         },
         {
           "file": "theme-template/patterns/404-content.php",
@@ -6272,6 +7132,10 @@
           "line": 11
         },
         {
+          "file": "theme-template/playwright.config.js",
+          "line": 2
+        },
+        {
           "file": "theme-template/src/js/editor.js",
           "line": 2
         },
@@ -6294,6 +7158,14 @@
         {
           "file": "theme-template/style.css",
           "line": 18
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 1
+        },
+        {
+          "file": "theme-template/tests/README.md",
+          "line": 3
         },
         {
           "file": "theme-template/tests/js/editor.test.js",
@@ -6372,6 +7244,10 @@
           "line": 229
         },
         {
+          "file": ".github/instructions/cli-and-environments.instructions.md",
+          "line": 165
+        },
+        {
           "file": ".github/instructions/generate-theme.instructions.md",
           "line": 32
         },
@@ -6472,16 +7348,12 @@
           "line": 68
         },
         {
-          "file": ".github/workflows/release-scaffold.yml",
-          "line": 178
-        },
-        {
-          "file": ".github/workflows/release-scaffold.yml",
-          "line": 179
-        },
-        {
           "file": "docs/GENERATE_THEME.md",
           "line": 109
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 7
         },
         {
           "file": "docs/RELEASE_PROCESS.md",
@@ -6516,7 +7388,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 977
+          "line": 999
         }
       ],
       "type": "string"
@@ -6549,14 +7421,13 @@
         "docs/RELEASE_PROCESS.md",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
-        "theme-template/CONTRIBUTING.md",
         "theme-template/README.md",
         "theme-template/README.txt",
         "theme-template/SUPPORT.md",
         "theme-template/composer.json",
         "theme-template/package.json"
       ],
-      "count": 55,
+      "count": 45,
       "usage": [
         {
           "file": ".github/instructions/generate-theme.instructions.md",
@@ -6584,43 +7455,79 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 467
+          "line": 489
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 469
+          "line": 491
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 862
+          "line": 884
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 966
+          "line": 988
         },
         {
           "file": "scripts/utils/placeholders.js",
           "line": 38
         },
         {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 20
+          "file": "theme-template/README.md",
+          "line": 43
         },
         {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 20
+          "file": "theme-template/README.md",
+          "line": 73
         },
         {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 36
+          "file": "theme-template/README.md",
+          "line": 339
         },
         {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 72
+          "file": "theme-template/README.txt",
+          "line": 138
         },
         {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 142
+          "file": "theme-template/SUPPORT.md",
+          "line": 27
+        },
+        {
+          "file": "theme-template/SUPPORT.md",
+          "line": 32
+        },
+        {
+          "file": "theme-template/SUPPORT.md",
+          "line": 33
+        },
+        {
+          "file": "theme-template/SUPPORT.md",
+          "line": 146
+        },
+        {
+          "file": "theme-template/SUPPORT.md",
+          "line": 147
+        },
+        {
+          "file": "theme-template/composer.json",
+          "line": 14
+        },
+        {
+          "file": "theme-template/composer.json",
+          "line": 15
+        },
+        {
+          "file": "theme-template/package.json",
+          "line": 18
+        },
+        {
+          "file": "theme-template/package.json",
+          "line": 21
+        },
+        {
+          "file": "theme-template/package.json",
+          "line": 89
         },
         {
           "file": "theme-template/README.md",
@@ -6676,83 +7583,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 87
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 20
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 20
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 36
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 72
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 142
-        },
-        {
-          "file": "theme-template/README.md",
-          "line": 43
-        },
-        {
-          "file": "theme-template/README.md",
-          "line": 73
-        },
-        {
-          "file": "theme-template/README.md",
-          "line": 339
-        },
-        {
-          "file": "theme-template/README.txt",
-          "line": 138
-        },
-        {
-          "file": "theme-template/SUPPORT.md",
-          "line": 27
-        },
-        {
-          "file": "theme-template/SUPPORT.md",
-          "line": 32
-        },
-        {
-          "file": "theme-template/SUPPORT.md",
-          "line": 33
-        },
-        {
-          "file": "theme-template/SUPPORT.md",
-          "line": 146
-        },
-        {
-          "file": "theme-template/SUPPORT.md",
-          "line": 147
-        },
-        {
-          "file": "theme-template/composer.json",
-          "line": 14
-        },
-        {
-          "file": "theme-template/composer.json",
-          "line": 15
-        },
-        {
-          "file": "theme-template/package.json",
-          "line": 18
-        },
-        {
-          "file": "theme-template/package.json",
-          "line": 21
-        },
-        {
-          "file": "theme-template/package.json",
-          "line": 87
+          "line": 89
         },
         {
           "file": ".github/instructions/generate-theme.instructions.md",
@@ -6790,6 +7621,7 @@
         ".github/agents/release-scaffold.agent.md",
         ".github/agents/release.agent.md",
         ".github/custom-instructions.md",
+        ".github/instructions/cli-and-environments.instructions.md",
         ".github/instructions/generate-theme.instructions.md",
         ".github/instructions/i18n.instructions.md",
         ".github/instructions/javascript.instructions.md",
@@ -6797,18 +7629,20 @@
         ".github/prompts/generate-theme.prompt.md",
         ".github/prompts/release.prompt.md",
         "CHANGELOG.md",
+        "MUSTACHE_CONVENTION.md",
         "README.md",
         "docs/GENERATE_THEME.md",
         "docs/RELEASE_PROCESS.md",
+        "scripts/__tests__/scan-mustache-variables.test.js",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
-        "theme-template/.github/workflows/release.yml",
         "theme-template/.wp-env.json",
         "theme-template/CONTRIBUTING.md",
-        "theme-template/DEVELOPMENT.md",
         "theme-template/README.md",
         "theme-template/README.txt",
         "theme-template/SUPPORT.md",
+        "theme-template/TESTING.md",
+        "theme-template/blueprint.json",
         "theme-template/composer.json",
         "theme-template/functions.php",
         "theme-template/inc/block-styles.php",
@@ -6861,7 +7695,7 @@
         "theme-template/tests/php/ThemeSetupTest.php",
         "theme-template/tests/php/bootstrap.php"
       ],
-      "count": 716,
+      "count": 722,
       "usage": [
         {
           "file": ".github/agents/development-assistant.agent.md",
@@ -6902,6 +7736,10 @@
         {
           "file": ".github/custom-instructions.md",
           "line": 230
+        },
+        {
+          "file": ".github/instructions/cli-and-environments.instructions.md",
+          "line": 167
         },
         {
           "file": ".github/instructions/generate-theme.instructions.md",
@@ -7292,6 +8130,10 @@
           "line": 258
         },
         {
+          "file": "MUSTACHE_CONVENTION.md",
+          "line": 59
+        },
+        {
           "file": "README.md",
           "line": 29
         },
@@ -7312,60 +8154,64 @@
           "line": 162
         },
         {
-          "file": "scripts/generate-theme.js",
-          "line": 461
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 115
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 490
+          "line": 483
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 564
+          "line": 512
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 655
+          "line": 586
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 658
+          "line": 677
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 659
+          "line": 680
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 699
+          "line": 681
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 714
+          "line": 721
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 715
+          "line": 736
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 725
+          "line": 737
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 729
+          "line": 747
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 739
+          "line": 751
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 827
+          "line": 761
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 1020
+          "line": 849
+        },
+        {
+          "file": "scripts/generate-theme.js",
+          "line": 1042
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -7376,40 +8222,12 @@
           "line": 151
         },
         {
-          "file": "theme-template/.github/workflows/release.yml",
-          "line": 59
-        },
-        {
-          "file": "theme-template/.github/workflows/release.yml",
-          "line": 74
-        },
-        {
-          "file": "theme-template/.github/workflows/release.yml",
-          "line": 74
-        },
-        {
-          "file": "theme-template/.github/workflows/release.yml",
-          "line": 88
-        },
-        {
           "file": "theme-template/.wp-env.json",
           "line": 4
         },
         {
           "file": "theme-template/CONTRIBUTING.md",
-          "line": 73
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 108
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 88
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 91
+          "line": 187
         },
         {
           "file": "theme-template/README.md",
@@ -7450,6 +8268,38 @@
         {
           "file": "theme-template/SUPPORT.md",
           "line": 26
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 56
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 64
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 251
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 252
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 253
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 254
+        },
+        {
+          "file": "theme-template/blueprint.json",
+          "line": 8
+        },
+        {
+          "file": "theme-template/blueprint.json",
+          "line": 19
         },
         {
           "file": "theme-template/composer.json",
@@ -7689,19 +8539,19 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 70
+          "line": 71
         },
         {
           "file": "theme-template/package.json",
-          "line": 70
+          "line": 71
         },
         {
           "file": "theme-template/package.json",
-          "line": 70
+          "line": 71
         },
         {
           "file": "theme-template/package.json",
-          "line": 81
+          "line": 83
         },
         {
           "file": "theme-template/parts/comments.html",
@@ -8360,40 +9210,12 @@
           "line": 30
         },
         {
-          "file": "theme-template/.github/workflows/release.yml",
-          "line": 59
-        },
-        {
-          "file": "theme-template/.github/workflows/release.yml",
-          "line": 74
-        },
-        {
-          "file": "theme-template/.github/workflows/release.yml",
-          "line": 74
-        },
-        {
-          "file": "theme-template/.github/workflows/release.yml",
-          "line": 88
-        },
-        {
           "file": "theme-template/.wp-env.json",
           "line": 4
         },
         {
           "file": "theme-template/CONTRIBUTING.md",
-          "line": 73
-        },
-        {
-          "file": "theme-template/CONTRIBUTING.md",
-          "line": 108
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 88
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 91
+          "line": 187
         },
         {
           "file": "theme-template/README.md",
@@ -8434,6 +9256,38 @@
         {
           "file": "theme-template/SUPPORT.md",
           "line": 26
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 56
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 64
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 251
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 252
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 253
+        },
+        {
+          "file": "theme-template/TESTING.md",
+          "line": 254
+        },
+        {
+          "file": "theme-template/blueprint.json",
+          "line": 8
+        },
+        {
+          "file": "theme-template/blueprint.json",
+          "line": 19
         },
         {
           "file": "theme-template/composer.json",
@@ -8673,19 +9527,19 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 70
+          "line": 71
         },
         {
           "file": "theme-template/package.json",
-          "line": 70
+          "line": 71
         },
         {
           "file": "theme-template/package.json",
-          "line": 70
+          "line": 71
         },
         {
           "file": "theme-template/package.json",
-          "line": 81
+          "line": 83
         },
         {
           "file": "theme-template/parts/comments.html",
@@ -9384,6 +10238,10 @@
           "line": 230
         },
         {
+          "file": ".github/instructions/cli-and-environments.instructions.md",
+          "line": 167
+        },
+        {
           "file": ".github/instructions/generate-theme.instructions.md",
           "line": 32
         },
@@ -9743,7 +10601,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 982
+          "line": 1004
         },
         {
           "file": "theme-template/README.txt",
@@ -9788,15 +10646,15 @@
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 465
+          "line": 487
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 524
+          "line": 546
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 838
+          "line": 860
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -9812,7 +10670,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 82
+          "line": 84
         },
         {
           "file": "theme-template/style.css",
@@ -9828,7 +10686,7 @@
         },
         {
           "file": "theme-template/package.json",
-          "line": 82
+          "line": 84
         },
         {
           "file": "theme-template/style.css",
@@ -9858,7 +10716,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 933
+          "line": 955
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -9887,7 +10745,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 932
+          "line": 954
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -9914,7 +10772,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 964
+          "line": 986
         }
       ],
       "type": "string"
@@ -9967,11 +10825,11 @@
       "usage": [
         {
           "file": "theme-template/package.json",
-          "line": 89
+          "line": 91
         },
         {
           "file": "theme-template/package.json",
-          "line": 89
+          "line": 91
         }
       ],
       "type": "string"
@@ -9982,11 +10840,15 @@
       "files": [
         ".github/projects/plans/2025-12-18-mustache-variable-enhancements.md",
         ".github/prompts/generate-theme.prompt.md",
+        "MUSTACHE_CONVENTION.md",
+        "docs/IMPLEMENTATION-GUIDE.md",
         "docs/MUSTACHE-VARIABLES.md",
+        "docs/QUICK-START.md",
         "scripts/scan-mustache-variables.js",
-        "scripts/utils/scan-core.js"
+        "scripts/utils/scan-core.js",
+        "scripts/utils/schema-to-variables-mapping.js"
       ],
-      "count": 13,
+      "count": 21,
       "usage": [
         {
           "file": ".github/projects/plans/2025-12-18-mustache-variable-enhancements.md",
@@ -10005,8 +10867,24 @@
           "line": 31
         },
         {
+          "file": "MUSTACHE_CONVENTION.md",
+          "line": 16
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 380
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 380
+        },
+        {
           "file": "docs/MUSTACHE-VARIABLES.md",
           "line": 7
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 171
         },
         {
           "file": "scripts/scan-mustache-variables.js",
@@ -10021,6 +10899,10 @@
           "line": 22
         },
         {
+          "file": "scripts/utils/schema-to-variables-mapping.js",
+          "line": 10
+        },
+        {
           "file": ".github/projects/plans/2025-12-18-mustache-variable-enhancements.md",
           "line": 17
         },
@@ -10037,8 +10919,20 @@
           "line": 31
         },
         {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 380
+        },
+        {
+          "file": "docs/IMPLEMENTATION-GUIDE.md",
+          "line": 380
+        },
+        {
           "file": "docs/MUSTACHE-VARIABLES.md",
           "line": 7
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 171
         }
       ],
       "type": "string"
@@ -10047,17 +10941,26 @@
       "name": "variable_name",
       "category": "other",
       "files": [
-        ".github/instructions/generate-theme.instructions.md"
+        ".github/instructions/generate-theme.instructions.md",
+        "docs/MUSTACHE_VARIABLES.md"
       ],
-      "count": 2,
+      "count": 4,
       "usage": [
         {
           "file": ".github/instructions/generate-theme.instructions.md",
           "line": 18
         },
         {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 271
+        },
+        {
           "file": ".github/instructions/generate-theme.instructions.md",
           "line": 18
+        },
+        {
+          "file": "docs/MUSTACHE_VARIABLES.md",
+          "line": 271
         }
       ],
       "type": "string"
@@ -10066,9 +10969,10 @@
       "name": "variables",
       "category": "other",
       "files": [
-        ".github/instructions/folder-structure.instructions.md"
+        ".github/instructions/folder-structure.instructions.md",
+        "docs/REGISTRY_COMPLETION_SUMMARY.md"
       ],
-      "count": 8,
+      "count": 10,
       "usage": [
         {
           "file": ".github/instructions/folder-structure.instructions.md",
@@ -10087,6 +10991,10 @@
           "line": 301
         },
         {
+          "file": "docs/REGISTRY_COMPLETION_SUMMARY.md",
+          "line": 95
+        },
+        {
           "file": ".github/instructions/folder-structure.instructions.md",
           "line": 76
         },
@@ -10101,6 +11009,10 @@
         {
           "file": ".github/instructions/folder-structure.instructions.md",
           "line": 301
+        },
+        {
+          "file": "docs/REGISTRY_COMPLETION_SUMMARY.md",
+          "line": 95
         }
       ],
       "type": "string"
@@ -10116,11 +11028,12 @@
         ".github/instructions/generate-theme.instructions.md",
         ".github/instructions/release.instructions.md",
         ".github/prompts/release.prompt.md",
+        "docs/QUICK-START.md",
         "docs/RELEASE_PROCESS.md",
+        "scripts/__tests__/scan-mustache-variables.test.js",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
         "theme-template/CHANGELOG.md",
-        "theme-template/DEVELOPMENT.md",
         "theme-template/README.md",
         "theme-template/README.txt",
         "theme-template/SECURITY.md",
@@ -10148,7 +11061,7 @@
         "theme-template/patterns/testimonials.php",
         "theme-template/style.css"
       ],
-      "count": 148,
+      "count": 150,
       "usage": [
         {
           "file": ".github/agents/development-assistant.agent.md",
@@ -10233,6 +11146,10 @@
         {
           "file": ".github/prompts/release.prompt.md",
           "line": 69
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 99
         },
         {
           "file": "docs/RELEASE_PROCESS.md",
@@ -10307,24 +11224,32 @@
           "line": 409
         },
         {
-          "file": "scripts/generate-theme.js",
-          "line": 462
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 85
+        },
+        {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 117
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 491
+          "line": 484
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 540
+          "line": 513
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 739
+          "line": 562
         },
         {
           "file": "scripts/generate-theme.js",
-          "line": 835
+          "line": 761
+        },
+        {
+          "file": "scripts/generate-theme.js",
+          "line": 857
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -10333,10 +11258,6 @@
         {
           "file": "theme-template/CHANGELOG.md",
           "line": 10
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 108
         },
         {
           "file": "theme-template/README.md",
@@ -10461,10 +11382,6 @@
         {
           "file": "theme-template/CHANGELOG.md",
           "line": 10
-        },
-        {
-          "file": "theme-template/DEVELOPMENT.md",
-          "line": 108
         },
         {
           "file": "theme-template/README.md",
@@ -10669,6 +11586,10 @@
         {
           "file": ".github/prompts/release.prompt.md",
           "line": 69
+        },
+        {
+          "file": "docs/QUICK-START.md",
+          "line": 99
         },
         {
           "file": "docs/RELEASE_PROCESS.md",
@@ -10786,7 +11707,7 @@
       "usage": [
         {
           "file": "scripts/generate-theme.js",
-          "line": 921
+          "line": 943
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -10809,12 +11730,13 @@
       "files": [
         ".github/instructions/generate-theme.instructions.md",
         ".github/schemas/examples/theme-config.example.json",
+        "scripts/__tests__/scan-mustache-variables.test.js",
         "scripts/generate-theme.js",
         "scripts/utils/placeholders.js",
         "theme-template/README.txt",
         "theme-template/style.css"
       ],
-      "count": 10,
+      "count": 11,
       "usage": [
         {
           "file": ".github/instructions/generate-theme.instructions.md",
@@ -10825,8 +11747,12 @@
           "line": 44
         },
         {
+          "file": "scripts/__tests__/scan-mustache-variables.test.js",
+          "line": 37
+        },
+        {
           "file": "scripts/generate-theme.js",
-          "line": 879
+          "line": 901
         },
         {
           "file": "scripts/utils/placeholders.js",

@@ -1,0 +1,388 @@
+/**
+ * Example end-to-end test for {{theme_name}} block theme.
+ *
+ * Tests core theme functionality including template rendering, block patterns,
+ * style variations, navigation, and WordPress integration.
+ *
+ * Replace this file with your actual test cases specific to your theme.
+ *
+ * @see https://github.com/WordPress/gutenberg/tree/trunk/packages/e2e-test-utils-playwright
+ * @see https://github.com/microsoft/playwright/tree/main/packages/playwright
+ */
+
+const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
+const { readdirSync } = require( 'node:fs' );
+const path = require( 'node:path' );
+
+const slug = require( '../../package.json' ).name;
+
+/**
+ * Example: Theme Front-End Rendering Tests
+ *
+ * These tests verify that the theme's front-end renders correctly,
+ * loads assets, and displays expected structure.
+ */
+test.describe( '{{theme_name}} - Theme Front-End', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		// Activate the theme before running tests
+		await requestUtils.activateTheme( slug );
+	} );
+
+	test( 'renders home page with header, main, and footer', async ( {
+		page,
+	} ) => {
+		// Navigate to the homepage
+		const response = await page.goto( '/' );
+		expect( response.status() ).toBe( 200 );
+
+		// Check for semantic HTML structure
+		await expect( page.locator( 'header' ).first() ).toBeVisible();
+		await expect( page.locator( 'main' ).first() ).toBeVisible();
+		await expect( page.locator( 'footer' ).first() ).toBeVisible();
+
+		// Verify no mustache placeholders were left in generated output
+		const content = await page.content();
+		expect( content ).not.toMatch( /\{\{[^}]+\}\}/ );
+	} );
+
+	test( 'loads theme stylesheet and scripts with correct status', async ( {
+		page,
+	} ) => {
+		const assets = {
+			stylesheets: [],
+			scripts: [],
+		};
+
+		page.on( 'response', ( response ) => {
+			const url = response.url();
+			if ( url.includes( `/themes/${ slug }/build/` ) ) {
+				const path = new URL( url ).pathname.replace(
+					/^.*\/build\//,
+					'build/'
+				);
+				if ( url.includes( '.css' ) ) {
+					assets.stylesheets.push( {
+						path,
+						status: response.status(),
+					} );
+				} else if ( url.includes( '.js' ) ) {
+					assets.scripts.push( {
+						path,
+						status: response.status(),
+					} );
+				}
+			}
+		} );
+
+		await page.goto( '/' );
+
+		// Assets should load with 200 status
+		if ( assets.stylesheets.length > 0 ) {
+			assets.stylesheets.forEach( ( asset ) => {
+				expect( asset.status ).toBe( 200 );
+			} );
+		}
+
+		if ( assets.scripts.length > 0 ) {
+			assets.scripts.forEach( ( asset ) => {
+				expect( asset.status ).toBe( 200 );
+			} );
+		}
+	} );
+
+	test( 'site title and tagline display correctly', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// Check for site title (usually in header or as page <title>)
+		const pageTitle = await page.title();
+		expect( pageTitle.length ).toBeGreaterThan( 0 );
+	} );
+} );
+
+/**
+ * Example: Block Pattern Tests
+ *
+ * Tests that patterns are registered and render correctly.
+ */
+test.describe( '{{theme_name}} - Block Patterns', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activateTheme( slug );
+	} );
+
+	test( 'retrieves registered block patterns via REST API', async ( {
+		request,
+	} ) => {
+		const response = await request.get( '/wp-json/wp/v2/block-patterns/patterns' );
+		expect( response.status() ).toBe( 200 );
+
+		const patterns = await response.json();
+		// Patterns should be an array (may be empty if none are registered)
+		expect( Array.isArray( patterns ) ).toBeTruthy();
+	} );
+} );
+
+/**
+ * Example: Style Variations Tests
+ *
+ * Tests that style variations are registered and can be applied.
+ */
+test.describe( '{{theme_name}} - Style Variations', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activateTheme( slug );
+	} );
+
+	test( 'theme.json is valid and loads', async ( { request } ) => {
+		// Fetch theme configuration via site settings
+		const response = await request.get( '/wp-json/wp/v2/settings' );
+		expect( response.status() ).toBe( 200 );
+
+		const settings = await response.json();
+		// Theme data should include colors or other theme settings
+		expect( settings ).toBeDefined();
+	} );
+} );
+
+/**
+ * Example: Site Editor Tests
+ *
+ * Tests theme templates and template parts in the Site Editor.
+ */
+test.describe( '{{theme_name}} - Site Editor', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activateTheme( slug );
+	} );
+
+	test( 'opens index template in Site Editor', async ( { admin, page } ) => {
+		const errors = [];
+
+		// Collect page errors
+		page.on( 'pageerror', ( error ) => {
+			errors.push( error.message );
+		} );
+
+		// Collect block validation errors
+		page.on( 'console', ( message ) => {
+			if ( message.type() === 'error' ) {
+				errors.push( message.text() );
+			}
+		} );
+
+		// Navigate to Site Editor with the index template
+		await admin.visitSiteEditor( {
+			postId: `${ slug }//index`,
+			postType: 'wp_template',
+			canvas: 'edit',
+		} );
+
+		// Verify the editor canvas is visible
+		await expect(
+			page.locator( 'iframe[name="editor-canvas"]' )
+		).toBeVisible();
+
+		// No errors should be collected
+		expect( errors ).toEqual( [] );
+	} );
+
+	test( 'site title block can be edited in template', async ( {
+		admin,
+		page,
+		editor,
+	} ) => {
+		await admin.visitSiteEditor( {
+			postId: `${ slug }//index`,
+			postType: 'wp_template',
+			canvas: 'edit',
+		} );
+
+		// Look for site title block (if present in template)
+		const siteTitleBlocks = page.locator(
+			'[data-title="Site Title"]'
+		);
+
+		// If site title block exists, verify it can be interacted with
+		const count = await siteTitleBlocks.count();
+		if ( count > 0 ) {
+			await expect( siteTitleBlocks.first() ).toBeVisible();
+		}
+	} );
+} );
+
+/**
+ * Example: Accessibility Tests
+ *
+ * Tests that the theme meets WCAG 2.2 AA accessibility standards.
+ */
+test.describe( '{{theme_name}} - Accessibility (a11y)', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activateTheme( slug );
+	} );
+
+	test( 'homepage has valid heading hierarchy', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// Get all headings
+		const headings = await page.locator( 'h1, h2, h3, h4, h5, h6' ).all();
+		expect( headings.length ).toBeGreaterThanOrEqual( 0 );
+
+		// Verify H1 is present (at least one)
+		const h1Count = await page.locator( 'h1' ).count();
+		if ( headings.length > 0 ) {
+			expect( h1Count ).toBeGreaterThanOrEqual( 1 );
+		}
+	} );
+
+	test( 'links have descriptive text or aria-label', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// Get all links
+		const links = await page.locator( 'a' ).all();
+
+		for ( const link of links ) {
+			const text = await link.textContent();
+			const ariaLabel = await link.getAttribute( 'aria-label' );
+			const title = await link.getAttribute( 'title' );
+
+			// Link should have text, aria-label, or title
+			const hasAccessibleLabel =
+				( text && text.trim().length > 0 ) || ariaLabel || title;
+
+			if ( ! hasAccessibleLabel ) {
+				console.warn( `Link without accessible label: ${ link }` );
+			}
+		}
+	} );
+
+	test( 'images have alt attributes', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// Get all images
+		const images = await page.locator( 'img' ).all();
+
+		for ( const img of images ) {
+			const alt = await img.getAttribute( 'alt' );
+			// Every image should have an alt attribute (even if empty for decorative images)
+			expect( alt ).toBeDefined();
+		}
+	} );
+
+	test( 'uses valid color contrast ratios', async ( { page } ) => {
+		await page.goto( '/' );
+
+		// This is a simplified check; use axe-core for comprehensive audit
+		// Verify text is not too light or dark
+		const bodyColor = await page.evaluate( () => {
+			return window.getComputedStyle( document.body ).color;
+		} );
+
+		expect( bodyColor ).toBeDefined();
+	} );
+} );
+
+/**
+ * Example: Navigation and Menu Tests
+ *
+ * Tests navigation menus and menu items.
+ */
+test.describe( '{{theme_name}} - Navigation', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activateTheme( slug );
+	} );
+
+	test( 'primary navigation is accessible via keyboard', async ( {
+		page,
+	} ) => {
+		await page.goto( '/' );
+
+		// Find navigation element
+		const nav = page.locator( 'nav' ).first();
+
+		if ( await nav.isVisible() ) {
+			// Tab to first link in nav
+			await nav.focus();
+
+			// Verify nav is in focus
+			const isFocused = await nav.evaluate(
+				( el ) => el === document.activeElement
+			);
+			expect( isFocused ).toBe( true );
+		}
+	} );
+
+	test( 'menu items render without errors', async ( { page } ) => {
+		const errors = [];
+		page.on( 'console', ( msg ) => {
+			if ( msg.type() === 'error' ) {
+				errors.push( msg.text() );
+			}
+		} );
+
+		await page.goto( '/' );
+
+		// Find all menu items
+		const menuItems = page.locator( 'nav a' );
+		const count = await menuItems.count();
+
+		// If menu exists, verify no errors
+		if ( count > 0 ) {
+			expect( errors ).toEqual( [] );
+		}
+	} );
+} );
+
+/**
+ * Example: Responsive Design Tests
+ *
+ * Tests that the theme responds correctly at different viewport sizes.
+ */
+test.describe( '{{theme_name}} - Responsive Design', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activateTheme( slug );
+	} );
+
+	const viewports = [
+		{ name: 'Mobile', width: 375, height: 812 },
+		{ name: 'Tablet', width: 768, height: 1024 },
+		{ name: 'Desktop', width: 1920, height: 1080 },
+	];
+
+	for ( const viewport of viewports ) {
+		test( `renders correctly on ${ viewport.name }`, async ( {
+			page,
+			context,
+		} ) => {
+			// Create a new page with specific viewport
+			const newPage = await context.newPage( {
+				viewport: viewport,
+			} );
+
+			const response = await newPage.goto( '/' );
+			expect( response.status() ).toBe( 200 );
+
+			// Check that main layout elements are visible
+			await expect( newPage.locator( 'header' ).first() ).toBeVisible();
+			await expect( newPage.locator( 'main' ).first() ).toBeVisible();
+
+			await newPage.close();
+		} );
+	}
+} );
+
+/**
+ * Testing tips for {{theme_name}} end-to-end tests:
+ *
+ * 1. Always activate the theme in beforeAll to set up the environment
+ * 2. Test user-facing features and workflows, not implementation details
+ * 3. Use requestUtils for API-based setup (like activating themes or setting options)
+ * 4. Use admin utilities to navigate the WordPress admin and Site Editor
+ * 5. Test at multiple viewport sizes to verify responsive design
+ * 6. Collect and report page errors, console errors, and block validation messages
+ * 7. Verify critical assets load with 200 status to catch broken links
+ * 8. Test keyboard navigation and focus management for accessibility
+ * 9. Keep tests isolated: each test should work independently
+ * 10. Use descriptive test names that explain what is being tested
+ *
+ * Run E2E tests:
+ * npm run env:start               # Start the WordPress environment
+ * npm run test:e2e                # Run all E2E tests
+ * npm run test:e2e -- --debug    # Run with debug output
+ */

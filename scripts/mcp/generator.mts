@@ -1,9 +1,7 @@
 /**
- * Typed access to the generator engine (scripts/generate-theme.js) for the
- * MCP modules.
+ * Typed access to the generator library for the MCP modules.
  *
- * The engine is CommonJS JavaScript; this is the one place the MCP code
- * imports it, so its types are declared once.
+ * Re-exports from loader.mts, which wraps generate-theme.js as a library.
  */
 
 export type ThemeConfig = Record< string, unknown >;
@@ -37,41 +35,10 @@ export interface SchemaError {
 	message?: string;
 }
 
-interface Engine {
-	generateTheme: (
-		config: ThemeConfig,
-		options?: GenerateOptions | boolean
-	) => string;
-	applyDefaults: (
-		config: ThemeConfig,
-		now?: Date
-	) => Record< string, unknown >;
-	validateConfig: ( config: Record< string, unknown > ) => {
-		valid: boolean;
-		errors: SchemaError[] | null;
-	};
-	loadSchema: () => ConfigSchema;
-}
-
-let engine: Engine | null = null;
-
-function getEngine(): Engine {
-	if ( ! engine ) {
-		try {
-			engine = require( '../generate-theme.js' ) as Engine;
-		} catch ( error ) {
-			throw new Error(
-				`Failed to load theme generator: ${ ( error as Error ).message }`
-			);
-		}
-	}
-	return engine;
-}
-
-export const generateTheme = ( config: ThemeConfig, options?: GenerateOptions | boolean ) =>
-	getEngine().generateTheme( config, options );
-export const applyDefaults = ( config: ThemeConfig, now?: Date ) =>
-	getEngine().applyDefaults( config, now );
-export const validateConfig = ( config: Record< string, unknown > ) =>
-	getEngine().validateConfig( config );
-export const loadSchema = () => getEngine().loadSchema();
+// Re-export library functions from loader.mts
+export {
+	generateTheme,
+	applyDefaults,
+	validateConfig,
+	loadSchema,
+} from './loader.mts';

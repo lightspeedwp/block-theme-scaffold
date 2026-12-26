@@ -1,0 +1,217 @@
+# {{theme_name}} - Testing Integration Checklist
+
+Complete this checklist when setting up {{theme_name}} in a new project to ensure all testing infrastructure is properly configured and working.
+
+## Prerequisites
+
+- [ ] Node.js {{node_version}} or later installed
+- [ ] npm {{npm_version}} or later installed
+- [ ] PHP {{min_php_version}} or later installed
+- [ ] Git initialized for the project
+- [ ] WordPress installed locally (or via wp-env/Studio)
+
+## Initial Setup
+
+- [ ] Run `npm install` to install all dependencies
+- [ ] Run `npm run env:start` to start the WordPress environment (if using wp-env)
+- [ ] Copy `TESTING.md` from this template to your project root for reference
+- [ ] Review `tests/README.md` to understand test directory structure
+- [ ] Review the example test files in `tests/js/`, `tests/e2e/`
+
+## Unit Test Configuration
+
+- [ ] Review `vitest.config.mjs` - check coverage thresholds
+  - [ ] Branches threshold: 70%
+  - [ ] Statements threshold: 80%
+  - [ ] Functions threshold: 80%
+  - [ ] Lines threshold: 80%
+- [ ] Review `tests/bootstrap.php.mustache` for custom setup
+- [ ] Review test setup files (if any) in `tests/js/`
+- [ ] Run `npm run test:unit` to verify unit tests run without errors
+- [ ] Run `npm run test:unit:coverage` to generate coverage report
+- [ ] Address any coverage gaps by adding tests for missing lines/branches
+
+## E2E Test Configuration
+
+- [ ] Review `playwright.config.js` - check timeouts and retries
+  - [ ] timeout: 30000ms (30 seconds)
+  - [ ] retries: 2 (in CI)
+- [ ] Review `tests/e2e/` for existing tests
+- [ ] Replace example tests with actual tests for your theme
+  - [ ] Remove or rename `example-*.spec.js` files
+  - [ ] Create tests for your custom blocks, templates, patterns
+  - [ ] Create tests for style variations (if applicable)
+  - [ ] Create tests for navigation and menus
+  - [ ] Create accessibility tests with axe-core
+- [ ] Start WordPress environment: `npm run env:start`
+- [ ] Run E2E tests: `npm run test:e2e`
+- [ ] Verify all E2E tests pass before committing
+- [ ] Run with debug mode if needed: `npm run test:e2e -- --debug`
+
+## Example Test Files
+
+The following example files are included as starting points. **Replace them with your own tests:**
+
+| File | Purpose | Action |
+|------|---------|--------|
+| `tests/js/example-{{kebab_case_theme_name}}.test.js.mustache` | Unit test example | Rename or replace with your tests |
+| `tests/e2e/example-{{kebab_case_theme_name}}.spec.js.mustache` | E2E test example | Rename or replace with your tests |
+
+## Test Naming Conventions
+
+- **Unit tests**: `tests/js/**/*.test.js` - named after the module being tested
+- **E2E tests**: `tests/e2e/**/*.spec.js` - named after the feature being tested
+- **Bootstrap files**: Follow the pattern `tests/bootstrap.php`, `tests/js/setup.js`
+
+## Linting and Formatting
+
+- [ ] Run `npm run lint` to check all files for linting errors
+  - [ ] JavaScript: `npm run lint:js`
+  - [ ] CSS: `npm run lint:css`
+  - [ ] JSON: `npm run lint:json`
+  - [ ] Package.json: `npm run lint:pkg`
+- [ ] Run `npm run format` to auto-fix formatting issues
+- [ ] Verify all linting passes before committing
+
+## CI/CD Configuration
+
+- [ ] Review `.github/workflows/` for testing workflows (if applicable)
+- [ ] Update CI workflow to run tests on every pull request
+- [ ] Ensure CI runs: `npm run lint`, `npm run test:unit`, `npm run test:e2e`
+- [ ] Configure coverage reporting in CI
+- [ ] Set coverage thresholds as gatekeeping criteria in CI
+
+## Package.json Scripts
+
+Verify these test scripts are available:
+
+```bash
+# Unit tests
+npm run test                  # Run all tests
+npm run test:unit            # Run unit tests
+npm run test:unit:watch      # Watch mode for unit tests
+npm run test:unit:coverage   # Generate coverage report
+npm run test:unit:ui         # Interactive UI for unit tests
+
+# E2E tests
+npm run test:e2e             # Run E2E tests
+npm run test:e2e:debug       # Run E2E tests with debug output
+
+# Linting
+npm run lint                 # Run all linters
+npm run lint:js              # Lint JavaScript
+npm run lint:css             # Lint CSS
+npm run lint:json            # Validate JSON
+npm run lint:pkg             # Lint package.json
+npm run format               # Auto-format all files
+```
+
+## Mustache Placeholder Verification
+
+- [ ] Verify all `{{mustache}}` placeholders in test files are replaced with actual values:
+  - [ ] `{{theme_name}}` → Your actual theme name
+  - [ ] `{{kebab_case_theme_name}}` → Your theme slug in kebab-case
+  - [ ] `{{theme_slug}}` → Your theme slug
+  - [ ] `{{namespace}}` → Your PHP namespace (if applicable)
+
+**Example:** After generation, `example-{{kebab_case_theme_name}}.test.js.mustache` should become `example-my-theme.test.js`
+
+## Documentation
+
+- [ ] Read `TESTING.md` for comprehensive testing guidance
+- [ ] Read `tests/README.md` for test directory structure
+- [ ] Review `tests/js/example-*.test.js` for unit test examples
+- [ ] Review `tests/e2e/example-*.spec.js` for E2E test examples
+
+## WordPress Environment
+
+- [ ] WordPress is running (verify with `npm run env:start`)
+- [ ] Admin user is logged in for E2E tests
+- [ ] Database is clean and seeded with test data (if needed)
+- [ ] Plugins are activated as needed for tests
+- [ ] Theme is activated for E2E tests
+
+## Running All Tests
+
+Execute this sequence before committing code:
+
+```bash
+# 1. Format and lint
+npm run format
+npm run lint
+
+# 2. Run unit tests
+npm run test:unit
+
+# 3. Start WordPress environment
+npm run env:start
+
+# 4. Run E2E tests
+npm run test:e2e
+
+# 5. Check coverage
+npm run test:unit:coverage
+
+# 6. Build for production
+npm run build
+```
+
+## Troubleshooting
+
+### Unit Tests Failing
+
+1. Check Node version: `node --version` (should be {{node_version}}+)
+2. Clear node_modules: `rm -rf node_modules && npm install`
+3. Clear Vitest cache: `npm run test:unit -- --clearCache`
+4. Check for syntax errors: `npm run lint:js`
+
+### E2E Tests Failing
+
+1. Verify WordPress is running: `npm run env:start`
+2. Clear browser cache: Delete `.browsers-cache/` or run with `--no-cache`
+3. Run with debug output: `npm run test:e2e -- --debug`
+4. Check for missing pages/routes in WordPress
+5. Increase timeout in `playwright.config.js` if tests are slow
+
+### Coverage Below Threshold
+
+1. Add tests for untested code paths
+2. Use coverage report: `npm run test:unit:coverage`
+3. Focus on branches and functions with low coverage
+4. Consider if coverage threshold is realistic
+
+## Security Considerations
+
+- [ ] All sensitive data (passwords, API keys) are excluded from tests
+- [ ] Test files do not commit secrets to version control
+- [ ] E2E tests use test/dummy data, not production data
+- [ ] Tests do not create real users or modify production database
+- [ ] Tests are sandboxed in development environment only
+
+## Final Verification
+
+Before marking as complete:
+
+- [ ] All unit tests pass: `npm run test:unit`
+- [ ] All E2E tests pass: `npm run test:e2e`
+- [ ] All linting passes: `npm run lint`
+- [ ] Coverage meets thresholds: `npm run test:unit:coverage`
+- [ ] No console errors during tests
+- [ ] No unresolved test TODO comments
+- [ ] Documentation is up-to-date
+
+## Next Steps
+
+After completing this checklist:
+
+1. Remove or replace example test files with actual tests
+2. Add pre-commit hooks to run tests automatically (via lefthook.yml)
+3. Set up CI/CD to run tests on every commit
+4. Document any custom test utilities or helpers
+5. Add tests for each new feature as it's developed
+6. Monitor and maintain test coverage above thresholds
+
+---
+
+**Last Updated:** {{updated_date}}
+**Theme:** {{theme_name}} v{{version}}

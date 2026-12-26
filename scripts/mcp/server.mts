@@ -40,12 +40,12 @@ function ok( value: unknown ): ToolResult {
 /**
  * Run a tool body and turn errors into contract error results.
  *
- * @param body Tool body.
+ * @param body Tool body (can be async).
  * @return MCP tool result.
  */
-export function run( body: () => unknown ): ToolResult {
+export async function run( body: () => unknown | Promise< unknown > ): Promise< ToolResult > {
 	try {
-		return ok( body() );
+		return ok( await Promise.resolve( body() ) );
 	} catch ( error ) {
 		const known =
 			error instanceof GenerationError
@@ -95,7 +95,7 @@ export function createServer(): McpServer {
 				'Describe every configuration field the block theme generator accepts, with the defaults it really applies and the limits. Read-only.',
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
-		() => run( describeConfiguration )
+		async () => run( () => describeConfiguration() )
 	);
 
 	server.registerTool(
@@ -107,7 +107,7 @@ export function createServer(): McpServer {
 			inputSchema: { config: configSchema },
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
-		( { config } ) => run( () => validateConfiguration( config ) )
+		async ( { config } ) => run( () => validateConfiguration( config ) )
 	);
 
 	server.registerTool(
@@ -132,7 +132,7 @@ export function createServer(): McpServer {
 				openWorldHint: false,
 			},
 		},
-		( { config, destination } ) =>
+		async ( { config, destination } ) =>
 			run( () =>
 				createPreview( config, destination )
 			)
@@ -162,7 +162,7 @@ export function createServer(): McpServer {
 				openWorldHint: false,
 			},
 		},
-		( { previewId, approvalHash, approved } ) =>
+		async ( { previewId, approvalHash, approved } ) =>
 			run( () =>
 				generateFromPreview( {
 					previewId,

@@ -5,8 +5,7 @@
  * Ensures that configuration fields correctly map to template variables.
  */
 
-import { describe, it, expect } from 'vitest';
-import path from 'path';
+import { describe, it, expect, beforeEach } from 'vitest';
 import {
 	buildFieldMapping,
 	getVariablesForField,
@@ -211,8 +210,8 @@ describe('Schema to Variables Mapping', () => {
 			// theme_slug → slug in the reverse mapping
 			const reverseVars = mapping.variableToFields;
 
-			expect(reverseVars['theme_slug']).toBeDefined();
-			expect(reverseVars['theme_slug']).toContain('slug');
+			expect(reverseVars.theme_slug).toBeDefined();
+			expect(reverseVars.theme_slug).toContain('slug');
 		});
 
 		it('should handle one-to-many mappings', () => {

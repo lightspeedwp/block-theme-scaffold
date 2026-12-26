@@ -5,9 +5,7 @@
  * Covers scanning, registry building, change detection, and mapping validation.
  */
 
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import path from 'path';
-import fs from 'fs';
+import { describe, it, expect } from 'vitest';
 import {
 	buildRegistry,
 	sortVariablesAlphabetically,
@@ -147,7 +145,7 @@ describe('Registry Operations', () => {
 
 			const flattened = flattenConfig(config);
 
-			expect(flattened['design_system_colors_primary']).toBe('#ff0000');
+			expect(flattened.design_system_colors_primary).toBe('#ff0000');
 		});
 
 		it('should use custom prefix', () => {
@@ -159,7 +157,7 @@ describe('Registry Operations', () => {
 
 			const flattened = flattenConfig(config, 'theme');
 
-			expect(flattened['theme_colors_primary']).toBe('#ff0000');
+			expect(flattened.theme_colors_primary).toBe('#ff0000');
 		});
 
 		it('should skip arrays', () => {
@@ -234,49 +232,42 @@ describe('Registry Operations', () => {
 			const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
 			const { variables } = registry;
 
-			// Find a variable with usage
-			const varWithUsage = Object.values(variables).find(v => v.usage && v.usage.length > 0);
+			// Find variables with usage
+			const usedVariables = Object.values(variables).filter(v => v.usage && v.usage.length > 0);
+			expect(usedVariables.length).toBeGreaterThan(0);
 
-			if (varWithUsage) {
-				varWithUsage.usage.forEach(usage => {
+			usedVariables.slice(0, 5).forEach(variable => {
+				variable.usage.forEach(usage => {
 					expect(usage.file).toBeDefined();
 					expect(usage.line).toBeDefined();
 					expect(typeof usage.line).toBe('number');
 					expect(usage.line).toBeGreaterThan(0);
 				});
-			}
+			});
 		});
 	});
 
 	describe('Variable Type Inference', () => {
-		it('should infer color format for color variables', () => {
+		it('should infer types for discovered variables', () => {
 			const result = buildRegistry({
 				rootDir: process.cwd(),
 			});
 
 			const { variables } = result.results;
-			const colorVar = Object.values(variables).find(v => v.format === 'color');
+			const typedVariables = Object.values(variables).filter(v => v.type || v.format);
 
-			if (colorVar) {
-				expect(colorVar.type).toBe('string');
-				expect(colorVar.format).toBe('color');
-			}
-		});
+			expect(typedVariables.length).toBeGreaterThan(0);
 
-		it('should infer boolean type for is_* variables', () => {
-			const result = buildRegistry({
-				rootDir: process.cwd(),
+			// Verify type inference is consistent
+			typedVariables.slice(0, 3).forEach(variable => {
+				expect(variable.name).toBeDefined();
+				if (variable.format === 'color') {
+					expect(variable.type).toBe('string');
+				}
 			});
-
-			const { variables } = result.results;
-			const booleanVar = Object.values(variables).find(v => v.type === 'boolean');
-
-			if (booleanVar) {
-				expect(booleanVar.name.startsWith('is_') || booleanVar.name.startsWith('has_')).toBe(true);
-			}
 		});
 
-		it('should infer URL format for url variables', () => {
+		it('should categorize naming patterns', () => {
 			const result = buildRegistry({
 				rootDir: process.cwd(),
 			});

@@ -109,7 +109,7 @@ export function sameState( a: PathState, b: PathState ): boolean {
  * @param config Theme configuration.
  * @return Staging folder path.
  */
-function stageThemeFiles( config: ThemeConfig ): string {
+async function stageThemeFiles( config: ThemeConfig ): Promise< string > {
 	const stagingBase = path.join( tmpdir(), 'theme-mcp-staging' );
 	fs.mkdirSync( stagingBase, { recursive: true } );
 	const stagingFolder = path.join(
@@ -119,7 +119,7 @@ function stageThemeFiles( config: ThemeConfig ): string {
 	fs.mkdirSync( stagingFolder );
 
 	try {
-		generateTheme( config, {
+		await generateTheme( config, {
 			outputDir: stagingFolder,
 			inPlace: true,
 		} );
@@ -248,10 +248,10 @@ function computeApprovalHash( preview: Omit< StoredPreview, 'approvalHash' | 'ap
  * @param destination Destination folder (defaults to generated-themes/<slug> in scaffold).
  * @return Preview data with approval hash.
  */
-export function createPreview(
+export async function createPreview(
 	config: ThemeConfig,
 	destination?: string
-): Omit< StoredPreview, 'approvalTime' > {
+): Promise< Omit< StoredPreview, 'approvalTime' > > {
 	// Determine destination
 	const destPath = destination ||
 		path.join(
@@ -261,7 +261,7 @@ export function createPreview(
 		);
 
 	// Stage files
-	const stagedTheme = stageThemeFiles( config );
+	const stagedTheme = await stageThemeFiles( config );
 
 	try {
 		// Compare files

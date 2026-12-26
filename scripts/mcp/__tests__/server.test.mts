@@ -46,28 +46,28 @@ describe( 'MCP Server', () => {
 	} );
 
 	describe( 'run function', () => {
-		it( 'should return ok result on success', () => {
-			const result = run( () => ( { success: true } ) );
+		it( 'should return ok result on success', async () => {
+			const result = await run( () => ( { success: true } ) );
 
 			expect( result.isError ).toBeUndefined();
 			expect( result.content ).toBeDefined();
 			expect( result.content[ 0 ].type ).toBe( 'text' );
 		} );
 
-		it( 'should wrap result in JSON', () => {
-			const result = run( () => ( { key: 'value' } ) );
+		it( 'should wrap result in JSON', async () => {
+			const result = await run( () => ( { key: 'value' } ) );
 
 			expect( result.content[ 0 ].text ).toContain( 'key' );
 			expect( result.content[ 0 ].text ).toContain( 'value' );
 		} );
 
-		it( 'should handle GenerationError', () => {
+		it( 'should handle GenerationError', async () => {
 			const error = new GenerationError(
 				CODES.INVALID_CONFIG,
 				'Config error',
 				{ detail: 'test' }
 			);
-			const result = run( () => {
+			const result = await run( () => {
 				throw error;
 			} );
 
@@ -76,8 +76,8 @@ describe( 'MCP Server', () => {
 			expect( result.content[ 0 ].text ).toContain( 'Config error' );
 		} );
 
-		it( 'should handle generic Error', () => {
-			const result = run( () => {
+		it( 'should handle generic Error', async () => {
+			const result = await run( () => {
 				throw new Error( 'Generic error' );
 			} );
 
@@ -85,10 +85,10 @@ describe( 'MCP Server', () => {
 			expect( result.content[ 0 ].text ).toContain( 'INTERNAL' );
 		} );
 
-		it( 'should log stack trace for non-GenerationError', () => {
+		it( 'should log stack trace for non-GenerationError', async () => {
 			const stderrSpy = vi.spyOn( process.stderr, 'write' );
 
-			run( () => {
+			await run( () => {
 				throw new Error( 'Test error' );
 			} );
 
@@ -96,10 +96,10 @@ describe( 'MCP Server', () => {
 			stderrSpy.mockRestore();
 		} );
 
-		it( 'should not log stack for GenerationError', () => {
+		it( 'should not log stack for GenerationError', async () => {
 			const stderrSpy = vi.spyOn( process.stderr, 'write' );
 
-			run( () => {
+			await run( () => {
 				throw new GenerationError( CODES.INVALID_CONFIG, 'Test' );
 			} );
 
@@ -140,16 +140,16 @@ describe( 'MCP Server', () => {
 	} );
 
 	describe( 'error contract', () => {
-		it( 'should return error code in response', () => {
-			const result = run( () => {
+		it( 'should return error code in response', async () => {
+			const result = await run( () => {
 				throw new GenerationError( CODES.UNSAFE_DESTINATION, 'Unsafe' );
 			} );
 
 			expect( result.content[ 0 ].text ).toContain( CODES.UNSAFE_DESTINATION );
 		} );
 
-		it( 'should return error message', () => {
-			const result = run( () => {
+		it( 'should return error message', async () => {
+			const result = await run( () => {
 				throw new GenerationError(
 					CODES.STAGING_FAILED,
 					'Staging failed'
@@ -159,8 +159,8 @@ describe( 'MCP Server', () => {
 			expect( result.content[ 0 ].text ).toContain( 'Staging failed' );
 		} );
 
-		it( 'should return error details', () => {
-			const result = run( () => {
+		it( 'should return error details', async () => {
+			const result = await run( () => {
 				throw new GenerationError( CODES.CONFLICT, 'Has conflicts', {
 					conflicts: [ 'file1.txt', 'file2.txt' ],
 				} );
@@ -170,8 +170,8 @@ describe( 'MCP Server', () => {
 			expect( text ).toContain( 'conflicts' );
 		} );
 
-		it( 'should handle INVALID_CONFIG error', () => {
-			const result = run( () => {
+		it( 'should handle INVALID_CONFIG error', async () => {
+			const result = await run( () => {
 				throw new GenerationError(
 					CODES.INVALID_CONFIG,
 					'Missing required field'
@@ -181,8 +181,8 @@ describe( 'MCP Server', () => {
 			expect( result.isError ).toBe( true );
 		} );
 
-		it( 'should handle UNSAFE_DESTINATION error', () => {
-			const result = run( () => {
+		it( 'should handle UNSAFE_DESTINATION error', async () => {
+			const result = await run( () => {
 				throw new GenerationError(
 					CODES.UNSAFE_DESTINATION,
 					'Path traversal attempt'
@@ -192,40 +192,40 @@ describe( 'MCP Server', () => {
 			expect( result.isError ).toBe( true );
 		} );
 
-		it( 'should handle PREVIEW_NOT_FOUND error', () => {
-			const result = run( () => {
+		it( 'should handle PREVIEW_NOT_FOUND error', async () => {
+			const result = await run( () => {
 				throw new GenerationError( CODES.PREVIEW_NOT_FOUND, 'No preview' );
 			} );
 
 			expect( result.isError ).toBe( true );
 		} );
 
-		it( 'should handle APPROVAL_MISMATCH error', () => {
-			const result = run( () => {
+		it( 'should handle APPROVAL_MISMATCH error', async () => {
+			const result = await run( () => {
 				throw new GenerationError( CODES.APPROVAL_MISMATCH, 'Hash mismatch' );
 			} );
 
 			expect( result.isError ).toBe( true );
 		} );
 
-		it( 'should handle STALE_PREVIEW error', () => {
-			const result = run( () => {
+		it( 'should handle STALE_PREVIEW error', async () => {
+			const result = await run( () => {
 				throw new GenerationError( CODES.STALE_PREVIEW, 'Too old' );
 			} );
 
 			expect( result.isError ).toBe( true );
 		} );
 
-		it( 'should handle PARTIAL_WRITE error', () => {
-			const result = run( () => {
+		it( 'should handle PARTIAL_WRITE error', async () => {
+			const result = await run( () => {
 				throw new GenerationError( CODES.PARTIAL_WRITE, 'Write failed' );
 			} );
 
 			expect( result.isError ).toBe( true );
 		} );
 
-		it( 'should handle INTERNAL error', () => {
-			const result = run( () => {
+		it( 'should handle INTERNAL error', async () => {
+			const result = await run( () => {
 				throw new Error( 'Unexpected error' );
 			} );
 

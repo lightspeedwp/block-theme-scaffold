@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Playwright tests: front end and built assets, every template in the Site Editor with valid blocks, axe WCAG 2.2 AA on three viewports
   - A Husky pre-commit hook: branch name, changelog entry, build, lint-staged
 - `.github/workflows/theme-generation.yml`: on every pull request, generates a theme from each config in `tests/fixtures/generation/` (LS Test Theme and Tour Operator) and runs its checks: no leftover placeholder, lint, unit tests, build and enqueued files, PHPCS, PHPStan, PHPUnit, and the end-to-end tests on wp-env
-- Generated themes get `.github/dependabot.yml` (weekly npm, Composer and GitHub Actions updates, five open pull requests each), and CI runs `npm run size-limit` after the build and `npm run makepot` with WP-CLI ([BTS-8](https://linear.app/lightspeedwp/issue/BTS-8), proven in lightspeedwp/ls-test-theme#4)
+- Generated themes get `.github/renovate.json` (weekly npm, Composer and GitHub Actions updates, five open pull requests each), and CI runs `npm run size-limit` after the build and `npm run makepot` with WP-CLI ([BTS-8](https://linear.app/lightspeedwp/issue/BTS-8), proven in lightspeedwp/ls-test-theme#4)
 
 ### Changed
 

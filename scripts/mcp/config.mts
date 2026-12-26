@@ -50,7 +50,7 @@ const DERIVED_FROM: Record< string, string > = {
  * @param config Configuration from the client.
  * @return Result.
  */
-export function validateConfiguration( config: unknown ): ValidationResult {
+export async function validateConfiguration( config: unknown ): Promise< ValidationResult > {
 	if ( ! config || typeof config !== 'object' || Array.isArray( config ) ) {
 		return {
 			valid: false,
@@ -62,9 +62,9 @@ export function validateConfiguration( config: unknown ): ValidationResult {
 	}
 	const input = config as ThemeConfig;
 
-	const schema = loadSchema();
-	const full = applyDefaults( input );
-	const validation = validateConfig( full );
+	const schema = await loadSchema();
+	const full = await applyDefaults( input );
+	const validation = await validateConfig( full );
 	const errors = ( validation.errors || [] ).map( ( error ) => ( {
 		path: error.instancePath || '',
 		message: error.message || 'invalid',
@@ -151,8 +151,8 @@ export function diffValues(
  *
  * @return Description.
  */
-export function describeConfiguration(): Record< string, unknown > {
-	const schema = loadSchema();
+export async function describeConfiguration(): Promise< Record< string, unknown > > {
+	const schema = await loadSchema();
 	const required = new Set( schema.required || [] );
 	// Apply defaults to a minimal configuration to read the generator's own.
 	const sample = {
@@ -161,7 +161,7 @@ export function describeConfiguration(): Record< string, unknown > {
 		author: 'Example Author',
 		theme_uri: 'https://example.com',
 	};
-	const defaults = applyDefaults( sample );
+	const defaults = await applyDefaults( sample );
 
 	const fields: Record< string, Record< string, unknown > > = {};
 	for ( const [ key, property ] of Object.entries( schema.properties ) ) {

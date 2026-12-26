@@ -1,15 +1,35 @@
 # .mustacheignore
-# List glob patterns (one per line) to exclude files/folders from mustache scan
-node_modules/**
-vendor/**
-build/**
-dist/**
-.git/**
-generated-theme/**
-coverage/**
-logs/**
-tmp/**
+# List of files or directories (relative to repo root) to ignore during mustache variable scan
+
+# CI/CD workflows
+.github/workflows/
+
+# Spec Kit workflows (vendor code)
+.specify/workflows/
+
+# Synced agent skills (vendor code)
+.agents/skills/
+
+# Build outputs and dependencies
+node_modules/
+vendor/
+build/
+dist/
+generated-theme/
+
+# Version control
+.git/
+
+# Testing and coverage
+coverage/
+tests/fixtures/
+
+# Logs and temporary files
+logs/
+tmp/
+
+# Registry file (don't scan itself)
 scripts/mustache-variables-registry.json
-tests/fixtures/**
-# Reports that quote placeholders as examples
+
+# Documentation that quotes placeholders as examples
 docs/STRUCTURE_AUDIT.md

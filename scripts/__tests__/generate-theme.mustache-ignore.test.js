@@ -99,7 +99,6 @@ describe( '.mustacheignore handling', () => {
 	describe( 'unrendered path detection', () => {
 		const unrenderedPaths = [
 			'.github/workflows',
-			'.gemini/commands',
 			'.specify/workflows',
 			'.agents/skills',
 		];
@@ -107,10 +106,17 @@ describe( '.mustacheignore handling', () => {
 		it.each( [
 			[ '.github/workflows/deploy.yml', '.github/workflows' ],
 			[ '.github/workflows/test.yml', '.github/workflows' ],
-			[ '.gemini/commands/test.ts', '.gemini/commands' ],
+			[ '.github/workflows/release.yml', '.github/workflows' ],
+			[ '.github/workflows/ci.yml', '.github/workflows' ],
+			[ '.github/workflows/changelog.yml', '.github/workflows' ],
+			[ '.github/workflows/nested/deep.yml', '.github/workflows' ],
 			[ '.specify/workflows/build.yml', '.specify/workflows' ],
+			[ '.specify/workflows/notify.yml', '.specify/workflows' ],
+			[ '.specify/workflows/nested/task.yml', '.specify/workflows' ],
 			[ '.agents/skills/test-skill', '.agents/skills' ],
 			[ '.agents/skills/test-skill/skill.md', '.agents/skills' ],
+			[ '.agents/skills/wp-block-themes/skill.md', '.agents/skills' ],
+			[ '.agents/skills/deeply/nested/skill.md', '.agents/skills' ],
 		] )(
 			'should identify %s as unrendered because it matches %s',
 			( filePath, expectedMatch ) => {
@@ -130,6 +136,11 @@ describe( '.mustacheignore handling', () => {
 			'templates/index.html',
 			'patterns/sample.php',
 			'parts/header.html',
+			'.github/CODEOWNERS',
+			'.github/CODE_OF_CONDUCT.md',
+			'.github/CONTRIBUTING.md',
+			'.agents/README.md',
+			'styles/style.css',
 		] )(
 			'should NOT identify %s as unrendered',
 			( filePath ) => {
@@ -142,6 +153,32 @@ describe( '.mustacheignore handling', () => {
 				expect( isUnrendered ).toBe( false );
 			}
 		);
+
+		it( 'should handle paths with trailing slashes consistently', () => {
+			// When trailing slashes are removed by loadMustacheIgnore
+			const cleanedPaths = [
+				'.github/workflows',
+				'.specify/workflows',
+				'.agents/skills',
+			];
+
+			const testCases = [
+				[ '.github/workflows/test.yml', true ],
+				[ '.specify/workflows/build.yml', true ],
+				[ '.agents/skills/skill/file.md', true ],
+				[ 'src/blocks/test.js', false ],
+			];
+
+			testCases.forEach( ( [ filePath, shouldBeUnrendered ] ) => {
+				const isUnrendered = cleanedPaths.some(
+					( unrenderedPath ) =>
+						filePath === unrenderedPath ||
+						filePath.startsWith( `${ unrenderedPath }/` )
+				);
+
+				expect( isUnrendered ).toBe( shouldBeUnrendered );
+			} );
+		} );
 	} );
 
 	describe( 'workflow files preservation', () => {
