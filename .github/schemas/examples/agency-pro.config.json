@@ -1,8 +1,8 @@
 {
 	"$schema": "../../schemas/theme-config.schema.json",
 	"_comment": "Example configuration for a creative agency or portfolio website",
-	"theme_slug": "agency-pro",
-	"theme_name": "Agency Pro",
+	"slug": "agency-pro",
+	"name": "Agency Pro",
 	"description": "A sophisticated WordPress block theme designed for creative agencies, design studios, and professional service providers",
 	"author": "Your Agency",
 	"author_uri": "https://youragency.com",

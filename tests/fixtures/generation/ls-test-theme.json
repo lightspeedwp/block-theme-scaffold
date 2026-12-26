@@ -1,6 +1,6 @@
 {
-  "theme_slug": "ls-test-theme",
-  "theme_name": "LS Test Theme",
+  "slug": "ls-test-theme",
+  "name": "LS Test Theme",
   "description": "A LightSpeed test block theme generated from block-theme-scaffold, used to prove CI and tooling changes.",
   "author": "LightSpeed",
   "author_uri": "https://lightspeedwp.agency",

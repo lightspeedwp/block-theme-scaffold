@@ -1,8 +1,8 @@
 {
 	"$schema": "../../schemas/theme-config.schema.json",
 	"_comment": "Example configuration for an e-commerce or online store website",
-	"theme_slug": "ecommerce-hub",
-	"theme_name": "E-Commerce Hub",
+	"slug": "ecommerce-hub",
+	"name": "E-Commerce Hub",
 	"description": "A feature-rich WordPress block theme built for online stores, product catalogs, and digital commerce",
 	"author": "Your Store",
 	"author_uri": "https://yourstore.com",

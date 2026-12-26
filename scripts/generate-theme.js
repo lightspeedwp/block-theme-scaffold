@@ -54,6 +54,10 @@ addFormats( ajv );
 // Import shared configuration schema
 const themeConfigSchema = require( '../.github/schemas/theme-config.schema.json' );
 
+// Load base-config schema so AJV can resolve $ref
+const baseConfigSchema = require( '../../.github/schemas/base-config.schema.json' );
+ajv.addSchema( baseConfigSchema );
+
 const validateAgainstSchema = ajv.compile( themeConfigSchema );
 
 // Import logger for generation tracking
@@ -170,20 +174,38 @@ function loadConfig( configPath ) {
 		const configContent = fs.readFileSync( absolutePath, 'utf8' );
 		const config = JSON.parse( configContent );
 
+		// Deprecation mapping: map old field names to new ones for backward compatibility
+		const deprecationWarnings = [];
+
+		if (config.theme_slug && !config.slug) {
+			config.slug = config.theme_slug;
+			deprecationWarnings.push('Field "theme_slug" is deprecated; use "slug" instead');
+		}
+
+		if (config.theme_name && !config.name) {
+			config.name = config.theme_name;
+			deprecationWarnings.push('Field "theme_name" is deprecated; use "name" instead');
+		}
+
+		// Log deprecation warnings if any
+		deprecationWarnings.forEach(msg => {
+			console.warn(`⚠ Deprecation: ${msg}`);
+		});
+
 		// Validate against schema
 		if ( ! validateAgainstSchema( config ) ) {
 			throw new Error( 'Configuration failed schema validation' );
 		}
 
-		// Validate required fields (backup validation)
+		// Validate required fields (backup validation) - accept both old and new names
 		if (
-			! config.theme_slug ||
-			! config.theme_name ||
+			! (config.theme_slug || config.slug) ||
+			! (config.theme_name || config.name) ||
 			! config.author ||
 			! config.theme_uri
 		) {
 			throw new Error(
-				'Configuration must include theme_slug, theme_name, author and theme_uri'
+				'Configuration must include slug, name, author and theme_uri'
 			);
 		}
 

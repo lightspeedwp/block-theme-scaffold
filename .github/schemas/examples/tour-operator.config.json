@@ -1,8 +1,8 @@
 {
 	"$schema": "../../schemas/theme-config.schema.json",
 	"_comment": "Example configuration for a tour operator/travel agency website",
-	"theme_slug": "tour-operator",
-	"theme_name": "Tour Operator Pro",
+	"slug": "tour-operator",
+	"name": "Tour Operator Pro",
 	"description": "A modern WordPress block theme designed for tour operators, travel agencies, and adventure guides",
 	"author": "Your Agency",
 	"author_uri": "https://youragency.com",

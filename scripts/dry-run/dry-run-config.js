@@ -38,7 +38,7 @@ const DRY_RUN_VALUES = {
 	author_uri: 'https://example.com',
 	license: 'GPL-2.0-or-later',
 	license_uri: 'https://www.gnu.org/licenses/gpl-2.0.html',
-	plugin_uri: 'https://example.com/plugins/example-plugin',
+	repository_url: 'https://github.com/lightspeedwp/example-plugin',
 
 	// Post Type
 	name_singular: 'Item',
@@ -54,9 +54,9 @@ const DRY_RUN_VALUES = {
 	taxonomy_slug: 'category',
 
 	// Requirements
-	requires_wp: '7.1',
-	requires_php: '8.0',
-	tested_up_to: '7.1',
+	min_wp_version: '7.1',
+	min_php_version: '8.0',
+	tested_wp_version: '7.1',
 
 	// Meta
 	website: 'https://example.com',

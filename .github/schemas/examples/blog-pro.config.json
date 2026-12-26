@@ -1,8 +1,8 @@
 {
 	"$schema": "../../schemas/theme-config.schema.json",
 	"_comment": "Example configuration for a blog or content publishing website",
-	"theme_slug": "blog-pro",
-	"theme_name": "Blog Pro",
+	"slug": "blog-pro",
+	"name": "Blog Pro",
 	"description": "A clean, minimal WordPress block theme optimized for content creators, bloggers, and online publishers",
 	"author": "Blogger Name",
 	"author_uri": "https://yoursite.com",

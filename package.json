@@ -52,6 +52,8 @@
 		"scan:mustache:fixtures": "node scripts/scan-mustache-variables.js --fix-fixtures",
 		"scan:mustache:json": "node scripts/scan-mustache-variables.js --json",
 		"scan:mustache:validate": "node scripts/scan-mustache-variables.js --ci-fail",
+		"validate:mustache:mapping": "node scripts/utils/schema-to-variables-mapping.js --validate",
+		"validate:mustache:mapping:doc": "node scripts/utils/schema-to-variables-mapping.js --doc",
 		"test:scripts": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run scripts/__tests__",
 		"test:scripts:watch": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest watch scripts/__tests__",
 		"test:scripts:coverage": "LOCAL_STORAGE_DIRECTORY=.test-temp/localstorage LOCAL_STORAGE_FILE=.test-temp/localstorage/localstorage.json vitest run scripts/__tests__ --coverage",

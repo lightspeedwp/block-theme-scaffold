@@ -7,7 +7,7 @@
 	"required": ["slug", "name", "author", "theme_uri"],
 	"allOf": [
 		{
-			"$ref": "./base-config.schema.json"
+			"$ref": "https://raw.githubusercontent.com/lightspeedwp/toa-wp-scaffolds/main/.github/schemas/base-config.schema.json"
 		},
 		{
 			"properties": {

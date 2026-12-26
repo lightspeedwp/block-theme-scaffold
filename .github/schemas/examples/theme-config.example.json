@@ -1,7 +1,7 @@
 {
 	"_comment": "Example configuration for Tour Operator theme - customize and save as theme-config.json",
-	"theme_slug": "tour-operator-pro",
-	"theme_name": "Tour Operator Pro",
+	"slug": "tour-operator-pro",
+	"name": "Tour Operator Pro",
 	"description": "A professional WordPress block theme designed specifically for tour operators, travel agencies, and adventure tourism businesses.",
 	"author": "LightSpeed",
 	"author_uri": "https://developer.lsdev.biz",

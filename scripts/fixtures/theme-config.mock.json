@@ -1,7 +1,7 @@
 {
 	"_comment": "Mock configuration mirroring the JSON schema used by scripts/validation/validate-config-schema.js",
-	"theme_slug": "tour-operator",
-	"theme_name": "Tour Operator",
+	"slug": "tour-operator",
+	"name": "Tour Operator",
 	"description": "A WordPress block theme tailored for travel leaders, full of modern layouts and accessibility best practices.",
 	"author": "LightSpeed",
 	"author_uri": "https://lightspeedwp.com",

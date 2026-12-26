@@ -1,8 +1,8 @@
 {
 	"$schema": "./.github/schemas/theme-config.schema.json",
 	"_comment": "Copy this file to theme-config.json and fill in your values, then run: node scripts/generate-theme.js --config theme-config.json",
-	"theme_slug": "my-theme",
-	"theme_name": "My Theme",
+	"slug": "my-theme",
+	"name": "My Theme",
 	"description": "A modern WordPress block theme built with accessibility and performance in mind.",
 	"author": "Test Author",
 	"author_uri": "https://example.com",

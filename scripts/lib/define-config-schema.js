@@ -3,6 +3,61 @@ const path = require( 'path' );
 const { URL } = require( 'url' );
 
 let _cachedJsonSchema = null;
+let _cachedMergedSchema = null;
+
+function loadBaseSchema() {
+	const basePath = path.resolve(
+		__dirname,
+		'..',
+		'..',
+		'..',
+		'.github',
+		'schemas',
+		'base-config.schema.json'
+	);
+
+	if ( ! fs.existsSync( basePath ) ) {
+		throw new Error( `Base schema file not found: ${ basePath }` );
+	}
+
+	const content = fs.readFileSync( basePath, 'utf8' );
+	return JSON.parse( content );
+}
+
+function mergeSchemas( baseSchema, themeSchema ) {
+	const baseProps = baseSchema.properties || {};
+	const themeProps = {};
+
+	if ( Array.isArray( themeSchema.allOf ) ) {
+		for ( const item of themeSchema.allOf ) {
+			if ( item.properties ) {
+				Object.assign( themeProps, item.properties );
+			}
+		}
+	} else {
+		Object.assign( themeProps, themeSchema.properties || {} );
+	}
+
+	const mergedRequired = new Set( baseSchema.required || [] );
+	const themeRequired = themeSchema.required || [];
+	if ( Array.isArray( themeSchema.allOf ) ) {
+		for ( const item of themeSchema.allOf ) {
+			if ( Array.isArray( item.required ) ) {
+				item.required.forEach( f => mergedRequired.add( f ) );
+			}
+		}
+	}
+	themeRequired.forEach( f => mergedRequired.add( f ) );
+
+	return {
+		...themeSchema,
+		properties: {
+			...baseProps,
+			...themeProps,
+		},
+		required: Array.from( mergedRequired ),
+	};
+}
 
 function loadCanonicalJsonSchema() {
 	if ( _cachedJsonSchema ) {
@@ -19,7 +74,9 @@ function loadCanonicalJsonSchema() {
 	);
 	try {
 		const raw = fs.readFileSync( schemaPath, 'utf8' );
-		_cachedJsonSchema = JSON.parse( raw );
+		const themeSchema = JSON.parse( raw );
+		const baseSchema = loadBaseSchema();
+		_cachedJsonSchema = mergeSchemas( baseSchema, themeSchema );
 		return _cachedJsonSchema;
 	} catch {
 		return null;
@@ -30,20 +87,40 @@ function getCanonicalConfigSchema() {
 	return loadCanonicalJsonSchema() || CONFIG_SCHEMA;
 }
 
-const CONFIG_SCHEMA = {
-	theme_slug: {
+function buildConfigSchema( jsonSchema ) {
+	if ( ! jsonSchema || ! jsonSchema.properties ) {
+		return null;
+	}
+
+	const schema = {};
+	const requiredFields = new Set( jsonSchema.required || [] );
+
+	for ( const [ field, definition ] of Object.entries( jsonSchema.properties ) ) {
+		schema[ field ] = {
+			...definition,
+			stage: definition[ 'x-stage' ] ?? null,
+			required: requiredFields.has( field ),
+			type: definition.type || 'string',
+		};
+	}
+
+	return schema;
+}
+
+const CONFIG_SCHEMA_FALLBACK = {
+	slug: {
 		stage: 1,
 		required: true,
 		type: 'string',
-		// Must be 3+ chars, lowercase, numbers, hyphens, no leading/trailing hyphen, no consecutive hyphens
-		pattern: /^(?!-)(?!.*--)[a-z0-9]+(-[a-z0-9]+)*$/,
-		minLength: 3,
+		pattern: /^[a-z0-9-]{2,}$/,
+		minLength: 2,
+		maxLength: 50,
 		description:
-			'URL-safe theme identifier (lowercase, hyphens only, at least 3 chars, no leading/trailing hyphen, no consecutive hyphens)',
+			'URL-safe theme identifier (lowercase, hyphens only)',
 		example: 'tour-operator',
 		default: null,
 	},
-	theme_name: {
+	name: {
 		stage: 1,
 		required: true,
 		type: 'string',
@@ -57,34 +134,20 @@ const CONFIG_SCHEMA = {
 		stage: 1,
 		required: false,
 		type: 'string',
-		maxLength: 500,
-		description: 'Theme description',
-		example:
-			'A modern WordPress block theme built with accessibility and performance in mind.',
-		default:
-			'A modern WordPress block theme built with accessibility and performance in mind.',
+		default: 'A modern WordPress block theme built with accessibility and performance in mind.',
 	},
 	author: {
 		stage: 1,
 		required: true,
 		type: 'string',
 		maxLength: 100,
-		description: 'Author or organization name',
-		example: 'LightSpeed',
 		default: 'Your Name or Company',
 	},
 	author_uri: {
 		stage: 1,
 		required: false,
 		type: 'url',
-		description: 'Author website URL',
 		default: 'https://example.com',
-	},
-	author_username: {
-		stage: 1,
-		required: false,
-		type: 'string',
-		default: '',
 	},
 	version: {
 		stage: 2,
@@ -128,52 +191,15 @@ const CONFIG_SCHEMA = {
 		type: 'url',
 		default: null,
 	},
-	theme_repo_url: {
-		stage: 3,
-		required: false,
-		type: 'url',
-		default: null,
-	},
-	support_url: {
-		stage: 3,
-		required: false,
-		type: 'url',
-		default: null,
-	},
-	docs_url: {
-		stage: 3,
-		required: false,
-		type: 'url',
-		default: null,
-	},
-	changelog_url: {
-		stage: 3,
-		required: false,
-		type: 'url',
-		default: null,
-	},
-	target_audience: {
-		stage: 3,
-		required: false,
-		type: 'string',
-		default: 'bloggers and content creators',
-	},
-	theme_tags: {
-		stage: 3,
-		required: false,
-		type: 'string',
-		default:
-			'block-patterns, block-styles, custom-colors, custom-menu, editor-style, featured-images, full-site-editing, template-editing, wide-blocks',
-	},
 };
 
-const CLI_KEY_MAP = {
-	theme_slug: 'slug',
-	theme_name: 'name',
-};
+let CONFIG_SCHEMA = (() => {
+	const jsonSchema = loadCanonicalJsonSchema();
+	return jsonSchema ? buildConfigSchema( jsonSchema ) : CONFIG_SCHEMA_FALLBACK;
+})();
 
 function toCliKey( key ) {
-	return CLI_KEY_MAP[ key ] ?? key;
+	return key;
 }
 
 function validateValue( key, value, schema ) {
@@ -278,24 +304,24 @@ function applyDefaults( config ) {
 		}
 	}
 
-	if ( result.theme_slug && ! result.namespace ) {
-		result.namespace = result.theme_slug.replace( /-/g, '_' );
+	if ( result.slug && ! result.namespace ) {
+		result.namespace = result.slug.replace( /-/g, '_' );
 	}
 
 	// Only set theme_uri if not already set (null/undefined/empty string)
 	if (
-		result.theme_slug &&
+		result.slug &&
 		( result.theme_uri === undefined ||
 			result.theme_uri === null ||
 			result.theme_uri === '' )
 	) {
-		result.theme_uri = `https://wordpress.org/themes/${ result.theme_slug }`;
+		result.theme_uri = `https://wordpress.org/themes/${ result.slug }`;
 	}
 
-	if ( result.theme_slug && result.author && ! result.theme_repo_url ) {
+	if ( result.slug && result.author && ! result.theme_repo_url ) {
 		result.theme_repo_url = `https://github.com/${ result.author
 			.toLowerCase()
-			.replace( /\s+/g, '' ) }/${ result.theme_slug }`;
+			.replace( /\s+/g, '' ) }/${ result.slug }`;
 	}
 
 	return result;

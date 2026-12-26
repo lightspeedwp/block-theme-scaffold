@@ -1,0 +1,115 @@
+# {{theme_name}} Tests
+
+This directory contains all test suites for {{theme_name}}.
+
+## Test Structure
+
+```
+tests/
+├── e2e/              # End-to-end tests (Playwright)
+├── js/               # JavaScript unit tests (Vitest)
+├── php/              # PHP unit tests (PHPUnit)
+├── __mocks__/        # Mock utilities
+├── fixtures/         # Test data and fixtures
+├── bootstrap.php     # PHPUnit bootstrap
+└── test-helper.js    # Shared test utilities
+```
+
+## Running Tests
+
+### JavaScript Unit Tests (Vitest)
+
+```bash
+npm run test:unit        # Run all tests
+npm run test:unit --watch    # Watch mode
+npm run test:unit --coverage # With coverage
+```
+
+### End-to-End Tests (Playwright)
+
+```bash
+npm run dev                   # Terminal 1: Start dev server
+npm run test:e2e             # Terminal 2: Run tests
+npm run test:e2e --headed    # With browser visible
+npm run test:e2e --debug     # Debug mode
+```
+
+### PHP Unit Tests (PHPUnit)
+
+```bash
+composer run test            # Run PHPUnit
+composer run phpstan         # Static analysis
+```
+
+## Test Coverage
+
+- **JavaScript**: 70% minimum
+- **PHP**: 70% minimum
+- **E2E**: Critical user paths
+
+## Writing Tests
+
+### JavaScript Unit Test
+
+```javascript
+// tests/js/components/my-component.test.js
+import { render, screen } from '@testing-library/react';
+import MyComponent from '../../src/components/MyComponent';
+
+describe( 'MyComponent', () => {
+	it( 'renders correctly', () => {
+		render( <MyComponent /> );
+		expect( screen.getByText( 'Expected Text' ) ).toBeInTheDocument();
+	} );
+} );
+```
+
+### PHP Unit Test
+
+```php
+// tests/php/test-theme-setup.php
+class Test_Theme_Setup extends WP_UnitTestCase {
+	public function test_theme_loads_correctly() {
+		$this->assertTrue( function_exists( '{{theme_namespace}}_setup' ) );
+	}
+}
+```
+
+### Playwright E2E Test
+
+```javascript
+// tests/e2e/homepage.spec.js
+import { test, expect } from '@playwright/test';
+
+test.describe( 'Homepage', () => {
+	test( 'loads and displays content', async ( { page } ) => {
+		await page.goto( '/' );
+		await expect( page.locator( 'body' ) ).toBeVisible();
+	} );
+} );
+```
+
+## Fixtures
+
+Place test data in `fixtures/`:
+
+```
+fixtures/
+├── generation/   # Generation test data
+├── config.test.json
+└── [other fixtures]
+```
+
+## Mocks
+
+Shared mocks in `__mocks__/`:
+
+- `fileMock.js` - File imports
+- `styleMock.js` - CSS/SCSS imports
+
+## Resources
+
+- [Vitest Docs](https://vitest.dev/)
+- [Playwright Docs](https://playwright.dev/)
+- [PHPUnit Docs](https://phpunit.de/)
+- [WordPress Testing](https://developer.wordpress.org/plugins/testing/)
