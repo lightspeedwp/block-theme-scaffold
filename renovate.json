@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:base",
+    "schedule:weekly"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "matchPaths": ["package.json", "package-lock.json"],
+      "schedule": ["before 3am on Monday"]
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchPaths": ["theme-template/package.json", "theme-template/package-lock.json"],
+      "schedule": ["before 3am on Monday"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "schedule": ["before 3am on Monday"]
+    }
+  ],
+  "prConcurrentLimit": 5,
+  "prCreation": "not-pending",
+  "semanticCommits": "enabled"
+}
