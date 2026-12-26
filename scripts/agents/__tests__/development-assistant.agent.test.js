@@ -1,6 +1,6 @@
 /**
  * Tests for Development Assistant Agent
- * @jest-environment jsdom
+ * Note: This test uses jsdom environment
  */
 
 const {

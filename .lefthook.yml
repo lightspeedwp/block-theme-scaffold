@@ -3,21 +3,28 @@
 # Theme files live in theme-template/ and contain {{placeholders}}, so they
 # are checked in a generated theme (.github/workflows/theme-generation.yml),
 # not here. Skip with `git commit --no-verify`.
+#
+# HIGH PRIORITY: Linting and tests run first to catch issues early.
 
 glob_matcher: doublestar
 
 pre-commit:
   piped: true
   jobs:
-    - name: lint
+    # HIGH PRIORITY: Catch linting issues immediately
+    - name: lint-js
       glob: 'scripts/**/*.js'
       run: npm run lint --silent
+      fail: fast
 
+    # HIGH PRIORITY: Run tests to verify functionality
+    - name: test-scripts
+      glob: 'scripts/**/*.js'
+      run: npm run test:scripts --silent -- --bail --findRelatedTests --passWithNoTests {staged_files}
+      fail: fast
+
+    # Format and stage fixes after linting passes
     - name: format
       glob: 'scripts/**/*.js'
       run: npx lint-staged --config package.json
       stage_fixed: true
-
-    - name: test
-      glob: 'scripts/**/*.js'
-      run: npm run test:scripts --silent -- --bail --findRelatedTests --passWithNoTests {staged_files}
