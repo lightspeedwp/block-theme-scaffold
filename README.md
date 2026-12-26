@@ -28,6 +28,23 @@ block-theme-scaffold/
 
 Files in `theme-template/` contain `{{mustache}}` placeholders (for example `{{theme_slug}}` and `{{theme_name}}`) that the generator replaces. Edit the template there; do not add theme files to the repository root.
 
+### Skipping mustache rendering: `.mustacheignore`
+
+The `.mustacheignore` file (at `theme-template/.mustacheignore`) lists paths that should be copied without mustache rendering. This is essential for files that contain their own template syntax:
+
+- **GitHub Actions workflows** (`.github/workflows/`) use `${{ }}` syntax
+- **Gemini commands** (`.gemini/commands/`) use `{{ }}` for Gemini-specific placeholders
+- **Spec Kit workflows** (`.specify/workflows/`) use `{{ }}` for Spec Kit substitutions
+- **Vendored agent skills** (`.agents/skills/`) are unmodified upstream copies
+
+**When to add new unrendered paths:**
+
+1. **If adding files with conflicting template syntax**: Does the file use `{{ }}` or similar syntax that would clash with mustache? Add the path to `.mustacheignore`.
+2. **If vendoring external files**: Are these unmodified copies (e.g., from WordPress core or another upstream)? Add the path to prevent accidental rendering.
+3. **If adding CI/tooling configs**: Do these have their own template language (GitHub Actions, Spec Kit, Terraform, CloudFormation)? Add the path.
+
+Format: one path per line, relative to `theme-template/`. Lines starting with `#` are comments. The generator will copy files in these paths unchanged, preserving their original syntax.
+
 ## Generating a theme
 
 ```bash

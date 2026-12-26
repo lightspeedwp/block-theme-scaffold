@@ -1,11 +1,12 @@
-const fs = require('fs');
-const path = require('path');
-const { runWizard } = require('../wizard');
+import { vi } from 'vitest';
+import fs from 'fs';
+import path from 'path';
+import { runWizard } from '../wizard.js';
 
 const createLogger = () => ({
-	info: jest.fn(),
-	error: jest.fn(),
-	warn: jest.fn(),
+	info: vi.fn(),
+	error: vi.fn(),
+	warn: vi.fn(),
 });
 
 describe('runWizard', () => {

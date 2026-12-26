@@ -1,108 +1,132 @@
 ---
-title: Development Quick Start
-description: Quick start guide for block theme development
-category: Documentation
+title: {{theme_name}} Development
+description: Setup and contribution guide for {{theme_name}} block theme development
 type: Guide
-date: 2025-12-08
+last_updated: 2026-12-26
 ---
 
-Quick start for {{theme_name}} development. See [docs/](docs/) for comprehensive guides.
+# {{theme_name}} Development
 
-## Setup
+Quick start guide for {{theme_name}} block theme development. See [docs/](docs/) for comprehensive guides.
 
-```bash
-# Clone and install
-npm install && composer install
+## Prerequisites
 
-# Start WordPress environment
-npm run env:start
-# Visit: http://localhost:8888
+- [Node.js](https://nodejs.org/) 26.13.0 or later (see `.nvmrc`)
+- [npm](https://www.npmjs.com/) 10 or later
+- [Composer](https://getcomposer.org/) (for PHP dependencies)
 
-# Development mode
-npm run start
-```
+## Installation & Setup
 
-npm 11 runs a package's install scripts only when `package.json` allows them (`allowScripts`). None of the theme's dependencies need theirs: the build uses prebuilt binaries, and the `prepare` script installs the git hooks. So `allowScripts` denies them, and `npm install` gives no warning. If a dependency you add needs its install script, allow it with `npm install-scripts approve <package>`.
+1. **Install dependencies:**
 
+   ```bash
+   npm install && composer install
+   ```
 
-## Architecture
+   > **Note on scripts:** npm 11+ only runs install scripts with `allowScripts` approval. This theme's dependencies use prebuilt binaries, so no approval needed.
 
-```mermaid
-flowchart TD
-    src[src/] --> build[build/]
-    inc[inc/] --> functions[functions.php]
-    patterns[patterns/] --> theme[Theme Files]
-    templates[templates/] --> theme
-    parts[parts/] --> theme
-    theme --> dist[Distribution]
-```
+2. **Start the WordPress environment:**
 
-**Key Folders:**
+   ```bash
+   npm run env:start
+   # Visit: http://localhost:8888
+   ```
 
-**Key Folders:**
+3. **Start development mode:**
 
-- `src/` → Build source
-- `inc/` → PHP code
-- `patterns/` → Block patterns
-- `tests/` → All tests
+   ```bash
+   npm run start
+   ```
 
-
-## Scripts
+## Development Scripts
 
 **Build:**
 
-- `npm run start` - Dev mode + hot reload
+- `npm run start` - Watch mode with hot reload
 - `npm run build` - Production build
 
 **Quality:**
 
-- `npm run lint` - All linters
-- `npm run test` - All tests
+- `npm run lint` - Run all linters (JavaScript, CSS, JSON, Markdown, PHP)
+- `npm run format` - Format code with Prettier
+- `npm run test` - Run all tests
 
+**Testing:**
 
-## Testing
+- `npm run test:unit` - Vitest unit tests (JavaScript)
+- `npm run test:e2e` - Playwright end-to-end tests (requires `npm run env:start`)
+- `composer run test` - PHPUnit tests (PHP)
 
-```bash
-npm run test:unit    # JavaScript
-composer run test    # PHP
-npm run test:e2e     # End-to-end (after npm run env:start)
-```
+**Environment:**
 
+- `npm run env:start` - Start local WordPress with wp-env
+- `npm run env:stop` - Stop the local environment
+- `npm run env:destroy` - Clean up the environment completely
 
-## Git hooks
+## Project Structure
 
-`npm install` installs a pre-commit hook with [Lefthook](https://lefthook.dev/) (`lefthook.yml`), through the `prepare` script (`bin/hooks/install.cjs`). Outside a git checkout it does nothing, so run `npm install` again after `git init`. In order, the hook checks:
+| Path | Purpose |
+| --- | --- |
+| `src/` | Build source (blocks, scripts, styles) |
+| `inc/` | PHP code (functions, helpers) |
+| `patterns/` | Block patterns for the theme |
+| `templates/` | Block templates |
+| `parts/` | Template parts |
+| `theme.json` | Theme settings and styles |
+| `tests/` | All tests (unit, e2e) |
+| `phpunit/` | PHP unit tests and PHPStan bootstrap |
+| `docs/` | Theme documentation |
 
-1. The branch has a type prefix such as `feat/` or `fix/`, and isn't `main`, `develop` or `release/*`.
-2. A code change comes with a new `CHANGELOG.md` entry under `[Unreleased]`.
-3. `npm run build` still works when `src/` changes.
-4. The staged files pass the linters and the `theme.json` schema check. Fixes the linters make are staged.
+**Generated files** (do not edit):
 
-Skip one check with `LEFTHOOK_EXCLUDE=build git commit`, or all of them with `git commit --no-verify`.
+- `build/` - Built theme output
+- `vendor/` - Composer dependencies
+- `node_modules/` - npm dependencies
 
+## Git Hooks
+
+`npm install` sets up a pre-commit hook with [Lefthook](https://lefthook.dev/). The hook checks:
+
+1. Branch naming: `{type}/{scope}-{title}` (e.g., `feat/hero-block`)
+2. Code changes include `CHANGELOG.md` entries under `[Unreleased]`
+3. Build still works when `src/` changes
+4. Staged files pass linters and schema validation
+
+Skip a check with `LEFTHOOK_EXCLUDE=build git commit`, or all with `--no-verify`.
 
 ## Internationalization
 
-```javascript
-// JavaScript
-__( 'Text', '{{theme_slug}}' )
+Use the text domain `{{text_domain}}` for all user-facing strings:
 
-// PHP
-__( 'Text', '{{theme_slug}}' )
+**JavaScript:**
+
+```javascript
+__( 'Text', '{{text_domain}}' )
+_x( 'Text with context', 'context', '{{text_domain}}' )
 ```
 
+**PHP:**
+
+```php
+__( 'Text', '{{text_domain}}' )
+_x( 'Text with context', 'context', '{{text_domain}}' )
+```
+
+## Coding Standards
+
+- **CSS:** [BEM](https://bem.info/) naming (`block__element--modifier`)
+- **JavaScript:** [Gutenberg Coding Guidelines](https://developer.wordpress.org/block-editor/contributors/code/coding-guidelines/)
+- **PHP:** [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/)
+- **Accessibility:** WCAG 2.2 AA
+
+Run `npm run lint` to check standards automatically.
 
 ## Documentation
 
-**Essential:**
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - Structure
-- [docs/BUILD_PROCESS.md](docs/BUILD_PROCESS.md) - Build system
-- [docs/TESTING.md](docs/TESTING.md) - Test guide
-- [docs/GOVERNANCE.md](docs/GOVERNANCE.md) - Policies
-
-**All docs:** [docs/](docs/) directory
+- **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **Build Process:** [docs/BUILD_PROCESS.md](docs/BUILD_PROCESS.md)
+- **Testing:** [docs/TESTING.md](docs/TESTING.md)
 
 ---
 
-**{{theme_name}}** v{{version}} | [{{license}}]({{license_uri}})
+**{{theme_name}}** v{{version}} | [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)

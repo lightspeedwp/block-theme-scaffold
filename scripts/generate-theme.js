@@ -583,6 +583,48 @@ const IGNORED_ENTRIES = [
 	'.DS_Store',
 ];
 
+/**
+ * Load and parse .mustacheignore file
+ * Returns an array of unrendered paths relative to theme-template/
+ */
+function loadMustacheIgnore() {
+	const ignoreFilePath = path.join( templateDir, '.mustacheignore' );
+	const unrenderedPaths = [];
+
+	if ( ! fs.existsSync( ignoreFilePath ) ) {
+		return unrenderedPaths;
+	}
+
+	try {
+		const content = fs.readFileSync( ignoreFilePath, 'utf8' );
+		content
+			.split( '\n' )
+			.map( ( line ) => line.trim() )
+			.filter( ( line ) => line && ! line.startsWith( '#' ) )
+			.forEach( ( line ) => {
+				unrenderedPaths.push( line.replace( /\/$/, '' ) );
+			} );
+	} catch ( error ) {
+		logger.warn( `Failed to load .mustacheignore: ${ error.message }` );
+	}
+
+	return unrenderedPaths;
+}
+
+// Cache of unrendered paths from .mustacheignore
+const unrenderedPaths = loadMustacheIgnore();
+
+/**
+ * Check if a file path relative to template-template/ should skip mustache rendering
+ */
+function isUnrenderedPath( relativePath ) {
+	return unrenderedPaths.some(
+		( unrenderedPath ) =>
+			relativePath === unrenderedPath ||
+			relativePath.startsWith( `${ unrenderedPath }/` )
+	);
+}
+
 function copyAndReplace( src, dest ) {
 	const stat = fs.lstatSync( src );
 	// Links such as .claude/skills/wp-block-themes -> ../../.agents/skills/wp-block-themes
@@ -621,7 +663,11 @@ function copyAndReplace( src, dest ) {
 		}
 	} else {
 		let content = fs.readFileSync( src, 'utf8' );
-		content = replacePlaceholders( content, dest.endsWith( '.json' ) );
+		const relativePath = path.relative( templateDir, src );
+		// Skip mustache rendering for paths in .mustacheignore
+		if ( ! isUnrenderedPath( relativePath ) ) {
+			content = replacePlaceholders( content, dest.endsWith( '.json' ) );
+		}
 		fs.writeFileSync( dest, content );
 	}
 }
